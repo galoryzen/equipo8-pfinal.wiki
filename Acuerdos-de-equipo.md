@@ -1,0 +1,6 @@
+Durante la reunión sincrónica realizada el día 23 de enero de 2025, el grupo estableció una serie de acuerdos para asegurar el buen desarrollo del proyecto, los cuales fueron:
+- Los días lunes se realizarán reuniones por la plataforma de Slack a las 7:30 p. m., con el fin de planear la semana y los entregables correspondientes.
+- Toda la comunicación se manejará por la plataforma de Slack.
+- Si una persona presenta algún tipo de bloqueo con su entregable o considera que, por algún motivo personal, no podrá realizar la entrega, deberá avisar antes del día jueves.
+- Toda actualización del proyecto o del avance individual deberá ser comunicada por Slack a lo largo de la semana. Si una persona no puede asistir a una de las reuniones programadas, deberá avisar con un mínimo de 1 hora y un máximo de 2 horas de anticipación, y se compromete a ponerse al día.
+- Las entregas se coordinarán para tenerlas listas para enviar el día sábado a las 9:00 p. m. y, a más tardar, el domingo a las 2:00 p. m.
