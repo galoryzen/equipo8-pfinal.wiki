@@ -1,0 +1,1 @@
+El Acta de Constitución del proyecto la podemos encontrar en el [siguiente enlace](https://uniandes-my.sharepoint.com/:w:/r/personal/i_blancoa_uniandes_edu_co/Documents/Acta-PF1%20(2).docx?d=wa52db191e7de4b6cb2f30a012b17a189&csf=1&web=1&e=2NOq1d)
