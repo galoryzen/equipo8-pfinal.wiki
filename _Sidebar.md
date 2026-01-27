@@ -10,3 +10,5 @@ ___
 - [Acta de Constitución del Proyecto](Acta-constitucion-proyecto)
 - [Board Jira](Jira)
 - [Video](Video-w1)
+
+# Semana 2
