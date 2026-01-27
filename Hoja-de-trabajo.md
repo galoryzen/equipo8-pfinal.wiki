@@ -16,21 +16,21 @@
 
 | Tecnología | Descripción |
 |------------|-------------|
-| Python 3.12 o superior | Lenguaje de programación principal para el backend. |
-| FastAPI | Framework web para construir APIs rápidas y eficientes en Python. |
-| SQLAlchemy | ORM para mapear objetos a bases de datos SQL y simplificar operaciones. |
+| Python 3.14 o superior | Lenguaje de programación para el backend. |
+| FastAPI | Framework web para construir las APIs en Python. |
+| TypeScript | Lenguaje para el desarrollo del frontend web. |
+| React -Next.js | Framework para el desarrollo del frontend web. |
+| React Native | Framework para desarrollo de aplicaciones móviles nativas. |
+| AWS | Proveedor de servicios en la nube para infraestructura y despliegue. |
+| PostgreSQL | Motor de base de datos relacional open source. |
+| SQLAlchemy | ORM para mapear objetos a bases de datos SQL. |
 | Marshmallow | Biblioteca de serialización y deserialización de objetos en Python. |
 | Pydantic | Librería para validación de datos y manejo de modelos en Python. |
 | Pytest | Framework para la creación y ejecución de pruebas unitarias en el backend. |
-| PostgreSQL | Motor de base de datos relacional open source. |
 | Boto3 | Librería de Python para interactuar con servicios de AWS. |
-| AWS | Proveedor de servicios en la nube para infraestructura y despliegue. |
 | Kubernetes | Orquestador de contenedores para despliegue y escalabilidad. |
-| TypeScript | Lenguaje para el desarrollo del frontend web y móvil con tipado estático. |
-| React (Next.js) | Framework de JavaScript/TypeScript para el desarrollo del frontend web. |
 | ShadCN | Librería de componentes para React con diseño accesible y personalizable. |
 | TailwindCSS | Framework de CSS para diseño responsivo y estilización rápida. |
-| React Native | Framework de JavaScript/TypeScript para desarrollo de aplicaciones móviles nativas. |
 | Jest | Framework de pruebas para JavaScript y TypeScript. |
 | React Testing Library | Librería para pruebas unitarias y de integración en componentes React. |
 | React Native Testing Library | Librería para pruebas unitarias y de integración en componentes React Native. |
