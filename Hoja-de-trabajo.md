@@ -74,5 +74,5 @@
   - Documentación técnica actualizada: arquitectura, flujos, decisiones (ADRs)
   - CI/CD pipeline: despliegues múltiples veces al día sin riesgo
   - Rollback automático si hay fallas en producción
-- **Confiabilidad**
-- **Usabilidad**
+- **Confiabilidad:** Garantizar la correcta operación continua, con mecanismos de recuperación ante fallos
+- **Usabilidad:** Interfaz intuitiva y adaptable a distintos perfiles de usuario.
