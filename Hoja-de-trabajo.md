@@ -6,5 +6,9 @@
 
 ## Restricciones del Proyecto
 
-
+- Equipo máximo de 4 personas para arquitectura (8 semanas) y 4 personas para desarrollo (8 semanas)
+- Total 16 semanas para demostración de concepto (Proyecto I + II)
+- Presupuesto limitado; debe evaluarse viabilidad técnica antes de una gran inversión
+- Sistema actual debe seguir operando durante toda la transformación (migración gradual)
+- Debe ser cloud-agnostic (actualmente AWS, pero evaluar portabilidad)
 
