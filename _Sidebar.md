@@ -12,3 +12,5 @@ ___
 - [Video](Video-w1)
 
 # Semana 2
+
+- [Hoja de trabajo](Hoja de trabajo)
