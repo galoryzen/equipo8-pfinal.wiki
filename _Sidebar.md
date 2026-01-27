@@ -16,4 +16,4 @@ ___
 - [Hoja de trabajo](Hoja-de-trabajo)
   - [Objetivos de Negocio](Hoja-de-trabajo#objetivos-de-negocio)
   - [Restricciones del Proyecto](Hoja-de-trabajo#restricciones-del-proyecto)
-  - [Restricciones de Tecnología](Hoja-de-trabajo#restricciones-de-tecnologia)
+  - [Restricciones de Tecnología](Hoja-de-trabajo#restricciones-de-tecnología)
