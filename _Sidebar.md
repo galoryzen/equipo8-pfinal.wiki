@@ -13,4 +13,4 @@ ___
 
 # Semana 2
 
-- [Hoja de trabajo](Hoja de trabajo)
+- [Hoja de trabajo](Hoja-de-trabajo)
