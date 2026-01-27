@@ -15,4 +15,5 @@ ___
 
 - [Hoja de trabajo](Hoja-de-trabajo)
   - [Objetivos de Negocio](Hoja-de-trabajo#objetivos-de-negocio)
+  - [Restricciones del Proyecto](Hoja-de-trabajo#restricciones-del-proyecto)
 
