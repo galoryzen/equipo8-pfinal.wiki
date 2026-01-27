@@ -14,5 +14,5 @@ ___
 # Semana 2
 
 - [Hoja de trabajo](Hoja-de-trabajo)
-  - [Objetivos de Negocio](#Objetivos-de-negocio)
+  - [Objetivos de Negocio](Hoja-de-trabajo#objetivos-de-negocio)
 
