@@ -19,3 +19,5 @@ ___
   - [Restricciones de Tecnología](Hoja-de-trabajo#restricciones-de-tecnología)
   - [Requisitos de calidad](Hoja-de-trabajo#requisitos-de-calidad)
 
+- [Visión de arquitectura](Visión-de-arquitectura)
+  - [Modelo de Contexto](Visión-de-arquitectura#modelo-de-contexto)
