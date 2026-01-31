@@ -21,5 +21,5 @@ ___
 
 - [Visión de arquitectura](Visión-de-arquitectura)
   - [Modelo de Contexto](Visión-de-arquitectura#modelo-de-contexto)
-  - [Modelo de Contexto](Visión-de-arquitectura#modelo-de-componentes)
-  - [Modelo de Contexto](Visión-de-arquitectura#modelo-de-despliegue)
+  - [Modelo de Componentes](Visión-de-arquitectura#modelo-de-componentes)
+  - [Modelo de Despliegue](Visión-de-arquitectura#modelo-de-despliegue)
