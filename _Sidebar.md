@@ -13,6 +13,10 @@ ___
 
 # Semana 2
 
+- [EDT](Estructura-de-Desglose-del-Trabajo-(EDT))
+  - [Formato tabular](https://github.com/galoryzen/equipo8-pfinal/wiki/Estructura-de-Desglose-del-Trabajo-%E2%80%90-Tabular)
+  - [Formato arbol](https://github.com/galoryzen/equipo8-pfinal/wiki/Estructura-de-Desglose-del-Trabajo-%E2%80%90-Arbol)
+
 - [Hoja de trabajo](Hoja-de-trabajo)
   - [Objetivos de Negocio](Hoja-de-trabajo#objetivos-de-negocio)
   - [Restricciones del Proyecto](Hoja-de-trabajo#restricciones-del-proyecto)
