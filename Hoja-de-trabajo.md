@@ -10,35 +10,17 @@
 
 2.  **Presupuesto limitado con demostración de viabilidad antes de inversión mayor:** No hay carta blanca financiera. Se debe demostrar viabilidad técnica en semana 16 como condición para que la empresa apruebe inversión de riesgo. Se deben valorizar tecnologías open-source para minimizar costos.
 
-3. **Equipo máximo de 4 personas en 16 semanas:** Solo 4 personas para arquitectura (8 semanas) y desarrollo (8 semanas). Esto limita severamente el alcance de lo que se puede construir y obliga a priorizar funcionalidades críticas para el MVP.
+3.  **Equipo máximo de 4 personas en 16 semanas:** Solo 4 personas para arquitectura (8 semanas) y desarrollo (8 semanas). Esto limita severamente el alcance de lo que se puede construir y obliga a priorizar funcionalidades críticas para el MVP.
 
-4. **Cumplimiento regulatorio multi-país en 12 meses:** La plataforma opera en 6 países (Colombia, Perú, Ecuador, México, Chile, Argentina) con clientes en Europa y Brasil. Debe cumplir PCI-DSS 3.2.1, GDPR, LGPD y normativas locales de cada país.
+4.  **Cumplimiento regulatorio multi-país en 12 meses:** La plataforma opera en 6 países (Colombia, Perú, Ecuador, México, Chile, Argentina) con clientes en Europa y Brasil. Debe cumplir PCI-DSS 3.2.1, GDPR, LGPD y normativas locales de cada país.
 
 ## Restricciones de Tecnología
 
-| Tecnología | Descripción |
-|------------|-------------|
-| Python 3.14 o superior | Lenguaje de programación para el backend. |
-| FastAPI | Framework web para construir las APIs en Python. |
-| TypeScript | Lenguaje para el desarrollo del frontend web. |
-| React -Next.js | Framework para el desarrollo del frontend web. |
-| React Native | Framework para desarrollo de aplicaciones móviles nativas. |
-| AWS | Proveedor de servicios en la nube para infraestructura y despliegue. |
-| PostgreSQL | Motor de base de datos relacional open source. |
-| SQLAlchemy | ORM para mapear objetos a bases de datos SQL. |
-| Marshmallow | Biblioteca de serialización y deserialización de objetos en Python. |
-| Pydantic | Librería para validación de datos y manejo de modelos en Python. |
-| Pytest | Framework para la creación y ejecución de pruebas unitarias en el backend. |
-| Boto3 | Librería de Python para interactuar con servicios de AWS. |
-| Kubernetes | Orquestador de contenedores para despliegue y escalabilidad. |
-| ShadCN | Librería de componentes para React con diseño accesible y personalizable. |
-| TailwindCSS | Framework de CSS para diseño responsivo y estilización rápida. |
-| Jest | Framework de pruebas para JavaScript y TypeScript. |
-| React Testing Library | Librería para pruebas unitarias y de integración en componentes React. |
-| React Native Testing Library | Librería para pruebas unitarias y de integración en componentes React Native. |
-| Detox | Framework para pruebas end-to-end en aplicaciones móviles. |
-| SwaggerUI | Herramienta para documentar y probar APIs interactivamente. |
-| Playwright | Herramienta para pruebas end-to-end en frontend web. |
+1.  **Cloud-agnostic (portabilidad obligatoria):** Aunque actualmente la infraestructura está en AWS (us-east-1), el nuevo sistema debe ser portable y no atarse a un solo proveedor cloud. Esto restringe el uso de servicios propietarios de AWS y obliga a usar tecnologías estándar/portables.
+
+2.  **Stack Tecnológico Establecido:** La solución deberá utilizar microservicios construidos con Python, FastAPI. Un Frontend Web construido con Typescript + React y una aplicación móvil construida con React Native. 
+
+3.  **Integración con 15+ proveedores de PMS:** Cada uno de los ~1,200 hoteles usa un PMS diferente, cada uno con sus propias APIs y formatos de datos. El nuevo sistema debe integrarse en tiempo real vía webhooks con todos estos proveedores.
 
 ## Requisitos de Calidad
 
