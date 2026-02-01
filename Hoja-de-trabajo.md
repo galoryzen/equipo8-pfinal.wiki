@@ -60,3 +60,7 @@
   - Rollback automático si hay fallas en producción
 - **Confiabilidad:** Garantizar la correcta operación continua, con mecanismos de recuperación ante fallos
 - **Usabilidad:** Interfaz intuitiva y adaptable a distintos perfiles de usuario.
+
+## Backlog de Arquitectura
+
+El backlog lo podremos encontrar en Jira. Donde están las Historias de Arquitecturas asociadas a una épica. [Ver Tablero Jira](https://uniandes8.atlassian.net/browse/SCRUM-65)
