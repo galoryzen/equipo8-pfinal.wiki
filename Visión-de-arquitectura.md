@@ -10,9 +10,13 @@
 
 ## Modelo de Componentes
 
-[Ver Modelo](https://drive.google.com/file/d/1Ktgasy9n2d9UUiFUQFaBnvVEWnEsFmlS/view?usp=sharing)
+<img width="1621" height="911" alt="PF_Componentes drawio" src="https://github.com/user-attachments/assets/e1fc5a08-fd0f-4ae5-8ff0-7d749115e5ca" />
+
+[Link Modelo](https://drive.google.com/file/d/1Ktgasy9n2d9UUiFUQFaBnvVEWnEsFmlS/view?usp=sharing)
 
 ## Modelo de Despliegue
 
-[Ver Modelo](https://drive.google.com/file/d/1q8Atb7C1niDj3hWyCdWnKsKfU-6FeIr5/view?usp=sharing)
+<img width="2431" height="1582" alt="PF_Despliegue drawio" src="https://github.com/user-attachments/assets/abcfaa4f-e10c-44c7-983c-01fb1d054e0f" />
+
+[Link Modelo](https://drive.google.com/file/d/1q8Atb7C1niDj3hWyCdWnKsKfU-6FeIr5/view?usp=sharing)
 
