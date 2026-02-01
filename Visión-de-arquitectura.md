@@ -34,6 +34,14 @@
 
 * Subestimación del esfuerzo requerido para implementar pruebas automatizadas, monitoreo y observabilidad en una arquitectura de microservicios.
 
+## Esfuerzo estimado
+
+* Fase de Arquitectura (8 semanas, 4 personas): 32 persona-semanas, dedicadas a la definición de la arquitectura de microservicios, elaboración de modelos (contexto, dominio, componentes y despliegue), decisiones arquitectónicas (ADRs), definición de contratos de APIs, diseño de seguridad (PCI-DSS, GDPR) y definición de la estrategia de despliegue multirregión y cloud-agnostic.
+
+* Fase de Desarrollo (8 semanas, 4 personas): 32 persona-semanas, dedicadas a la implementación de un MVP funcional, incluyendo búsqueda, reservas, pagos desacoplados, integración básica con PMS, autenticación, CI/CD, observabilidad mínima y despliegue multirregión.
+
+Esfuerzo total estimado: **64 persona-semanas.**
+
 ## Modelo de Contexto
 
 <img width="690" height="404" alt="diagramaContexto" src="https://github.com/user-attachments/assets/61943c82-0a03-45ea-af39-189b5784b080" />
