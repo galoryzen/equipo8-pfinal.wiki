@@ -26,7 +26,7 @@ ___
 - [Visión de arquitectura](Visión-de-arquitectura)
   - [Problema de negocio](Visión-de-arquitectura#problema-de-negocio)
   - [Objetivos](Visión-de-arquitectura#objetivos-de-los-stakeholder)
-  - [Restricciones](Visión-de-arquitectura)
+  - [Restricciones](Visión-de-arquitectura#restricciones-de-negocio-y-tecnología)
   - [Riesgos](Visión-de-arquitectura#riesgos)
   - [Esfuerzo estimado para construir la aplicación](Visión-de-arquitectura#modelo-de-contexto)
   - [Modelo de Contexto](Visión-de-arquitectura#modelo-de-contexto)
