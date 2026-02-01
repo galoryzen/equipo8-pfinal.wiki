@@ -60,7 +60,7 @@ Esfuerzo total estimado: **64 persona-semanas.**
 
 ## Modelo de Despliegue
 
-<img width="2431" height="800" alt="PF_Despliegue drawio" src="https://github.com/user-attachments/assets/abcfaa4f-e10c-44c7-983c-01fb1d054e0f" />
+<img width="800" height="800" alt="PF_Despliegue drawio" src="https://github.com/user-attachments/assets/abcfaa4f-e10c-44c7-983c-01fb1d054e0f" />
 
 [Link Modelo](https://drive.google.com/file/d/1q8Atb7C1niDj3hWyCdWnKsKfU-6FeIr5/view?usp=sharing)
 
