@@ -13,6 +13,8 @@ ___
 
 # Semana 2
 
+- [Tablero de Actividades](https://github.com/users/galoryzen/projects/2/views/4)
+
 - [EDT](Estructura-de-Desglose-del-Trabajo-(EDT))
   - [Formato tabular](Estructura-de-Desglose-del-Trabajo-(EDT)#formato-tabular)
   - [Formato arbol](Estructura-de-Desglose-del-Trabajo-(EDT)#formato-arbol)
