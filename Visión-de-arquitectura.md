@@ -107,13 +107,13 @@ Esfuerzo total estimado: **64 persona-semanas.**
 
 ## Modelo de Componentes
 
-<img width="1621" height="650" alt="PF_Componentes drawio" src="https://github.com/user-attachments/assets/e1fc5a08-fd0f-4ae5-8ff0-7d749115e5ca" />
+<img width="1621" height="650" alt="PF_Componentes drawio" src="https://github.com/user-attachments/assets/cb350ddd-a127-4a1e-b27f-38669dff10ee" />
 
 [Link Modelo](https://drive.google.com/file/d/1Ktgasy9n2d9UUiFUQFaBnvVEWnEsFmlS/view?usp=sharing)
 
 ## Modelo de Despliegue
 
-<img width="1000" height="700" alt="PF_Despliegue drawio" src="https://github.com/user-attachments/assets/abcfaa4f-e10c-44c7-983c-01fb1d054e0f" />
+<img width="1000" height="700" alt="PF_Despliegue drawio" src="https://github.com/user-attachments/assets/702fc313-8756-4e4f-930a-bce571184a6d" />
 
 [Link Modelo](https://drive.google.com/file/d/1q8Atb7C1niDj3hWyCdWnKsKfU-6FeIr5/view?usp=sharing)
 
