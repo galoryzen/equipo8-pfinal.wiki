@@ -24,6 +24,8 @@ ___
   - [Requisitos de calidad](Hoja-de-trabajo#requisitos-de-calidad)
 
 - [Visión de arquitectura](Visión-de-arquitectura)
+  - [Problema de negocio](Visión-de-arquitectura#problema-de-negocio)
+  - [Objetivos](Visión-de-arquitectura#objetivos-de-los-stakeholder)
   - [Restricciones](Visión-de-arquitectura)
   - [Riesgos](https://github.com/galoryzen/equipo8-pfinal/wiki/Riesgos)
   - [Esfuerzo estimado para construir la aplicación](https://github.com/galoryzen/equipo8-pfinal/wiki/Esfuerzo-estimado-para-construir-la-aplicaci%C3%B3n)
