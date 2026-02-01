@@ -22,6 +22,7 @@ ___
   - [Restricciones de Negocio](Hoja-de-trabajo#restricciones-del-proyecto)
   - [Restricciones de Tecnología](Hoja-de-trabajo#restricciones-de-tecnología)
   - [Requisitos de calidad](Hoja-de-trabajo#requisitos-de-calidad)
+  - [Backlog de Arquitectura](Hoja-de-trabajo##backlog-de-arquitectura)
 
 - [Documento de estrategia de pruebas](Documento-de-estrategia-de-pruebas)
 
