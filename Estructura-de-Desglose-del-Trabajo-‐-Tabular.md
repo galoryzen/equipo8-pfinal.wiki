@@ -3,6 +3,8 @@
 # Que es
 Es una herramienta jerárquica de gestión que descompone un proyecto complejo en componentes más pequeños y manejables. Organizada en niveles, comienza con el objetivo principal, seguido de entregables, sub-entregables y, finalmente, paquetes de trabajo, facilitando la planificación, asignación y seguimiento de tareas.
 
+# Formato Tabular
+
 # 1. Gerencia del Proyecto
 
 ## 1.1. Planeación del Proyecto
