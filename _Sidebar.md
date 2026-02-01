@@ -19,7 +19,7 @@ ___
 
 - [Hoja de trabajo](Hoja-de-trabajo)
   - [Objetivos de Negocio](Hoja-de-trabajo#objetivos-de-negocio)
-  - [Restricciones del Proyecto](Hoja-de-trabajo#restricciones-del-proyecto)
+  - [Restricciones del Negocio](Hoja-de-trabajo#restricciones-del-proyecto)
   - [Restricciones de Tecnología](Hoja-de-trabajo#restricciones-de-tecnología)
   - [Requisitos de calidad](Hoja-de-trabajo#requisitos-de-calidad)
 
