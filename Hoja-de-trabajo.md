@@ -4,13 +4,15 @@
 - **Objetivo Operacional:** Reducir abandonos de carrito del 25-30% actual al 8-10%, mejorando experiencia de usuario y aumentando conversión.
 - **Objetivo de Compliance y Riesgo:** Alcanzar cumplimiento PCI-DSS 3.2.1, GDPR y normativas locales en cada país dentro de 12 meses.
 
-## Restricciones del Proyecto
+## Restricciones de Negocio
 
-- Equipo máximo de 4 personas para arquitectura (8 semanas) y 4 personas para desarrollo (8 semanas)
-- Total 16 semanas para demostración de concepto (Proyecto I + II)
-- Presupuesto limitado; debe evaluarse viabilidad técnica antes de una gran inversión
-- Sistema actual debe seguir operando durante toda la transformación (migración gradual)
-- Debe ser cloud-agnostic (actualmente AWS, pero evaluar portabilidad)
+1.  **Operación continua durante la transformación (migración gradual):** El sistema actual debe seguir operando sin interrupciones mientras se construye el nuevo. No se puede "apagar" la plataforma para migrar; los ~18,000 reservas mensuales y los $4.3M de ingresos mensuales no pueden detenerse.
+
+2.  **Presupuesto limitado con demostración de viabilidad antes de inversión mayor:** No hay carta blanca financiera. Se debe demostrar viabilidad técnica en semana 16 como condición para que la empresa apruebe inversión de riesgo. Se deben valorizar tecnologías open-source para minimizar costos.
+
+3. **Equipo máximo de 4 personas en 16 semanas:** Solo 4 personas para arquitectura (8 semanas) y desarrollo (8 semanas). Esto limita severamente el alcance de lo que se puede construir y obliga a priorizar funcionalidades críticas para el MVP.
+
+4. **Cumplimiento regulatorio multi-país en 12 meses:** La plataforma opera en 6 países (Colombia, Perú, Ecuador, México, Chile, Argentina) con clientes en Europa y Brasil. Debe cumplir PCI-DSS 3.2.1, GDPR, LGPD y normativas locales de cada país.
 
 ## Restricciones de Tecnología
 
