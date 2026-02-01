@@ -23,6 +23,8 @@ ___
   - [Restricciones de Tecnología](Hoja-de-trabajo#restricciones-de-tecnología)
   - [Requisitos de calidad](Hoja-de-trabajo#requisitos-de-calidad)
 
+- [Documento de estrategia de pruebas](documento-pruebas-w2)
+
 - [Visión de arquitectura](Visión-de-arquitectura)
   - [Problema de negocio](Visión-de-arquitectura#problema-de-negocio)
   - [Objetivos](Visión-de-arquitectura#objetivos-de-los-stakeholders)
