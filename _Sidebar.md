@@ -28,5 +28,6 @@ ___
   - [Riesgos](https://github.com/galoryzen/equipo8-pfinal/wiki/Riesgos)
   - [Esfuerzo estimado para construir la aplicación](https://github.com/galoryzen/equipo8-pfinal/wiki/Esfuerzo-estimado-para-construir-la-aplicaci%C3%B3n)
   - [Modelo de Contexto](Visión-de-arquitectura#modelo-de-contexto)
+  - [Modelo de Dominio](Visión-de-arquitectura#modelo-de-dominio)
   - [Modelo de Componentes](Visión-de-arquitectura#modelo-de-componentes)
   - [Modelo de Despliegue](Visión-de-arquitectura#modelo-de-despliegue)
