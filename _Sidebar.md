@@ -15,7 +15,7 @@ ___
 
 - [Tablero de Actividades](https://github.com/users/galoryzen/projects/2/views/4)
 
-- [EDT](Estructura-de-Desglose-del-Trabajo-(EDT))
+- [EDT](Estructura-de-Desglose-del-Trabajo)
   - [Formato tabular](Estructura-de-Desglose-del-Trabajo#formato-tabular)
   - [Formato arbol](Estructura-de-Desglose-del-Trabajo#formato-arbol)
 
