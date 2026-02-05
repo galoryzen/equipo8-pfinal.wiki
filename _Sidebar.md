@@ -41,5 +41,5 @@ ___
 
 # Semana 3
 
-- [[Hoja de trabajo escenarios de calidad]](Hoja-de-trabajo-escenarios-de-calidad)
+- [Hoja de trabajo escenarios de calidad](Hoja-de-trabajo-escenarios-de-calidad)
   - [Escenarios de Calidad](Hoja-de-trabajo-escenarios-de-calidad#escenarios-de-calidad)
