@@ -47,6 +47,7 @@ ___
   - [Historias de Web](Historias-de-usuario#historias-web)
   - [Historias de Móvil](Historias-de-usuario#historias-movil)
   - [Historias de Arquitectura](Historias-de-usuario#historias-de-arquitectura)
+  - [Cálculo de la velocidad](Cálculo-de-velocidad)
 - [Documento de estrategia de pruebas](Documento-de-estrategia-de-pruebas)
 - [Tecnologías a Utilizar](Tecnologias)
 
