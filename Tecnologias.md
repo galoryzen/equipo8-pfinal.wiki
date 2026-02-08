@@ -7,7 +7,7 @@
 | React 18                     | Librería UI para construir las SPAs (portal viajeros, portal hoteles/agencias) |
 | TypeScript                   | Tipado estático sobre JavaScript                                               |
 | Vite                         | Build tool y dev server rápido                                                 |
-| React Router v6              | Navegación y enrutamiento client-side                                          |
+| React Router                 | Navegación y enrutamiento client-side                                          |
 | Axios                        | Cliente HTTP para comunicación con el backend                                  |
 | TailwindCSS                  | Framework CSS utilitario para estilos                                          |
 | React Query (TanStack Query) | Manejo de estado del servidor, caché y sincronización                          |
