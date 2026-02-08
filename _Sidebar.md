@@ -43,3 +43,10 @@ ___
 
 - [Hoja de trabajo escenarios de calidad](Hoja-de-trabajo-escenarios-de-calidad)
   - [Escenarios de Calidad](Hoja-de-trabajo-escenarios-de-calidad#escenarios-de-calidad)
+- [Historias de Usuario](Historias-de-usuario)
+  - [Historias de Web](Historias-de-usuario#historias-web)
+  - [Historias de Móvil](Historias-de-usuario#historias-movil)
+  - [Historias de Arquitectura](Historias-de-usuario#historias-de-arquitectura)
+- [Documento de estrategia de pruebas](Documento-de-estrategia-de-pruebas)
+- [Tecnologías a Utilizar](Tecnologias)
+
