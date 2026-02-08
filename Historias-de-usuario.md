@@ -9,3 +9,7 @@ Las HUs de la parte Web son aquellas que se encuentran asociadas a las épicas d
 # Historias Mobile
 
 Las HUs de la parte Web son aquellas que se encuentran asociadas a las épicas de Mobile [(Jira Filtrado)](https://uniandes8.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog?jql=parent%20IN%20%28SCRUM-61%2C%20SCRUM-29%29)
+
+# Historias de Arquitectura (ASR)
+
+Las Historias de Arquitectura [las podemos encontrar en Jira, en la sección de "ASRs"](https://uniandes8.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog)
