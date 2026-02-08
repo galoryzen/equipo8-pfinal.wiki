@@ -40,18 +40,13 @@
 
 | Tecnología                          | Propósito                                             |
 | ----------------------------------- | ----------------------------------------------------- |
-| React Native                        | Framework cross-platform para iOS y Android           |
-| Expo SDK 50+                        | Toolchain y runtime para desarrollo simplificado      |
+| React Native + Expo                 | Framework cross-platform para iOS y Android           |
 | TypeScript                          | Tipado estático                                       |
 | Expo Router                         | Navegación basada en archivos                         |
 | Axios                               | Cliente HTTP para comunicación con el backend         |
 | Expo Notifications                  | Push notifications para cambios de estado de reservas |
-| expo-camera / expo-barcode-scanner  | Lectura de QR code para check-in en hotel             |
-| expo-secure-store                   | Almacenamiento seguro de tokens                       |
 | AsyncStorage                        | Persistencia local de datos no sensibles              |
 | expo-sqlite                         | Base de datos local para caché offline de búsquedas   |
-| React Query (TanStack Query)        | Manejo de estado del servidor y sincronización        |
-| NativeWind                          | TailwindCSS para React Native                         |
 | Jest + React Native Testing Library | Testing                                               |
 
 ---
