@@ -28,7 +28,7 @@ Punto de sensibilidad: la capacidad de Amazon ECS Fargate de detectar contenedor
 - Amazon ECR como registro privado de imágenes Docker
 - GitHub Actions para pipelines de CI/CD (build, test, deploy)
 
-**Hardware/Infraestructura:**
+**Infraestructura:**
 
 - Mínimo 3 contenedores activos del microservicio de búsqueda en ECS Service (para tolerancia a fallas bajo carga alta)
 - Target Group con health check en endpoint `/ready`
@@ -69,14 +69,14 @@ Punto de sensibilidad: la capacidad de Amazon ECS Fargate de detectar contenedor
 
 ## Esfuerzo Estimado
 
-**Total: 20 horas (5 horas por integrante)**
+**Total: 16 horas (4 horas por desarrollador)**
 
 | Actividad | Horas |
 |---|---|
-| Configuración de ECS Service y despliegue Blue-Green | 5 |
-| Ejecución de pruebas de carga e inyección de fallas | 7 |
-| Análisis de métricas y monitoreo | 5 |
-| Documentación de resultados | 3 |
+| Configuración de ECS Service y despliegue Blue-Green | 4 |
+| Ejecución de pruebas de carga e inyección de fallas | 6 |
+| Análisis de métricas y monitoreo | 4 |
+| Documentación de resultados | 2 |
 
 ## Hipótesis de Diseño
 
@@ -154,14 +154,14 @@ Microservicios en contenedores Docker (Amazon ECS Fargate) + Balanceo de carga i
 - **Testing:** Pytest + pytest-asyncio (cobertura ≥ 70%) + Locust (pruebas de carga con 3,600 usuarios/min)
 - **Entorno DEV local:** PostgreSQL (Docker) + Redis (Docker) + RabbitMQ (Docker) + Docker Compose + .env files
 
-## Distribución de Actividades por Integrante
+## Distribución de actividades por desarrollador
 
 | Integrante | Tareas | Esfuerzo Estimado |
 |---|---|---|
-| Andrés | Configurar Amazon ECS Fargate Service (min/maxPercent, desiredCount). Implementar health check `/ready` en SearchService (FastAPI). Configurar GitHub Actions para despliegue Blue-Green con ECR. | 5 h |
-| Diego | Desarrollar prueba de despliegue con falla (imagen Docker con error de código en ECR). Ejecutar pruebas de carga con Locust simulando 3,600 usuarios/min. | 5 h |
-| Martín | Monitoreo en Amazon CloudWatch (RPS, errores 5xx, TargetHealth, latencia p95, dashboards y alarmas). Ajuste de parámetros de ALB, AWS Cloud Map y health checks. | 5 h |
-| Juan | Documentar resultados (MTTR, % errores, % pérdida de solicitudes, disponibilidad). Preparar informe final con evidencias. | 5 h |
+| Raúl López | Configurar Amazon ECS Fargate Service (min/maxPercent, desiredCount). Implementar health check `/ready` en SearchService (FastAPI). Configurar GitHub Actions para despliegue Blue-Green con ECR. | 4 h |
+| Isaac Blanco | Desarrollar prueba de despliegue con falla (imagen Docker con error de código en ECR). Ejecutar pruebas de carga con Locust simulando 3,600 usuarios/min. | 4 h |
+| José García | Monitoreo en Amazon CloudWatch (RPS, errores 5xx, TargetHealth, latencia p95, dashboards y alarmas). Ajuste de parámetros de ALB, AWS Cloud Map y health checks. | 4 h |
+| Nicolas Calero | Documentar resultados (MTTR, % errores, % pérdida de solicitudes, disponibilidad). Preparar informe final con evidencias. | 4 h |
 
 **Actividades Colaborativas:**
 
