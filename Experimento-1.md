@@ -156,7 +156,7 @@ Microservicios en contenedores Docker (Amazon ECS Fargate) + Balanceo de carga i
 
 ## Distribución de actividades por desarrollador
 
-| Integrante | Tareas | Esfuerzo Estimado |
+| Desarrollador | Tareas | Esfuerzo Estimado |
 |---|---|---|
 | Raúl López | Configurar Amazon ECS Fargate Service (min/maxPercent, desiredCount). Implementar health check `/ready` en SearchService (FastAPI). Configurar GitHub Actions para despliegue Blue-Green con ECR. | 4 h |
 | Isaac Blanco | Desarrollar prueba de despliegue con falla (imagen Docker con error de código en ECR). Ejecutar pruebas de carga con Locust simulando 3,600 usuarios/min. | 4 h |
