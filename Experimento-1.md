@@ -74,9 +74,9 @@ Punto de sensibilidad: la capacidad de Amazon ECS Fargate de detectar contenedor
 | Actividad | Horas |
 |---|---|
 | Configuración de ECS Service y despliegue Blue-Green | 4 |
-| Ejecución de pruebas de carga e inyección de fallas | 6 |
+| Ejecución de pruebas de carga e inyección de fallas | 4 |
 | Análisis de métricas y monitoreo | 4 |
-| Documentación de resultados | 2 |
+| Documentación de resultados | 4 |
 
 ## Hipótesis de Diseño
 
