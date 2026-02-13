@@ -37,21 +37,6 @@ El experimento valida que la implementación del `SearchService` y sus dependenc
 	- Pytest + pytest-asyncio para pruebas automatizadas.
 	- Swagger/OpenAPI (FastAPI auto-generado) para pruebas funcionales rápidas.
 
-## Tecnología Asociada
-
-- Lenguaje y runtime: Python 3.11+.
-- Framework y servidor ASGI: FastAPI + Uvicorn.
-- Contenerización: Docker (imágenes reproducibles), ECR para registry.
-- Orquestación / Hosting: AWS ECS (Fargate) con ALB; Kubernetes opcional.
-- Base de datos: PostgreSQL (RDS) con réplicas de lectura y conexiones optimizadas.
-- Caché: Redis (ElastiCache) siguiendo patrón cache-aside.
-- Observabilidad: OpenTelemetry (traces), Jaeger, Prometheus + Grafana y/o AWS CloudWatch.
-- Pruebas de carga y scripts: (escenarios parametrizados 400–600 TPM).
-- CI/CD: GitHub Actions para build, test y despliegue (blue/green or canary).
-- Infra como código: Terraform (recomendado para entornos reproducibles).
-- Proxy / Balanceo: ALB / NGINX para TLS, health checks y rate limiting.
-- Librerías clave: redis-py, SQLAlchemy 2.0, HTTPX, Pydantic v2.
-
 ## Elementos de Arquitectura Involucrados
 
 - `SearchService` (FastAPI / Uvicorn) — motor de búsqueda.
@@ -130,6 +115,21 @@ Medio — depende de la calidad del dataset de prueba, la configuración de cach
 - p95 búsqueda ≤ 800ms en ≥ 95% de las ejecuciones durante la prueba de hora pico.
 - Errores 5xx < 0.1% durante la ventana de prueba.
 - Recuperación ante pérdida de réplica en ≤ 3 minutos o con degradación tolerable.
+
+## Tecnología Asociada
+
+- Lenguaje y runtime: Python 3.11+.
+- Framework y servidor ASGI: FastAPI + Uvicorn.
+- Contenerización: Docker (imágenes reproducibles), ECR para registry.
+- Orquestación / Hosting: AWS ECS (Fargate) con ALB; Kubernetes opcional.
+- Base de datos: PostgreSQL (RDS) con réplicas de lectura y conexiones optimizadas.
+- Caché: Redis (ElastiCache) siguiendo patrón cache-aside.
+- Observabilidad: OpenTelemetry (traces), Jaeger, Prometheus + Grafana y/o AWS CloudWatch.
+- Pruebas de carga y scripts: (escenarios parametrizados 400–600 TPM).
+- CI/CD: GitHub Actions para build, test y despliegue (blue/green or canary).
+- Infra como código: Terraform (recomendado para entornos reproducibles).
+- Proxy / Balanceo: ALB / NGINX para TLS, health checks y rate limiting.
+- Librerías clave: redis-py, SQLAlchemy 2.0, HTTPX, Pydantic v2.
 
 ## Distribución de actividades por desarrollador
 
