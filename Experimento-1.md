@@ -87,7 +87,6 @@ Connection pooling | Pooling eficiente de conexiones a PostgreSQL para evitar la
 Rate limiting y backpressure | Limitar y encolar solicitudes en el borde (ALB/API Gateway) para proteger la capa de aplicación y la BD.
 Retries con jitter | Reintentos con backoff exponencial y jitter para reducir ráfagas de reintentos en fallos transitorios.
 Warm-up / pre-populate cache | Precalentar cachés y/o pre-popular datos críticos antes de la ventana de alta demanda para mejorar hit ratio.
-Monitoreo y alerting | Métricas y alertas para hit ratio, latencias p50/p95/p99, tasa de 429/408/5xx y utilización de BD (CPU, IOPS).
 
 ## Listado de componentes
 
