@@ -18,11 +18,11 @@
     - [ADR-006: Choreography-based Saga para Transacciones Distribuidas](#adr-006-choreography-based-saga-para-transacciones-distribuidas)
   - [3. Tácticas y Patrones de Arquitectura](#3-tácticas-y-patrones-de-arquitectura)
     - [3.1 Tácticas por Atributo de Calidad](#31-tácticas-por-atributo-de-calidad)
-      - [Performance](#performance)
-      - [Availability (99.95% uptime objetivo)](#availability-9995-uptime-objetivo)
-      - [Scalability](#scalability)
-      - [Security](#security)
-      - [Modifiability](#modifiability)
+      - [Rendimiento](#rendimiento)
+      - [Disponibilidad (99.95% uptime objetivo)](#disponibilidad-9995-uptime-objetivo)
+      - [Escalabilidad](#escalabilidad)
+      - [Seguridad](#seguridad)
+      - [Modificabilidad](#modificabilidad)
     - [3.2 Patrones de Diseño](#32-patrones-de-diseño)
   - [4. Flujos Principales](#4-flujos-principales)
     - [4.1 Búsqueda de Hospedaje](#41-búsqueda-de-hospedaje)
@@ -40,30 +40,6 @@
 ### 1.1 Diagrama de Contexto (C4 - Nivel 1)
 
 El diagrama de contexto muestra TravelHub como sistema central y sus interacciones con actores externos.
-
-```mermaid
-C4Context
-    title Diagrama de Contexto — TravelHub
-
-    Person(traveler, "Viajero", "Busca y reserva alojamiento via web o móvil")
-    Person(hotel, "Hotel / Hospedaje", "Gestiona habitaciones, tarifas y reservas")
-    Person(agency, "Agencia de Viaje", "Reserva alojamiento en nombre de clientes")
-
-    System(travelhub, "TravelHub", "Plataforma de reservas de alojamiento basada en microservicios")
-
-    System_Ext(stripe, "Stripe", "Pasarela de pago internacional")
-    System_Ext(mercadopago, "Mercado Pago", "Pasarela de pago LATAM")
-    System_Ext(ses, "Amazon SES", "Servicio de email transaccional")
-    System_Ext(push_provider, "Push Provider", "Servicio de notificaciones push")
-
-    Rel(traveler, travelhub, "Busca, reserva y paga", "HTTPS")
-    Rel(hotel, travelhub, "Gestiona inventario y confirma reservas", "HTTPS")
-    Rel(agency, travelhub, "Reserva en nombre de clientes", "HTTPS")
-    Rel(travelhub, stripe, "Autoriza, captura y reembolsa pagos", "HTTPS/Webhook")
-    Rel(travelhub, mercadopago, "Autoriza, captura y reembolsa pagos", "HTTPS/Webhook")
-    Rel(travelhub, ses, "Envía emails transaccionales", "AWS SDK")
-    Rel(travelhub, push_provider, "Envía notificaciones push", "HTTPS")
-```
 
 **Actores:**
 
@@ -88,75 +64,6 @@ C4Context
 
 El diagrama de contenedores muestra los componentes internos de TravelHub y cómo se comunican.
 
-```mermaid
-C4Container
-    title Diagrama de Contenedores — TravelHub
-
-    Person(traveler, "Viajero")
-    Person(hotel, "Hotel")
-
-    Container_Boundary(clients, "Clientes") {
-        Container(webapp, "App Web", "React + TypeScript", "SPA para viajeros, hoteles y agencias")
-        Container(mobile, "App Móvil", "Cross-platform", "App para viajeros")
-    }
-
-    Container_Boundary(cdn, "CDN") {
-        Container(cloudfront, "CloudFront", "AWS CDN", "Distribuye assets estáticos")
-        Container(s3_frontend, "S3 Bucket", "AWS S3", "Almacena HTML/CSS/JS bundle")
-    }
-
-    Container_Boundary(backend, "Backend - ECS Cluster") {
-        Container(alb, "Application Load Balancer", "AWS ALB", "Punto de entrada HTTPS, routing, TLS")
-        Container(auth, "User & Auth Service", "Python/FastAPI", "Autenticación, roles, RBAC")
-        Container(catalog, "Catalog & Availability Service", "Python/FastAPI", "Búsqueda, disponibilidad, tarifas")
-        Container(booking, "Booking Service", "Python/FastAPI", "Reservas, hold 15 min, cancelaciones")
-        Container(payment, "Payment Service", "Python/FastAPI", "Authorization & Capture, reembolsos")
-        Container(notification, "Notification Service", "Python/FastAPI", "Emails, push, reportes")
-    }
-
-    Container_Boundary(async, "Mensajería Asíncrona") {
-        ContainerQueue(eventbridge, "EventBridge", "AWS EventBridge", "Bus de eventos central")
-        ContainerQueue(payment_queue, "Payment Queue", "AWS SQS", "Eventos dirigidos a Payment")
-        ContainerQueue(booking_queue, "Booking Queue", "AWS SQS", "Resultados de pago para Booking")
-        ContainerQueue(notification_queue, "Notification Queue", "AWS SQS", "Eventos para notificaciones")
-    }
-
-    Container_Boundary(data, "Datos") {
-        ContainerDb(rds, "PostgreSQL", "Amazon RDS Multi-AZ", "BD con esquemas aislados por servicio")
-        ContainerDb(redis, "Redis", "Amazon ElastiCache", "Caché de búsquedas, sesiones, tarifas")
-    }
-
-    System_Ext(stripe, "Stripe")
-    System_Ext(mercadopago, "Mercado Pago")
-    System_Ext(ses, "Amazon SES")
-
-    Rel(traveler, webapp, "Usa", "HTTPS")
-    Rel(traveler, mobile, "Usa", "HTTPS")
-    Rel(hotel, webapp, "Usa", "HTTPS")
-    Rel(webapp, cloudfront, "Carga assets", "HTTPS")
-    Rel(cloudfront, s3_frontend, "Origin", "Internal")
-    Rel(webapp, alb, "API calls", "HTTPS")
-    Rel(mobile, alb, "API calls", "HTTPS")
-    Rel(alb, auth, "Routing", "/api/auth/*")
-    Rel(alb, catalog, "Routing", "/api/catalog/*")
-    Rel(alb, booking, "Routing", "/api/bookings/*")
-    Rel(booking, eventbridge, "Publica eventos")
-    Rel(payment, eventbridge, "Publica eventos")
-    Rel(eventbridge, payment_queue, "Enruta")
-    Rel(eventbridge, booking_queue, "Enruta")
-    Rel(eventbridge, notification_queue, "Enruta")
-    Rel(payment, payment_queue, "Consume")
-    Rel(booking, booking_queue, "Consume")
-    Rel(notification, notification_queue, "Consume")
-    Rel(catalog, redis, "Lee/Escribe caché")
-    Rel(auth, rds, "Esquema: users")
-    Rel(catalog, rds, "Esquema: catalog")
-    Rel(booking, rds, "Esquema: booking")
-    Rel(payment, rds, "Esquema: payments")
-    Rel(payment, stripe, "Authorize/Capture")
-    Rel(payment, mercadopago, "Authorize/Capture")
-    Rel(notification, ses, "Envía emails")
-```
 
 **Comunicación entre servicios:**
 
@@ -169,89 +76,6 @@ C4Container
 ---
 
 ### 1.3 Diagrama de Despliegue (AWS)
-
-```mermaid
-graph TB
-    subgraph Internet
-        USER[Usuarios / Clientes]
-    end
-
-    subgraph AWS["AWS Region: us-east-1"]
-        subgraph CDN["Distribución de Contenido"]
-            CF[CloudFront CDN]
-            S3F[S3 - Frontend Assets]
-        end
-
-        subgraph VPC["VPC Multi-AZ"]
-            subgraph PubSubnet["Subredes Públicas"]
-                ALB[Application Load Balancer<br/>TLS via ACM]
-            end
-
-            subgraph PrivSubnet["Subredes Privadas"]
-                subgraph ECS["ECS Cluster: TravelHub"]
-                    AUTH_SVC[User & Auth<br/>Fargate Task]
-                    CATALOG_SVC[Catalog & Availability<br/>Fargate Task]
-                    BOOKING_SVC[Booking<br/>Fargate Task]
-                    PAYMENT_SVC[Payment<br/>Fargate Task]
-                    NOTIF_SVC[Notification<br/>Fargate Task]
-                end
-
-                subgraph DataLayer["Capa de Datos"]
-                    RDS[(RDS PostgreSQL<br/>Multi-AZ)]
-                    REDIS[(ElastiCache Redis)]
-                end
-            end
-        end
-
-        subgraph Messaging["Mensajería"]
-            EB[EventBridge]
-            SQS_PAY[SQS: Payment Queue]
-            SQS_BOOK[SQS: Booking Queue]
-            SQS_NOTIF[SQS: Notification Queue]
-        end
-
-        subgraph Support["Servicios de Soporte"]
-            ECR[ECR - Container Registry]
-            SM[Secrets Manager]
-            CW[CloudWatch]
-            CMAP[Cloud Map - Service Discovery]
-            SES[SES - Email]
-        end
-    end
-
-    subgraph External["Servicios Externos"]
-        STRIPE[Stripe]
-        MPAGO[Mercado Pago]
-    end
-
-    USER -->|HTTPS| CF
-    USER -->|HTTPS| ALB
-    CF --> S3F
-    ALB --> AUTH_SVC
-    ALB --> CATALOG_SVC
-    ALB --> BOOKING_SVC
-    BOOKING_SVC --> EB
-    PAYMENT_SVC --> EB
-    EB --> SQS_PAY
-    EB --> SQS_BOOK
-    EB --> SQS_NOTIF
-    SQS_PAY --> PAYMENT_SVC
-    SQS_BOOK --> BOOKING_SVC
-    SQS_NOTIF --> NOTIF_SVC
-    CATALOG_SVC --> REDIS
-    AUTH_SVC --> RDS
-    CATALOG_SVC --> RDS
-    BOOKING_SVC --> RDS
-    PAYMENT_SVC --> RDS
-    NOTIF_SVC --> RDS
-    PAYMENT_SVC --> STRIPE
-    PAYMENT_SVC --> MPAGO
-    NOTIF_SVC --> SES
-    ECS --> ECR
-    ECS --> SM
-    ECS --> CW
-    ECS --> CMAP
-```
 
 **Decisiones de despliegue:**
 
@@ -266,125 +90,6 @@ graph TB
 ---
 
 ### 1.4 Modelo de Dominio
-
-```mermaid
-erDiagram
-    USER {
-        uuid id PK
-        string email
-        string password_hash
-        string role "viajero | hotel | agencia | admin"
-        string first_name
-        string last_name
-        string phone
-        string country
-        timestamp created_at
-    }
-
-    PROPERTY {
-        uuid id PK
-        uuid hotel_user_id FK
-        string name
-        string description
-        string city
-        string country
-        string address
-        float latitude
-        float longitude
-        json amenities
-        json images
-        float base_price
-        string currency
-        string cancellation_policy "non_refundable | partial | full"
-        boolean active
-    }
-
-    ROOM_TYPE {
-        uuid id PK
-        uuid property_id FK
-        string name "Suite, Doble, Individual"
-        int capacity
-        float price_per_night
-        int total_rooms
-        int available_rooms
-        json amenities
-    }
-
-    RATE {
-        uuid id PK
-        uuid room_type_id FK
-        string name "Temporada alta, Promoción"
-        float price_per_night
-        date valid_from
-        date valid_to
-        float discount_percentage
-    }
-
-    BOOKING {
-        uuid id PK
-        uuid user_id FK
-        uuid property_id FK
-        uuid room_type_id FK
-        string status "CART | PENDING_PAYMENT | PENDING_CONFIRMATION | CONFIRMED | REJECTED | CANCELLED"
-        date check_in
-        date check_out
-        int guests
-        float total_amount
-        string currency
-        timestamp hold_expires_at
-        timestamp created_at
-        timestamp confirmed_at
-        timestamp cancelled_at
-        string cancellation_reason
-    }
-
-    PAYMENT {
-        uuid id PK
-        uuid booking_id FK
-        string provider "stripe | mercadopago"
-        string provider_payment_id "pi_xxx / payment_xxx"
-        string status "AUTHORIZED | CAPTURED | CANCELLED | REFUNDED | FAILED"
-        float amount
-        string currency
-        string authorization_token
-        timestamp authorized_at
-        timestamp captured_at
-        timestamp cancelled_at
-        timestamp refunded_at
-    }
-
-    NOTIFICATION {
-        uuid id PK
-        uuid user_id FK
-        uuid booking_id FK
-        string type "email | push"
-        string event "BookingConfirmed | BookingCancelled | PaymentSucceeded | PaymentFailed"
-        string status "pending | sent | failed"
-        json payload
-        timestamp sent_at
-    }
-
-    REVIEW {
-        uuid id PK
-        uuid user_id FK
-        uuid property_id FK
-        uuid booking_id FK
-        int rating "1-5"
-        string comment
-        timestamp created_at
-    }
-
-    USER ||--o{ BOOKING : "realiza"
-    USER ||--o{ PROPERTY : "administra (rol hotel)"
-    USER ||--o{ REVIEW : "escribe"
-    PROPERTY ||--o{ ROOM_TYPE : "tiene"
-    ROOM_TYPE ||--o{ RATE : "tiene tarifas"
-    PROPERTY ||--o{ BOOKING : "recibe"
-    ROOM_TYPE ||--o{ BOOKING : "reserva"
-    BOOKING ||--|| PAYMENT : "tiene"
-    BOOKING ||--o{ NOTIFICATION : "genera"
-    PROPERTY ||--o{ REVIEW : "recibe"
-```
 
 **Esquemas de base de datos (aislamiento lógico):**
 
@@ -402,129 +107,14 @@ Cada servicio accede **exclusivamente** a su propio esquema. Las referencias cru
 
 ## 2. Decisiones Arquitectónicas (ADRs)
 
-### ADR-001: Arquitectura de Microservicios sobre AWS ECS Fargate
-
-**Contexto:** TravelHub necesita una arquitectura que permita escalar servicios de forma independiente, desplegar cambios sin downtime, y que un fallo en un componente (ej: pagos) no afecte a otros (ej: búsquedas).
-
-**Decisión:** Descomponer el sistema en 5 microservicios independientes (User & Auth, Catalog & Availability, Booking, Payment, Notification), desplegados en AWS ECS con Fargate.
-
-**Alternativas consideradas:**
-- **Monolito modular:** Más simple de desarrollar pero no cumple con los requisitos de escalabilidad independiente ni de aislamiento de fallos.
-- **Kubernetes (EKS):** Mayor flexibilidad pero complejidad operacional excesiva para un equipo de 4 personas en 16 semanas.
-- **Lambda (Serverless):** Buen escalado automático pero cold starts impactan los SLAs de latencia (≤800ms para búsquedas).
-
-**Consecuencias:**
-- (+) Escalado independiente por servicio (ej: más instancias de Catalog en picos de búsqueda sin escalar Payment).
-- (+) Aislamiento de fallos: un error en Payment no afecta búsquedas.
-- (+) Despliegues independientes con rolling updates y zero-downtime.
-- (+) Fargate elimina la gestión de servidores EC2.
-- (-) Mayor complejidad en la comunicación entre servicios (eventos, service discovery).
-- (-) Debugging distribuido requiere observabilidad centralizada (CloudWatch).
-
----
-
-### ADR-002: Comunicación Asíncrona con EventBridge + SQS
-
-**Contexto:** El enunciado identifica como problema crítico que *"el sistema de pago acoplado al motor de reserva hace que fallos en pagos afecten toda la plataforma"*. Además, los SLAs separan creación de reserva (≤1.5s) y procesamiento de pago (≤3s) como operaciones independientes.
-
-**Decisión:** Usar Amazon EventBridge como bus de eventos central y Amazon SQS como colas de consumo para la comunicación entre Booking, Payment y Notification. No se usan llamadas HTTP síncronas entre estos servicios.
-
-**Alternativas consideradas:**
-- **HTTP síncrono entre servicios:** Más simple pero acopla los SLAs (reserva + pago = 4.5s, violando ambos). Si Stripe se cae, se caen las reservas.
-- **SNS + SQS:** Viable, pero EventBridge ofrece enrutamiento basado en contenido (filtrar por tipo de evento) sin código adicional.
-- **Apache Kafka:** Excesivo para el volumen del MVP (~18,000 reservas/mes) y requiere gestión de infraestructura.
-
-**Consecuencias:**
-- (+) El usuario recibe respuesta de reserva en ≤1.5s sin esperar al pago.
-- (+) Si Stripe/MercadoPago fallan, las búsquedas y reservas siguen funcionando.
-- (+) SQS ofrece reintentos automáticos y Dead Letter Queue para mensajes fallidos.
-- (+) EventBridge permite agregar nuevos consumidores sin modificar productores.
-- (-) Consistencia eventual: hay una ventana donde la reserva existe pero el pago aún no se procesa.
-- (-) Mayor complejidad para rastrear el flujo completo de una transacción (requiere correlation IDs).
-
----
-
-### ADR-003: Patrón Authorization & Capture para Pagos
-
-**Contexto:** El enunciado requiere que los hoteles puedan confirmar o rechazar reservas manualmente. Si se cobra al usuario antes de la confirmación del hotel, un rechazo implicaría un reembolso (mal UX y costos de transacción). El servicio de pagos debe ser desacoplado y operar de forma asíncrona.
-
-**Decisión:** Implementar el patrón Authorization & Capture de dos fases:
-1. **Fase 1 (Authorization):** Al crear la reserva, se autoriza el monto en la tarjeta del usuario (hold, sin cobro real).
-2. **Fase 2 (Capture/Cancel):** Cuando el hotel confirma, se captura el pago. Si rechaza o expira el timeout, se libera la autorización.
-
-**Alternativas consideradas:**
-- **Cobro inmediato + reembolso:** UX negativa (el usuario ve cargo y luego devolución). Costos adicionales por fees de reembolso. El dinero puede tardar días en retornar.
-- **Cobro al confirmar sin hold:** Riesgo de que la tarjeta ya no tenga fondos cuando el hotel confirme.
-
-**Consecuencias:**
-- (+) El usuario nunca es cobrado si el hotel rechaza (la autorización se libera sin cargo).
-- (+) Garantiza que los fondos estén disponibles al momento de la captura.
-- (+) Soportado nativamente por Stripe (`capture_method: manual`) y MercadoPago (`capture: false`).
-- (-) La autorización tiene un tiempo límite (~7 días según el banco emisor). El hotel debe confirmar/rechazar dentro de ese plazo.
-- (-) El usuario ve un "cargo pendiente" en su estado de cuenta que puede generar confusión.
-
----
-
-### ADR-004: Base de Datos Compartida con Aislamiento por Esquemas (MVP)
-
-**Contexto:** Un equipo de 4 personas en 16 semanas no puede operar y mantener 5 bases de datos independientes. Sin embargo, la arquitectura debe estar preparada para separar bases de datos en el futuro (especialmente Payment por requisitos PCI-DSS).
-
-**Decisión:** Usar una única instancia Amazon RDS PostgreSQL Multi-AZ con esquemas separados por servicio (`users`, `catalog`, `booking`, `payments`, `notifications`). Cada microservicio accede exclusivamente a su propio esquema. No se permiten JOINs entre esquemas.
-
-**Alternativas consideradas:**
-- **Una BD por servicio desde el inicio:** Ideal para microservicios puros, pero operacionalmente inviable con el equipo y timeline disponibles.
-- **BD compartida sin aislamiento:** Más simple pero crea acoplamiento a nivel de datos que dificulta separación futura.
-
-**Consecuencias:**
-- (+) Operación simplificada: un solo RDS Multi-AZ que gestionar.
-- (+) El aislamiento por esquemas mantiene la separación lógica, facilitando la migración futura.
-- (+) Las referencias cruzadas usan solo IDs, no JOINs, por lo que el código no cambia al separar.
-- (-) Un pico en un servicio (ej: búsquedas) puede impactar la BD compartida. Se mitiga con Redis como caché.
-- (-) No cumple PCI-DSS estrictamente (Payment debería tener BD aislada). Esto es una mejora post-MVP documentada.
-
----
-
-### ADR-005: Caché Distribuido con Redis para Cumplir SLAs de Latencia
-
-**Contexto:** El SLA de búsqueda es ≤800ms (p95), pero el sistema actual tarda 3-5 segundos. Las búsquedas son el flujo de mayor volumen y la BD llegaría al 85% de CPU en picos si todas las consultas van directo a PostgreSQL.
-
-**Decisión:** Implementar Amazon ElastiCache (Redis) como capa de caché con patrón Cache-Aside:
-- Resultados de búsqueda: TTL 1-2 minutos
-- Detalle de propiedad: TTL 15-30 minutos
-- Tarifas y disponibilidad: TTL 30-60 segundos
-- Sesiones de usuario y tokens JWT
-
-**Alternativas consideradas:**
-- **Solo optimizar PostgreSQL (índices, query tuning):** Mejora parcial pero no suficiente para ≤800ms bajo carga.
-- **Elasticsearch para búsquedas:** Potente, pero agrega complejidad operacional significativa al MVP.
-- **DynamoDB DAX:** Acoplamiento a DynamoDB; la decisión de usar PostgreSQL ya está tomada.
-
-**Consecuencias:**
-- (+) Reduce latencia de búsqueda de 3-5s a <800ms.
-- (+) Reduce tráfico de lectura a RDS en ~60-70% para el servicio de búsqueda.
-- (+) TTLs cortos para tarifas/disponibilidad mantienen datos razonablemente frescos.
-- (-) Eventual inconsistencia: una tarifa actualizada puede tardar hasta 60s en reflejarse en caché.
-- (-) Complejidad adicional de invalidación de caché cuando un hotel actualiza disponibilidad.
-
----
-
-### ADR-006: Choreography-based Saga para Transacciones Distribuidas
-
-**Contexto:** El flujo de reserva + pago involucra dos servicios (Booking y Payment) que deben coordinar una transacción distribuida. Si el pago falla después de crear la reserva, se necesita una acción compensatoria (liberar inventario).
-
-**Decisión:** Usar el patrón Saga basado en coreografía: cada servicio publica eventos y reacciona a eventos de otros servicios. No hay un orquestador central.
-
-**Alternativas consideradas:**
-- **Orchestration-based Saga:** Un servicio orquestador central coordina los pasos. Más fácil de rastrear pero crea un punto único de fallo y acoplamiento.
-- **Two-Phase Commit (2PC):** Garantiza consistencia fuerte pero es lento y no escala en sistemas distribuidos.
-
-**Consecuencias:**
-- (+) No hay punto único de fallo: si un servicio cae, los eventos quedan en SQS hasta que se recupere.
-- (+) Cada servicio es autónomo y solo conoce sus propios eventos.
-- (+) Agregar nuevos pasos (ej: verificación de fraude) solo requiere un nuevo consumidor.
-- (-) El flujo completo es más difícil de visualizar (no hay un solo lugar que muestre todos los pasos).
-- (-) Requiere correlation IDs para rastrear una transacción a través de múltiples servicios.
-- (-) Las acciones compensatorias deben ser idempotentes para manejar reintentos de SQS.
+| ID | Decisión | Justificación |
+|----|----------|---------------|
+| **ADR-001** | **Microservicios sobre AWS ECS Fargate.** Se descompone el sistema en 5 microservicios independientes desplegados con Fargate. | Permite escalar cada servicio de forma independiente (ej: más instancias de Catalog sin escalar Payment), aislar fallos (un error en pagos no afecta búsquedas) y desplegar cambios sin downtime mediante rolling updates. Fargate elimina la gestión de servidores. Se descarta Kubernetes (EKS) por complejidad operacional excesiva para un equipo de 4 personas en 16 semanas. |
+| **ADR-002** | **Comunicación asíncrona con EventBridge + SQS.** Booking, Payment y Notification se comunican exclusivamente mediante eventos, sin llamadas HTTP síncronas entre ellos. | El enunciado identifica como problema que el sistema de pago está acoplado al motor de reserva. Los SLAs de reserva (≤1.5s) y pago (≤3s) son independientes; si se comunican síncronamente, se suman (4.5s) y ambos se violan. Con eventos, el usuario recibe respuesta inmediata y el pago se procesa en background. Si Stripe se cae, las reservas siguen funcionando. |
+| **ADR-003** | **Authorization & Capture en dos fases para pagos.** Al reservar se autoriza el monto (hold sin cobro). Cuando el hotel confirma se captura; si rechaza se libera. | Los hoteles deben poder confirmar o rechazar reservas. Si se cobra antes de la confirmación, un rechazo implica reembolso (mala UX, costos de transacción, demora de días). Con Authorization & Capture el usuario nunca es cobrado si el hotel rechaza. Soportado nativamente por Stripe (`capture_method: manual`) y MercadoPago (`capture: false`). |
+| **ADR-004** | **BD compartida con aislamiento por esquemas (MVP).** Una única instancia RDS PostgreSQL Multi-AZ con esquemas separados por servicio. Cada servicio accede solo a su esquema, sin JOINs cruzados. | Un equipo de 4 personas en 16 semanas no puede operar 5 bases de datos. El aislamiento por esquemas mantiene la separación lógica y las referencias cruzadas usan solo IDs, por lo que el código no cambia al separar BD en el futuro (empezando por Payment para PCI-DSS). |
+| **ADR-005** | **Caché distribuido con Redis (ElastiCache).** Cache-Aside para búsquedas (TTL 1-2 min), detalle de propiedad (TTL 15-30 min), tarifas (TTL 30-60s) y sesiones. | El SLA de búsqueda es ≤800ms (p95) pero el sistema actual tarda 3-5s. La BD llegaría al 85% de CPU en picos si todas las consultas van directo a PostgreSQL. Redis reduce la latencia y el tráfico de lectura a RDS en ~60-70%. |
+| **ADR-006** | **Saga basada en coreografía para transacciones distribuidas.** Cada servicio publica eventos y reacciona a eventos de otros. No hay orquestador central. | El flujo reserva + pago involucra dos servicios que deben coordinarse. Con coreografía no hay punto único de fallo: si un servicio cae, los eventos quedan en SQS hasta que se recupere. Agregar nuevos pasos (ej: verificación de fraude) solo requiere un nuevo consumidor sin modificar los existentes. |
 
 ---
 
@@ -532,57 +122,57 @@ Cada servicio accede **exclusivamente** a su propio esquema. Las referencias cru
 
 ### 3.1 Tácticas por Atributo de Calidad
 
-#### Performance
+#### Rendimiento
 
 | Táctica                | Aplicación                                                               | SLA que atiende                                    |
 | ---------------------- | ------------------------------------------------------------------------ | -------------------------------------------------- |
 | **Cache-Aside**        | Redis (ElastiCache) para búsquedas, detalle de propiedad, tarifas        | Búsqueda ≤800ms (p95), Detalle ≤500ms (p95)        |
 | **Connection Pooling** | Pool de conexiones a PostgreSQL en cada microservicio (SQLAlchemy)       | Todas las operaciones de BD                        |
-| **Async Processing**   | Pago procesado vía EventBridge+SQS, no síncrono                          | Reserva ≤1.5s (p95), Pago ≤3s (p95) independientes |
+| **Procesamiento Asíncrono** | Pago procesado vía EventBridge+SQS, no síncrono                    | Reserva ≤1.5s (p95), Pago ≤3s (p95) independientes |
 | **CDN**                | CloudFront para assets estáticos del frontend                            | Tiempo de carga inicial de la aplicación           |
-| **Database Indexing**  | Índices en columnas de búsqueda frecuente (city, dates, capacity, price) | Búsqueda ≤800ms (p95)                              |
+| **Indexación de BD**   | Índices en columnas de búsqueda frecuente (city, dates, capacity, price) | Búsqueda ≤800ms (p95)                              |
 
-#### Availability (99.95% uptime objetivo)
+#### Disponibilidad (99.95% uptime objetivo)
 
 | Táctica                            | Aplicación                                                                                                      |
 | ---------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| **Active Redundancy (Multi-AZ)**   | ECS Fargate y RDS desplegados en múltiples zonas de disponibilidad                                              |
+| **Redundancia Activa (Multi-AZ)**  | ECS Fargate y RDS desplegados en múltiples zonas de disponibilidad                                              |
 | **Health Checks**                  | ALB verifica salud de cada servicio ECS cada 10 segundos                                                        |
-| **Automatic Restart**              | ECS reinicia tareas (contenedores) que fallan automáticamente                                                   |
+| **Reinicio Automático**            | ECS reinicia tareas (contenedores) que fallan automáticamente                                                   |
 | **Rolling Update**                 | ECS reemplaza tareas gradualmente durante deploys, validando health checks                                      |
-| **Retry with Exponential Backoff** | SQS reintenta mensajes fallidos automáticamente con backoff                                                     |
+| **Reintentos con Backoff Exponencial** | SQS reintenta mensajes fallidos automáticamente con backoff                                                 |
 | **Dead Letter Queue (DLQ)**        | Mensajes que fallan N veces se envían a DLQ para análisis                                                       |
-| **Stateless Services**             | Todos los microservicios son stateless (sesiones en Redis), cualquier instancia puede atender cualquier request |
+| **Servicios Stateless**            | Todos los microservicios son stateless (sesiones en Redis), cualquier instancia puede atender cualquier request |
 
-#### Scalability
+#### Escalabilidad
 
-| Táctica                         | Aplicación                                                                                     |
-| ------------------------------- | ---------------------------------------------------------------------------------------------- |
-| **Horizontal Scaling**          | ECS auto-scaling por CPU/memoria, independiente por servicio                                   |
-| **Load Balancing**              | ALB distribuye tráfico entre instancias de cada servicio                                       |
-| **Database Schema Isolation**   | Esquemas separados en RDS; preparado para split físico post-MVP                                |
-| **Async Workload Distribution** | Colas SQS permiten que múltiples instancias procesen eventos en paralelo (Competing Consumers) |
+| Táctica                              | Aplicación                                                                                     |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------- |
+| **Escalado Horizontal**              | ECS auto-scaling por CPU/memoria, independiente por servicio                                   |
+| **Balanceo de Carga**                | ALB distribuye tráfico entre instancias de cada servicio                                       |
+| **Aislamiento de Esquemas de BD**    | Esquemas separados en RDS; preparado para split físico post-MVP                                |
+| **Distribución Asíncrona de Carga**  | Colas SQS permiten que múltiples instancias procesen eventos en paralelo (Competing Consumers) |
 
-#### Security
+#### Seguridad
 
-| Táctica                     | Aplicación                                                                                  |
-| --------------------------- | ------------------------------------------------------------------------------------------- |
-| **Tokenización**            | Payment Service nunca almacena datos de tarjeta; usa tokens de Stripe/MercadoPago (PCI-DSS) |
-| **Encrypt Data in Transit** | TLS 1.2+ en ALB (certificado gestionado por ACM)                                            |
-| **Encrypt Data at Rest**    | AES-256 en RDS y S3                                                                         |
-| **RBAC**                    | User & Auth Service con roles: viajero, hotel, agencia, administrador                       |
-| **Credential Management**   | AWS Secrets Manager para credenciales de BD, API keys de proveedores                        |
-| **Network Segmentation**    | Microservicios en subredes privadas dentro del VPC; solo ALB es público                     |
+| Táctica                            | Aplicación                                                                                  |
+| ---------------------------------- | ------------------------------------------------------------------------------------------- |
+| **Tokenización**                   | Payment Service nunca almacena datos de tarjeta; usa tokens de Stripe/MercadoPago (PCI-DSS) |
+| **Cifrado en Tránsito**            | TLS 1.2+ en ALB (certificado gestionado por ACM)                                            |
+| **Cifrado en Reposo**              | AES-256 en RDS y S3                                                                         |
+| **Control de Acceso por Roles (RBAC)** | User & Auth Service con roles: viajero, hotel, agencia, administrador                   |
+| **Gestión de Credenciales**        | AWS Secrets Manager para credenciales de BD, API keys de proveedores                        |
+| **Segmentación de Red**            | Microservicios en subredes privadas dentro del VPC; solo ALB es público                     |
 
-#### Modifiability
+#### Modificabilidad
 
-| Táctica                    | Aplicación                                                                               |
-| -------------------------- | ---------------------------------------------------------------------------------------- |
-| **Split Module**           | 5 microservicios con responsabilidades claramente delimitadas                            |
-| **Loose Coupling**         | EventBridge + SQS desacopla Booking ↔ Payment ↔ Notification                             |
-| **Encapsulate**            | Cada servicio accede solo a su esquema de BD; sin JOINs entre esquemas                   |
-| **API Contracts**          | Interfaces bien definidas en OpenAPI/Swagger entre servicios                             |
-| **Independent Deployment** | CI/CD con detección de cambios por carpeta; un servicio se despliega sin tocar los demás |
+| Táctica                       | Aplicación                                                                               |
+| ----------------------------- | ---------------------------------------------------------------------------------------- |
+| **División en Módulos**       | 5 microservicios con responsabilidades claramente delimitadas                            |
+| **Acoplamiento Débil**        | EventBridge + SQS desacopla Booking ↔ Payment ↔ Notification                             |
+| **Encapsulamiento**           | Cada servicio accede solo a su esquema de BD; sin JOINs entre esquemas                   |
+| **Contratos de API**          | Interfaces bien definidas en OpenAPI/Swagger entre servicios                             |
+| **Despliegue Independiente**  | CI/CD con detección de cambios por carpeta; un servicio se despliega sin tocar los demás |
 
 ---
 
@@ -612,34 +202,29 @@ sequenceDiagram
     actor U as Viajero
     participant FE as App Web / Móvil
     participant ALB as ALB
-    participant CAT as Catalog & Availability Service
-    participant REDIS as Redis Cache
-    participant DB as PostgreSQL (catalog)
+    participant CAT as Catalog Service
+    participant REDIS as Redis
+    participant DB as PostgreSQL
 
-    U->>FE: Busca hospedaje<br/>(ciudad, fechas, capacidad, precio)
-    FE->>ALB: GET /api/catalog/search?city=...&dates=...
-    ALB->>CAT: Routing por path
+    U->>FE: Busca hospedaje
+    FE->>ALB: GET /api/catalog/search
+    ALB->>CAT: Enruta petición
 
-    CAT->>REDIS: Buscar en caché<br/>(key: search:{city}:{dates}:{capacity})
+    CAT->>REDIS: Consultar caché
 
     alt Cache HIT
-        REDIS-->>CAT: Resultados cacheados
+        REDIS-->>CAT: Resultados
     else Cache MISS
-        CAT->>DB: SELECT properties, rooms, rates<br/>WHERE city=... AND available=true<br/>AND dates available AND capacity>=...
+        CAT->>DB: Buscar propiedades disponibles
         DB-->>CAT: Resultados
-        CAT->>REDIS: Guardar en caché (TTL: 1-2 min)
+        CAT->>REDIS: Guardar en caché (TTL 1-2 min)
     end
 
-    CAT->>CAT: Aplicar ranking<br/>(precio, popularidad, reseñas)
-    CAT-->>ALB: 200 OK — Lista de propiedades
-    ALB-->>FE: Respuesta JSON
+    CAT->>CAT: Aplicar ranking
+    CAT-->>ALB: Lista de propiedades
+    ALB-->>FE: Respuesta
     FE-->>U: Muestra resultados
 ```
-
-**Notas:**
-- La clave de caché se construye a partir de los parámetros de búsqueda normalizados.
-- El TTL de 1-2 minutos balancea frescura de datos vs. reducción de carga en BD.
-- Cuando un hotel actualiza disponibilidad, la caché se invalida explícitamente para esa propiedad.
 
 ---
 
@@ -656,41 +241,39 @@ sequenceDiagram
     participant ALB as ALB
     participant BOOK as Booking Service
     participant EB as EventBridge
-    participant SQS_P as Payment Queue (SQS)
+    participant SQS_P as Payment Queue
     participant PAY as Payment Service
     participant STRIPE as Stripe / MercadoPago
-    participant SQS_B as Booking Queue (SQS)
-    participant SQS_N as Notification Queue (SQS)
+    participant SQS_B as Booking Queue
+    participant SQS_N as Notification Queue
     participant NOTIF as Notification Service
 
     U->>FE: Confirma reserva y datos de pago
     FE->>ALB: POST /api/bookings
     ALB->>BOOK: Crear reserva
 
-    BOOK->>BOOK: Validar disponibilidad<br/>Crear reserva (status: PENDING_PAYMENT)<br/>Hold inventario (15 min)
-    BOOK->>EB: Publicar PaymentRequested<br/>{booking_id, amount, currency, payment_token}
-    BOOK-->>ALB: 201 Created — Reserva creada
-    ALB-->>FE: {booking_id, status: PENDING_PAYMENT}
-    FE-->>U: "Reserva creada, procesando pago..."
-
-    Note over EB,SQS_P: EventBridge enruta a Payment Queue
+    BOOK->>BOOK: Validar disponibilidad y crear reserva<br/>Hold inventario (15 min)
+    BOOK->>EB: PaymentRequested
+    BOOK-->>ALB: 201 Reserva creada
+    ALB-->>FE: Reserva creada, pago en proceso
+    FE-->>U: "Procesando pago..."
 
     EB->>SQS_P: PaymentRequested
     SQS_P->>PAY: Consume mensaje
 
-    PAY->>STRIPE: Authorize (capture_method: manual)<br/>amount, currency, payment_token
-    STRIPE-->>PAY: Authorization OK — payment_intent_id
+    PAY->>STRIPE: Autorizar pago (sin cobro)
+    STRIPE-->>PAY: Autorización OK
 
-    PAY->>EB: Publicar PaymentAuthorized<br/>{booking_id, payment_id, payment_intent_id}
+    PAY->>EB: PaymentAuthorized
 
     par Actualizar Booking
         EB->>SQS_B: PaymentAuthorized
         SQS_B->>BOOK: Consume mensaje
-        BOOK->>BOOK: Actualizar status → PENDING_CONFIRMATION
+        BOOK->>BOOK: Estado → PENDING_CONFIRMATION
     and Notificar
         EB->>SQS_N: PaymentAuthorized
         SQS_N->>NOTIF: Consume mensaje
-        NOTIF->>NOTIF: Enviar email al hotel<br/>"Nueva reserva pendiente de confirmación"
+        NOTIF->>NOTIF: Email al hotel: nueva reserva pendiente
     end
 ```
 
@@ -721,40 +304,39 @@ sequenceDiagram
     participant ALB as ALB
     participant BOOK as Booking Service
     participant EB as EventBridge
-    participant SQS_P as Payment Queue (SQS)
+    participant SQS_P as Payment Queue
     participant PAY as Payment Service
     participant STRIPE as Stripe / MercadoPago
-    participant SQS_B as Booking Queue (SQS)
-    participant SQS_N as Notification Queue (SQS)
+    participant SQS_B as Booking Queue
+    participant SQS_N as Notification Queue
     participant NOTIF as Notification Service
 
-    H->>FE: Ve reserva pendiente → Confirmar
+    H->>FE: Confirmar reserva pendiente
     FE->>ALB: POST /api/bookings/{id}/confirm
     ALB->>BOOK: Confirmar reserva
 
-    BOOK->>BOOK: Validar que status = PENDING_CONFIRMATION
-    BOOK->>EB: Publicar PaymentCaptureRequested<br/>{booking_id, payment_id}
-    BOOK-->>ALB: 200 OK — Confirmación en proceso
-    ALB-->>FE: {status: "CONFIRMING"}
-    FE-->>H: "Capturando pago..."
+    BOOK->>BOOK: Validar estado PENDING_CONFIRMATION
+    BOOK->>EB: PaymentCaptureRequested
+    BOOK-->>ALB: 200 OK
+    FE-->>H: "Confirmando..."
 
     EB->>SQS_P: PaymentCaptureRequested
     SQS_P->>PAY: Consume mensaje
 
-    PAY->>STRIPE: Capture payment_intent_id
-    STRIPE-->>PAY: Capture OK
+    PAY->>STRIPE: Capturar pago autorizado
+    STRIPE-->>PAY: Captura OK
 
-    PAY->>EB: Publicar PaymentSucceeded<br/>{booking_id, payment_id, captured_amount}
+    PAY->>EB: PaymentSucceeded
 
     par Actualizar Booking
         EB->>SQS_B: PaymentSucceeded
         SQS_B->>BOOK: Consume mensaje
-        BOOK->>BOOK: Actualizar status → CONFIRMED
-        BOOK->>EB: Publicar BookingConfirmed
-    and Notificar usuario
+        BOOK->>BOOK: Estado → CONFIRMED
+        BOOK->>EB: BookingConfirmed
+    and Notificar
         EB->>SQS_N: PaymentSucceeded
         SQS_N->>NOTIF: Consume mensaje
-        NOTIF->>NOTIF: Email al viajero<br/>"Tu reserva ha sido confirmada"
+        NOTIF->>NOTIF: Email al viajero: reserva confirmada
     end
 ```
 
@@ -767,32 +349,32 @@ sequenceDiagram
     participant ALB as ALB
     participant BOOK as Booking Service
     participant EB as EventBridge
-    participant SQS_P as Payment Queue (SQS)
+    participant SQS_P as Payment Queue
     participant PAY as Payment Service
     participant STRIPE as Stripe / MercadoPago
-    participant SQS_N as Notification Queue (SQS)
+    participant SQS_N as Notification Queue
     participant NOTIF as Notification Service
 
-    H->>FE: Ve reserva pendiente → Rechazar
+    H->>FE: Rechazar reserva pendiente
     FE->>ALB: POST /api/bookings/{id}/reject
     ALB->>BOOK: Rechazar reserva
 
-    BOOK->>BOOK: Validar que status = PENDING_CONFIRMATION
-    BOOK->>BOOK: Actualizar status → REJECTED<br/>Liberar inventario
-    BOOK->>EB: Publicar PaymentCancelRequested<br/>{booking_id, payment_id}
-    BOOK->>EB: Publicar BookingCancelled<br/>{booking_id, reason: "hotel_rejected"}
+    BOOK->>BOOK: Validar estado PENDING_CONFIRMATION
+    BOOK->>BOOK: Estado → REJECTED, liberar inventario
+    BOOK->>EB: PaymentCancelRequested
+    BOOK->>EB: BookingCancelled
     BOOK-->>ALB: 200 OK
-    ALB-->>FE: {status: "REJECTED"}
+    FE-->>H: Reserva rechazada
 
     par Liberar autorización
         EB->>SQS_P: PaymentCancelRequested
         SQS_P->>PAY: Consume mensaje
-        PAY->>STRIPE: Cancel payment_intent_id
-        STRIPE-->>PAY: Authorization released
-    and Notificar usuario
+        PAY->>STRIPE: Cancelar autorización
+        STRIPE-->>PAY: Autorización liberada
+    and Notificar
         EB->>SQS_N: BookingCancelled
         SQS_N->>NOTIF: Consume mensaje
-        NOTIF->>NOTIF: Email al viajero<br/>"Tu reserva fue rechazada por el hotel.<br/>No se realizó ningún cobro."
+        NOTIF->>NOTIF: Email al viajero: reserva rechazada, sin cobro
     end
 ```
 
@@ -815,47 +397,45 @@ sequenceDiagram
     participant ALB as ALB
     participant BOOK as Booking Service
     participant EB as EventBridge
-    participant SQS_P as Payment Queue (SQS)
+    participant SQS_P as Payment Queue
     participant PAY as Payment Service
     participant STRIPE as Stripe / MercadoPago
-    participant SQS_N as Notification Queue (SQS)
+    participant SQS_N as Notification Queue
     participant NOTIF as Notification Service
 
     U->>FE: Cancelar reserva
     FE->>ALB: POST /api/bookings/{id}/cancel
     ALB->>BOOK: Cancelar reserva
 
-    BOOK->>BOOK: Validar que status = CONFIRMED
+    BOOK->>BOOK: Validar estado CONFIRMED
     BOOK->>BOOK: Evaluar política de cancelación
 
-    alt Política: non_refundable
-        BOOK->>BOOK: status → CANCELLED<br/>refund_amount = 0
-    else Política: partial (antes de X días)
-        BOOK->>BOOK: Calcular días hasta check-in<br/>status → CANCELLED<br/>refund_amount = porcentaje del total
-    else Política: full (cancelación libre)
-        BOOK->>BOOK: status → CANCELLED<br/>refund_amount = total
+    alt non_refundable
+        BOOK->>BOOK: Reembolso = $0
+    else partial
+        BOOK->>BOOK: Reembolso = porcentaje según días
+    else full
+        BOOK->>BOOK: Reembolso = total
     end
 
-    BOOK->>BOOK: Liberar inventario
-    BOOK->>EB: Publicar BookingCancelled<br/>{booking_id, refund_amount, reason: "user_cancelled"}
+    BOOK->>BOOK: Estado → CANCELLED, liberar inventario
+    BOOK->>EB: BookingCancelled
 
-    opt refund_amount > 0
-        BOOK->>EB: Publicar RefundRequested<br/>{booking_id, payment_id, refund_amount}
+    opt Reembolso > 0
+        BOOK->>EB: RefundRequested
         EB->>SQS_P: RefundRequested
         SQS_P->>PAY: Consume mensaje
-        PAY->>STRIPE: Refund (amount)
-        STRIPE-->>PAY: Refund OK
-        PAY->>EB: Publicar RefundSucceeded
+        PAY->>STRIPE: Procesar reembolso
+        STRIPE-->>PAY: Reembolso OK
+        PAY->>EB: RefundSucceeded
     end
 
-    BOOK-->>ALB: 200 OK — Cancelación procesada
-    ALB-->>FE: {status: CANCELLED, refund_amount}
-    FE-->>U: "Reserva cancelada. Reembolso: $X"
+    BOOK-->>ALB: 200 OK
+    FE-->>U: Reserva cancelada
 
     EB->>SQS_N: BookingCancelled
     SQS_N->>NOTIF: Consume mensaje
-    NOTIF->>NOTIF: Email al viajero<br/>"Reserva cancelada. Reembolso de $X en 5-10 días."
-    NOTIF->>NOTIF: Email al hotel<br/>"La reserva #ID fue cancelada por el viajero."
+    NOTIF->>NOTIF: Email al viajero y al hotel
 ```
 
 **Políticas de cancelación soportadas:**
@@ -876,38 +456,35 @@ sequenceDiagram
 ```mermaid
 sequenceDiagram
     participant EB as EventBridge
-    participant SQS_N as Notification Queue (SQS)
-    participant DLQ as Dead Letter Queue (SQS)
-    participant NOTIF as Notification Service<br/>(N instancias)
+    participant SQS_N as Notification Queue
+    participant DLQ as Dead Letter Queue
+    participant NOTIF as Notification Service (N instancias)
     participant SES as Amazon SES
     participant PUSH as Push Provider
-    participant DB as PostgreSQL (notifications)
+    participant DB as PostgreSQL
 
-    Note over EB,SQS_N: Eventos llegan de Booking y Payment
+    EB->>SQS_N: Evento de dominio
 
-    EB->>SQS_N: BookingConfirmed / BookingCancelled /<br/>PaymentSucceeded / PaymentFailed
+    SQS_N->>NOTIF: Consume mensaje
 
-    SQS_N->>NOTIF: Consume mensaje<br/>(competing consumers: N instancias)
-
-    NOTIF->>NOTIF: Determinar tipo de notificación<br/>y destinatario(s)
-
-    NOTIF->>DB: Registrar notificación<br/>(status: pending)
+    NOTIF->>NOTIF: Determinar tipo y destinatario
+    NOTIF->>DB: Registrar notificación
 
     par Email
-        NOTIF->>SES: Enviar email transaccional
-        SES-->>NOTIF: Enviado OK
-    and Push (si aplica)
-        NOTIF->>PUSH: Enviar push notification
-        PUSH-->>NOTIF: Enviado OK
+        NOTIF->>SES: Enviar email
+        SES-->>NOTIF: OK
+    and Push
+        NOTIF->>PUSH: Enviar push
+        PUSH-->>NOTIF: OK
     end
 
-    NOTIF->>DB: Actualizar notificación<br/>(status: sent)
+    NOTIF->>DB: Marcar como enviada
 
     alt Fallo en envío
-        NOTIF->>DB: Actualizar (status: failed)
-        Note over SQS_N: SQS reintenta automáticamente<br/>(hasta N reintentos)
+        NOTIF->>DB: Marcar como fallida
+        Note over SQS_N: SQS reintenta automáticamente
         alt Reintentos agotados
-            SQS_N->>DLQ: Mensaje a Dead Letter Queue<br/>para análisis manual
+            SQS_N->>DLQ: Dead Letter Queue
         end
     end
 ```
