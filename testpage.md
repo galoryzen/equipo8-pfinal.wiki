@@ -18,7 +18,7 @@
     - [ADR-006: Choreography-based Saga para Transacciones Distribuidas](#adr-006-choreography-based-saga-para-transacciones-distribuidas)
   - [3. Tácticas y Patrones de Arquitectura](#3-tácticas-y-patrones-de-arquitectura)
     - [3.1 Tácticas por Atributo de Calidad](#31-tácticas-por-atributo-de-calidad)
-      - [Rendimiento](#rendimiento)
+      - [Desempeño](#desempeño)
       - [Disponibilidad (99.95% uptime objetivo)](#disponibilidad-9995-uptime-objetivo)
       - [Escalabilidad](#escalabilidad)
       - [Seguridad](#seguridad)
@@ -122,57 +122,61 @@ Cada servicio accede **exclusivamente** a su propio esquema. Las referencias cru
 
 ### 3.1 Tácticas por Atributo de Calidad
 
-#### Rendimiento
+#### Desempeño
 
-| Táctica                | Aplicación                                                               | SLA que atiende                                    |
-| ---------------------- | ------------------------------------------------------------------------ | -------------------------------------------------- |
-| **Cache-Aside**        | Redis (ElastiCache) para búsquedas, detalle de propiedad, tarifas        | Búsqueda ≤800ms (p95), Detalle ≤500ms (p95)        |
-| **Connection Pooling** | Pool de conexiones a PostgreSQL en cada microservicio (SQLAlchemy)       | Todas las operaciones de BD                        |
-| **Procesamiento Asíncrono** | Pago procesado vía EventBridge+SQS, no síncrono                    | Reserva ≤1.5s (p95), Pago ≤3s (p95) independientes |
-| **CDN**                | CloudFront para assets estáticos del frontend                            | Tiempo de carga inicial de la aplicación           |
-| **Indexación de BD**   | Índices en columnas de búsqueda frecuente (city, dates, capacity, price) | Búsqueda ≤800ms (p95)                              |
+| Táctica | Aplicación | SLA que atiende |
+| ------- | ---------- | --------------- |
+| **Múltiples copias de datos** | Redis (ElastiCache) como caché de búsquedas, tarifas y sesiones; CloudFront CDN para assets estáticos | Búsqueda ≤800ms (p95), Detalle ≤500ms (p95) |
+| **Introducir concurrencia** | FastAPI async/await; procesamiento de pagos y notificaciones vía EventBridge+SQS sin bloquear el hilo principal | Reserva ≤1.5s (p95), Pago ≤3s (p95) independientes |
+| **Múltiples copias de computación** | ECS auto-scaling: múltiples instancias por servicio; Competing Consumers en colas SQS | Picos de hasta 800 TPM |
+| **Manejar la rata de muestreo** | TTL en caché Redis (1-2 min búsquedas, 30-60s tarifas): no se consulta BD en cada request | Búsqueda ≤800ms (p95) |
+| **Dar prioridad a los eventos** | Colas SQS separadas: Payment Queue (crítico) vs Notification Queue (no crítico); flujos de pago no compiten con notificaciones | Pago ≤3s (p95) |
+| **Reducir el overhead** | Service Discovery con DNS interno (Cloud Map); comunicación entre servicios dentro de la misma VPC sin salir a Internet | Todas las operaciones internas |
+| **Limitar tiempo de ejecución** | Timeouts en llamadas a Stripe/MercadoPago; SQS visibility timeout libera mensaje si no se procesa a tiempo | Pago ≤3s (p95) |
+| **Planificar el uso de recursos** | Connection Pooling a PostgreSQL; hold de 15 min que reserva inventario y libera automáticamente al expirar | Operaciones de BD |
 
 #### Disponibilidad (99.95% uptime objetivo)
 
-| Táctica                            | Aplicación                                                                                                      |
-| ---------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| **Redundancia Activa (Multi-AZ)**  | ECS Fargate y RDS desplegados en múltiples zonas de disponibilidad                                              |
-| **Health Checks**                  | ALB verifica salud de cada servicio ECS cada 10 segundos                                                        |
-| **Reinicio Automático**            | ECS reinicia tareas (contenedores) que fallan automáticamente                                                   |
-| **Rolling Update**                 | ECS reemplaza tareas gradualmente durante deploys, validando health checks                                      |
-| **Reintentos con Backoff Exponencial** | SQS reintenta mensajes fallidos automáticamente con backoff                                                 |
-| **Dead Letter Queue (DLQ)**        | Mensajes que fallan N veces se envían a DLQ para análisis                                                       |
-| **Servicios Stateless**            | Todos los microservicios son stateless (sesiones en Redis), cualquier instancia puede atender cualquier request |
+| Táctica | Aplicación |
+| ------- | ---------- |
+| **Redundancia activa** | ECS Fargate y RDS desplegados en múltiples zonas de disponibilidad (Multi-AZ) |
+| **Monitoreo (Heartbeat)** | ALB verifica salud de cada servicio ECS cada 10 segundos mediante health checks |
+| **Reinicio automático** | ECS reinicia tareas (contenedores) que fallan automáticamente |
+| **Prevención de excepciones** | Servicios stateless (sesiones en Redis); cualquier instancia puede atender cualquier request sin estado local |
+| **Reintentos** | SQS reintenta mensajes fallidos automáticamente con backoff exponencial |
+| **Cola de mensajes fallidos (DLQ)** | Mensajes que fallan N veces se envían a Dead Letter Queue para análisis sin perder datos |
+| **Remoción del servicio** | Rolling updates en ECS: reemplaza tareas gradualmente validando health checks antes de retirar la versión anterior |
 
 #### Escalabilidad
 
-| Táctica                              | Aplicación                                                                                     |
-| ------------------------------------ | ---------------------------------------------------------------------------------------------- |
-| **Escalado Horizontal**              | ECS auto-scaling por CPU/memoria, independiente por servicio                                   |
-| **Balanceo de Carga**                | ALB distribuye tráfico entre instancias de cada servicio                                       |
-| **Aislamiento de Esquemas de BD**    | Esquemas separados en RDS; preparado para split físico post-MVP                                |
-| **Distribución Asíncrona de Carga**  | Colas SQS permiten que múltiples instancias procesen eventos en paralelo (Competing Consumers) |
+| Táctica | Aplicación |
+| ------- | ---------- |
+| **Escalado horizontal** | ECS auto-scaling por CPU/memoria, independiente por servicio |
+| **Distribución de carga** | ALB distribuye tráfico entre instancias de cada servicio |
+| **Particionamiento de datos** | Esquemas separados en RDS por servicio; preparado para split físico post-MVP |
+| **Procesamiento distribuido** | Colas SQS permiten que múltiples instancias procesen eventos en paralelo (Competing Consumers) |
 
 #### Seguridad
 
-| Táctica                            | Aplicación                                                                                  |
-| ---------------------------------- | ------------------------------------------------------------------------------------------- |
-| **Tokenización**                   | Payment Service nunca almacena datos de tarjeta; usa tokens de Stripe/MercadoPago (PCI-DSS) |
-| **Cifrado en Tránsito**            | TLS 1.2+ en ALB (certificado gestionado por ACM)                                            |
-| **Cifrado en Reposo**              | AES-256 en RDS y S3                                                                         |
-| **Control de Acceso por Roles (RBAC)** | User & Auth Service con roles: viajero, hotel, agencia, administrador                   |
-| **Gestión de Credenciales**        | AWS Secrets Manager para credenciales de BD, API keys de proveedores                        |
-| **Segmentación de Red**            | Microservicios en subredes privadas dentro del VPC; solo ALB es público                     |
+| Táctica | Aplicación |
+| ------- | ---------- |
+| **Resistir ataques: Autenticar usuarios** | JWT + roles (RBAC) en User & Auth Service: viajero, hotel, agencia, administrador |
+| **Resistir ataques: Autorizar usuarios** | Control de acceso basado en roles; cada endpoint valida permisos del rol |
+| **Resistir ataques: Mantener confidencialidad** | TLS 1.2+ en tránsito (ALB + ACM); AES-256 en reposo (RDS, S3); tokenización de datos de tarjeta (PCI-DSS) |
+| **Resistir ataques: Limitar acceso** | Microservicios en subredes privadas dentro del VPC; solo ALB es público |
+| **Detectar ataques** | Amazon CloudWatch con alarmas sobre patrones anómalos (picos de errores 4xx/5xx, accesos inusuales) |
+| **Recuperarse de ataques: Gestión de credenciales** | AWS Secrets Manager para credenciales de BD y API keys; rotación sin redespliegue |
 
 #### Modificabilidad
 
-| Táctica                       | Aplicación                                                                               |
-| ----------------------------- | ---------------------------------------------------------------------------------------- |
-| **División en Módulos**       | 5 microservicios con responsabilidades claramente delimitadas                            |
-| **Acoplamiento Débil**        | EventBridge + SQS desacopla Booking ↔ Payment ↔ Notification                             |
-| **Encapsulamiento**           | Cada servicio accede solo a su esquema de BD; sin JOINs entre esquemas                   |
-| **Contratos de API**          | Interfaces bien definidas en OpenAPI/Swagger entre servicios                             |
-| **Despliegue Independiente**  | CI/CD con detección de cambios por carpeta; un servicio se despliega sin tocar los demás |
+| Táctica | Aplicación |
+| ------- | ---------- |
+| **Reducir el tamaño del módulo** | 5 microservicios con responsabilidades claramente delimitadas; cada uno maneja un dominio acotado |
+| **Incrementar la cohesión** | Cada servicio agrupa funcionalidades relacionadas (ej: todo lo de pagos en Payment Service, todo lo de búsqueda en Catalog) |
+| **Reducir el acoplamiento** | EventBridge + SQS desacopla Booking ↔ Payment ↔ Notification; cada servicio accede solo a su esquema de BD |
+| **Usar intermediarios** | EventBridge como intermediario entre productores y consumidores de eventos; ALB como intermediario entre clientes y servicios |
+| **Diferir el enlace** | Adapter/Strategy en Payment Service: el proveedor de pago (Stripe/MercadoPago) se selecciona en tiempo de ejecución sin cambiar código |
+| **Despliegue independiente** | CI/CD con detección de cambios por carpeta; un servicio se despliega sin tocar los demás |
 
 ---
 
