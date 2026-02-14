@@ -11,7 +11,7 @@ Usando la técnica de cache-aside combinada con escalado horizontal queremos dem
 ## Resultados Esperados
 
 - Latencia p95 de búsqueda ≤ 800ms bajo carga de hora pico (≥ 400 TPM).
-- Tasa de errores 5xx mantenida en < 0.1% durante la prueba.
+- Tasa de errores: priorizar la detección y minimización de `429` (Too Many Requests) y `408` (Request Timeout); mantener `5xx` por debajo de 0.1% como objetivo secundario.
 
 ## Recursos Requeridos
 
@@ -21,7 +21,7 @@ Usando la técnica de cache-aside combinada con escalado horizontal queremos dem
 - Orquestación / Hosting: AWS ECS (Fargate) con ALB; Kubernetes opcional.
 - Base de datos: PostgreSQL (RDS) — accesado por `CatalogClient`.
 - Caché: Redis (ElastiCache) siguiendo patrón cache-aside.
-- Observabilidad: OpenTelemetry (traces), Jaeger, Prometheus + Grafana y/o AWS CloudWatch.
+- Observabilidad: AWS CloudWatch para métricas de infraestructura (DB, CPU, red). El cálculo de latencias y reportes de prueba será realizado por la herramienta de carga (`k6` o `Locust`).
 - Pruebas de carga: k6 o Locust (escenarios 400–600 TPM).
 - Herramienta de análisis: Grafana/Prometheus y scripts Python (pandas); Google Sheets opcional.
 - Librerías: redis-py, SQLAlchemy 2.0, HTTPX, Pydantic v2.
@@ -49,8 +49,9 @@ Total: 16 horas (4 horas por desarrollador)
 
 ## Hipótesis de Diseño
 
-- Con cache-aside y réplicas suficientes del `SearchService`, el p95 se mantendrá ≤ 800ms bajo 400–600 TPM.
+- Con cache-aside y un aprovisionamiento de réplicas dinámicas del `SearchService`, el p95 se mantendrá ≤ 800ms bajo 400–600 TPM.
 - Si el hit ratio cae por debajo de ~50–60% o las invalidaciones son frecuentes, el SLO se verá comprometido.
+ - La creación y mantenimiento de índices adecuados en `CatalogDB` (columnas como `ciudad`, `fecha_inicio`, `fecha_fin`, `capacidad` y condiciones de disponibilidad) reducirá la latencia de consultas en cache-miss y contribuirá a alcanzar el objetivo de p95.
 
 ## Punto de Sensibilidad
 
@@ -66,37 +67,49 @@ para evitar degradación en la experiencia de búsqueda y pérdidas de conversi�
 
 ## Nivel de Incertidumbre
 
-Medio — asociado a la arquitectura (coherencia de caché e impacto en la BD), no al experimento en sí.
+Medio — debido a que la coherencia de la caché, su estrategia de invalidación y la carga puesta por las múltiples réplicas son la principal incógnita del experimento.
 
 ## Estilos de arquitectura asociados
 
 - Microservicios: despliegues independientes y escalado horizontal.
 - Event-Driven Architecture (EDA): sincronización asíncrona de proyecciones/caches.
 
-## Tácticas de seguridad
+## Tácticas de rendimiento
 
 Táctica | Descripción
 ---|---
-Tokenización en origen | Los datos sensibles se transforman en tokens en el cliente antes de transmitirse.
-Cifrado en tránsito (TLS) | Todos los conectores usan HTTPS/TLS para proteger información en tránsito.
-Firma del payload | El payload tokenizado se firma para garantizar integridad y origen.
-Timestamp del mensaje | Se adjunta un timestamp al payload para limitar su validez temporal.
-No propagación de datos sensibles | Los microservicios procesan tokens y metadatos, no datos sensibles en texto plano.
+Cache-aside (Redis) | Uso de cache-aside con claves compuestas por criterios de búsqueda; TTL y políticas de invalidación controladas para reducir cargas a la BD.
+Indexación | Creación y mantenimiento de índices en columnas usadas por filtros y ordenamientos (ciudad, fechas, disponibilidad, capacidad) para acelerar consultas.
+Aprovisionamiento de réplicas dinámicas | Auto-scaling horizontal con réplicas activadas/desactivadas según demanda para mantener p95 objetivo.
+Read replicas y particionado de lecturas | Desacoplar lecturas pesadas hacia réplicas de solo lectura para reducir latencia en la BD primaria.
+Connection pooling | Pooling eficiente de conexiones a PostgreSQL para evitar latencias por apertura/cierre de conexiones.
+Rate limiting y backpressure | Limitar y encolar solicitudes en el borde (ALB/API Gateway) para proteger la capa de aplicación y la BD.
+Circuit breakers y retries con jitter | Evitar ráfagas de reintentos que colapsen la BD; usar políticas exponenciales con jitter.
+Warm-up / pre-populate cache | Precalentar cachés y/o pre-popular datos críticos antes de la ventana de alta demanda para mejorar hit ratio.
+Monitoreo y alerting | Métricas y alertas para hit ratio, latencias p50/p95/p99, tasa de 429/408/5xx y utilización de BD (CPU, IOPS).
 
 ## Listado de componentes
 
 Componente | Propósito y comportamiento esperado | Tecnología asociada
 ---|---|---
-Cliente Web | Genera peticiones; tokeniza datos en origen, firma y transmite sin datos sensibles en texto plano. | React, TypeScript, SDK del proveedor de pago
-API Gateway | Recibe peticiones y las enruta al servicio backend; no inspecciona datos sensibles y mantiene TLS end-to-end. | NGINX / ALB
-Microservicio (Payments/Search) | Recibe tokens y metadatos; no almacena datos sensibles en texto plano. | Python, FastAPI, SQLite/PostgreSQL
+`SearchService` | Servicio principal que atiende solicitudes de búsqueda, aplica cache-aside y expone métricas de latencia. | Python, FastAPI + Uvicorn
+`Cache (Redis)` | Cache-aside con TTLs y métricas de hit/miss; responsable de reducir cargas a la BD y mejorar latencias. | Redis / ElastiCache
+`CatalogDB` | Base de datos relacional con inventario y disponibilidad; optimizada mediante índices y replicas de lectura. | PostgreSQL (RDS)
+`Load Balancer (ALB)` | Distribuye tráfico hacia réplicas del `SearchService` y aplica políticas de rate limiting si configurado. | AWS ALB
+`Load Generator` | Generador de carga para simular tráfico real y medir latencias/errores (k6 o Locust). | k6 / Locust
+`Observability` | Recolección de métricas infra (CPU, IOPS DB, latencias) y alarmas; CloudWatch guarda métricas y alarmas. | AWS CloudWatch
+`Orquestador / Auto-scaling` | Despliegue y autoscaling de réplicas del servicio según políticas y métricas. | AWS ECS (Fargate) / Auto Scaling
 
 ## Conectores evaluados
 
 Conector | Comportamiento deseado en el experimento | Tecnología asociada
 ---|---|---
-Entre cliente y API Gateway | Petición recibida con datos tokenizados y firmados, transmitida sobre TLS. | HTTPS, TLS, React/TypeScript, SDK
-Entre API Gateway y microservicio | Solicitud transmitida sobre TLS conteniendo tokens, firma y timestamp. | HTTPS, FastAPI, Python
+Load Generator → ALB | Generación de tráfico a través del ALB para simular acceso real; ALB aplica rate limits si configurado. | k6/Locust → AWS ALB
+ALB → `SearchService` | Distribución de solicitudes entre réplicas; salud, sticky sessions si necesarias y soporte de TLS. | AWS ALB → FastAPI (Uvicorn)
+`SearchService` → Redis | Lectura/escritura cache-aside; consultas rápidas, TTL, métricas de hit/miss y operaciones de invalidación. | redis-py → Redis / ElastiCache
+`SearchService` → CatalogDB | Consultas en cache-miss; uso de índices y connection pooling; posibilidad de derivar lecturas a réplicas. | SQLAlchemy → PostgreSQL (RDS)
+Observability → CloudWatch | Envío de métricas infra (CPU, IOPS DB, latencia de red) y logs de sistema; alarmas para thresholds críticos. | AWS CloudWatch
+`SearchService` → Trace/Logs collector (opcional) | Exportar trazas y logs para diagnóstico en pruebas fallidas (opcional, para trazabilidad detallada). | OpenTelemetry (opcional)
 
 ## Tecnología asociada al experimento
 
@@ -111,7 +124,7 @@ Entre API Gateway y microservicio | Solicitud transmitida sobre TLS conteniendo 
 
 Integrante | Tareas a realizar | Esfuerzo estimado
 ---|---|---:|
-Isaac Blanco | Diseño del flujo de seguridad (TLS + tokenización + firma + timestamp). Definición de criterios de éxito y métricas del experimento. Revisión final del diseño arquitectónico. | 4 h
-Nicolás Calero | Implementación de la tokenización usando el SDK del proveedor en el frontend. Envío del payload tokenizado con firma y timestamp. | 4 h
-José García | Configuración del API Gateway para asegurar HTTPS end-to-end. Verificación de la correcta propagación del payload sin datos sensibles. Pruebas básicas de conectividad y flujo. | 4 h
-Raúl López | Captura de tráfico en los conectores del experimento. Análisis del tráfico para validar la ausencia de texto plano. Consolidación de evidencias y resultados. | 4 h
+Isaac Blanco | Definición del SLO y criterios de éxito; diseño del plan de medición (métricas, dashboards, alarmas). | 4 h
+Nicolás Calero | Implementación y pruebas del `CacheClient` (Redis): métricas de hit/miss, TTL y scripts para pre-populate de cache. | 4 h
+José García | Preparar Dockerfile y despliegue en ECS/Fargate; configurar ALB, target groups y políticas de auto-scaling dinámico. | 4 h
+Raúl López | Diseñar y ejecutar escenarios de carga con `k6`/`Locust`; recolectar latencias p50/p95/p99, tasas 429/408/5xx y generar reportes. | 4 h
