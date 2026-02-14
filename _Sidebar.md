@@ -55,3 +55,4 @@ ___
 
 - [Experimento 1](Experimento-1)
 - [Experimento 2](Experimento-2)
+- [Arquitectura Detallada](Arquitectura Detallada)
