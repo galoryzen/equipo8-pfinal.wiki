@@ -51,7 +51,8 @@ Total: 16 horas (4 horas por desarrollador)
 
 - Con cache-aside y un aprovisionamiento de réplicas dinámicas del `SearchService`, el p95 se mantendrá ≤ 800ms bajo 400–600 TPM.
 - Si el hit ratio cae por debajo de ~50–60% o las invalidaciones son frecuentes, el SLO se verá comprometido.
- - La creación y mantenimiento de índices adecuados en `CatalogDB` (columnas como `ciudad`, `fecha_inicio`, `fecha_fin`, `capacidad` y condiciones de disponibilidad) reducirá la latencia de consultas en cache-miss y contribuirá a alcanzar el objetivo de p95.
+ - Si el hit ratio cae por debajo de ~50–60% o las invalidaciones son frecuentes, el SLO se verá comprometido.
+ - La creación y mantenimiento de índices adecuados en `CatalogDB` (columnas como `ciudad`, `fecha_inicio`, `fecha_fin` y `capacidad`) reducirá la latencia de consultas en cache-miss y contribuirá a alcanzar el objetivo de p95; la condición de disponibilidad debe gestionarse mediante cache o proyecciones para evitar escrituras/actualizaciones frecuentes.
 
 ## Punto de Sensibilidad
 
@@ -79,12 +80,12 @@ Medio — debido a que la coherencia de la caché, su estrategia de invalidació
 Táctica | Descripción
 ---|---
 Cache-aside (Redis) | Uso de cache-aside con claves compuestas por criterios de búsqueda; TTL y políticas de invalidación controladas para reducir cargas a la BD.
-Indexación | Creación y mantenimiento de índices en columnas usadas por filtros y ordenamientos (ciudad, fechas, disponibilidad, capacidad) para acelerar consultas.
+Indexación | Creación y mantenimiento de índices en columnas usadas por filtros y ordenamientos (ciudad, fecha_inicio, fecha_fin, capacidad) para acelerar consultas; evitar indexar columnas de alta volatilidad como la disponibilidad y gestionarlas mediante cache o proyecciones.
 Aprovisionamiento de réplicas dinámicas | Auto-scaling horizontal con réplicas activadas/desactivadas según demanda para mantener p95 objetivo.
-Read replicas y particionado de lecturas | Desacoplar lecturas pesadas hacia réplicas de solo lectura para reducir latencia en la BD primaria.
+--
 Connection pooling | Pooling eficiente de conexiones a PostgreSQL para evitar latencias por apertura/cierre de conexiones.
 Rate limiting y backpressure | Limitar y encolar solicitudes en el borde (ALB/API Gateway) para proteger la capa de aplicación y la BD.
-Circuit breakers y retries con jitter | Evitar ráfagas de reintentos que colapsen la BD; usar políticas exponenciales con jitter.
+Retries con jitter | Reintentos con backoff exponencial y jitter para reducir ráfagas de reintentos en fallos transitorios.
 Warm-up / pre-populate cache | Precalentar cachés y/o pre-popular datos críticos antes de la ventana de alta demanda para mejorar hit ratio.
 Monitoreo y alerting | Métricas y alertas para hit ratio, latencias p50/p95/p99, tasa de 429/408/5xx y utilización de BD (CPU, IOPS).
 
@@ -94,7 +95,7 @@ Componente | Propósito y comportamiento esperado | Tecnología asociada
 ---|---|---
 `SearchService` | Servicio principal que atiende solicitudes de búsqueda, aplica cache-aside y expone métricas de latencia. | Python, FastAPI + Uvicorn
 `Cache (Redis)` | Cache-aside con TTLs y métricas de hit/miss; responsable de reducir cargas a la BD y mejorar latencias. | Redis / ElastiCache
-`CatalogDB` | Base de datos relacional con inventario y disponibilidad; optimizada mediante índices y replicas de lectura. | PostgreSQL (RDS)
+`CatalogDB` | Base de datos relacional con inventario y disponibilidad; optimizada mediante índices. | PostgreSQL (RDS)
 `Load Balancer (ALB)` | Distribuye tráfico hacia réplicas del `SearchService` y aplica políticas de rate limiting si configurado. | AWS ALB
 `Load Generator` | Generador de carga para simular tráfico real y medir latencias/errores (k6 o Locust). | k6 / Locust
 `Observability` | Recolección de métricas infra (CPU, IOPS DB, latencias) y alarmas; CloudWatch guarda métricas y alarmas. | AWS CloudWatch
@@ -107,7 +108,7 @@ Conector | Comportamiento deseado en el experimento | Tecnología asociada
 Load Generator → ALB | Generación de tráfico a través del ALB para simular acceso real; ALB aplica rate limits si configurado. | k6/Locust → AWS ALB
 ALB → `SearchService` | Distribución de solicitudes entre réplicas; salud, sticky sessions si necesarias y soporte de TLS. | AWS ALB → FastAPI (Uvicorn)
 `SearchService` → Redis | Lectura/escritura cache-aside; consultas rápidas, TTL, métricas de hit/miss y operaciones de invalidación. | redis-py → Redis / ElastiCache
-`SearchService` → CatalogDB | Consultas en cache-miss; uso de índices y connection pooling; posibilidad de derivar lecturas a réplicas. | SQLAlchemy → PostgreSQL (RDS)
+`SearchService` → CatalogDB | Consultas en cache-miss; uso de índices y connection pooling. | SQLAlchemy → PostgreSQL (RDS)
 Observability → CloudWatch | Envío de métricas infra (CPU, IOPS DB, latencia de red) y logs de sistema; alarmas para thresholds críticos. | AWS CloudWatch
 `SearchService` → Trace/Logs collector (opcional) | Exportar trazas y logs para diagnóstico en pruebas fallidas (opcional, para trazabilidad detallada). | OpenTelemetry (opcional)
 
@@ -125,6 +126,6 @@ Observability → CloudWatch | Envío de métricas infra (CPU, IOPS DB, latencia
 Integrante | Tareas a realizar | Esfuerzo estimado
 ---|---|---:|
 Isaac Blanco | Definición del SLO y criterios de éxito; diseño del plan de medición (métricas, dashboards, alarmas). | 4 h
-Nicolás Calero | Implementación y pruebas del `CacheClient` (Redis): métricas de hit/miss, TTL y scripts para pre-populate de cache. | 4 h
-José García | Preparar Dockerfile y despliegue en ECS/Fargate; configurar ALB, target groups y políticas de auto-scaling dinámico. | 4 h
+Nicolás Calero | Construcción e implementación del `SearchService` (endpoints de búsqueda, lógica cache-aside, integración con `CacheClient` y `CatalogDB`), pruebas unitarias e integración, y métricas de aplicación (instrumentación para CloudWatch). | 4 h
+José García | Preparar `Dockerfile`, configurar pipeline CI (build/tests), despliegue en ECS/Fargate; configurar ALB, target groups y políticas de auto-scaling dinámico. | 4 h
 Raúl López | Diseñar y ejecutar escenarios de carga con `k6`/`Locust`; recolectar latencias p50/p95/p99, tasas 429/408/5xx y generar reportes. | 4 h
