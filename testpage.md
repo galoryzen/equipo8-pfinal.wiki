@@ -40,20 +40,20 @@ El diagrama de componentes muestra los componentes internos de TravelHub y cómo
 
 **Comunicación entre servicios:**
 
-| Tipo                  | Mecanismo           | Uso                                                            |
-| --------------------- | ------------------- | -------------------------------------------------------------- |
-| **Sincrónica**        | ALB (HTTP interno)  | Cliente → Servicio (búsquedas, creación de reserva, consultas) |
-| **Asíncrona**         | EventBridge → SQS   | Servicio → Servicio (pagos, notificaciones, cambios de estado) |
-| **Service Discovery** | AWS Cloud Map (DNS) | Resolución interna (`booking.services.local`)                  |
+| Tipo                  | Mecanismo                      | Uso                                                                      |
+| --------------------- | ------------------------------ | ------------------------------------------------------------------------ |
+| **Sincrónica**        | HTTP interno (ALB + Cloud Map) | Cliente → Servicio y Booking → Catalog (validar/hold/release inventario) |
+| **Asíncrona**         | EventBridge → SQS              | Servicio → Servicio (pagos, notificaciones, cambios de estado)           |
+| **Service Discovery** | AWS Cloud Map (DNS)            | Resolución interna (`booking.services.local`)                            |
 
 **Justificación de decisiones (Diagrama de Componentes):**
 
-| Decisión                                                                         | Justificación                                                                        | Trade-off                                                                       |
-| -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------- |
-| **5 microservicios por dominio (Auth, Catalog, Booking, Payment, Notification)** | Aumenta cohesión funcional y permite despliegue/escalado independiente por carga.    | Mayor overhead operacional (observabilidad, contratos, pruebas de integración). |
-| **HTTP síncrono para consultas de usuario**                                      | Minimiza latencia en flujos interactivos (búsqueda, detalle, consulta de reservas).  | Acoplamiento temporal en rutas síncronas.                                       |
-| **EventBridge + SQS para procesos asíncronos**                                   | Evita que una falla en pagos afecte reservas y búsquedas; habilita reintentos y DLQ. | Complejidad de trazabilidad y consistencia eventual.                            |
-| **Cloud Map para discovery interno**                                             | Evita IPs fijas y facilita autoscaling en ECS/Fargate.                               | Dependencia de DNS interno y configuración de red correcta.                     |
+| Decisión                                                                         | Justificación                                                                                                | Trade-off                                                                       |
+| -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------- |
+| **5 microservicios por dominio (Auth, Catalog, Booking, Payment, Notification)** | Aumenta cohesión funcional y permite despliegue/escalado independiente por carga.                            | Mayor overhead operacional (observabilidad, contratos, pruebas de integración). |
+| **HTTP síncrono para consultas y validación crítica de inventario**              | Minimiza latencia en flujos interactivos y permite crear hold de inventario en el camino crítico de reserva. | Acoplamiento temporal en rutas síncronas.                                       |
+| **EventBridge + SQS para procesos asíncronos**                                   | Evita que una falla en pagos afecte reservas y búsquedas; habilita reintentos y DLQ.                         | Complejidad de trazabilidad y consistencia eventual.                            |
+| **Cloud Map para discovery interno**                                             | Evita IPs fijas y facilita autoscaling en ECS/Fargate.                                                       | Dependencia de DNS interno y configuración de red correcta.                     |
 
 ---
 
@@ -246,7 +246,7 @@ sequenceDiagram
 ### 4.2 Creación de Reserva + Pago
 
 **SLAs:** Creación de reserva ≤ 1.5s (p95), Procesamiento de pago ≤ 3s (p95)
-**Tácticas aplicadas:** Async Processing, Choreography-based Saga, Authorization & Capture
+**Tácticas aplicadas:** Validación síncrona de inventario (Booking → Catalog), Async Processing, Choreography-based Saga, Authorization & Capture
 **Patrón:** Saga (coreografía)
 
 ```mermaid
@@ -255,6 +255,7 @@ sequenceDiagram
     participant FE as App Web / Móvil
     participant ALB as ALB
     participant BOOK as Booking Service
+    participant CAT as Catalog Service
     participant EB as EventBridge
     participant SQS_P as Payment Queue
     participant PAY as Payment Service
@@ -267,28 +268,36 @@ sequenceDiagram
     FE->>ALB: POST /api/bookings
     ALB->>BOOK: Crear reserva
 
-    BOOK->>BOOK: Validar disponibilidad y crear reserva<br/>Hold inventario (15 min)
-    BOOK->>EB: PaymentRequested
-    BOOK-->>ALB: 201 Reserva creada
-    ALB-->>FE: Reserva creada, pago en proceso
-    FE-->>U: "Procesando pago..."
+    BOOK->>CAT: Validar disponibilidad + createHold (15 min)
+    CAT-->>BOOK: HoldCreated / HoldRejected
+    alt HoldCreated
+        BOOK->>BOOK: Crear reserva + guardar hold_id
+        BOOK->>EB: PaymentRequested
+        BOOK-->>ALB: 201 Reserva creada
+        ALB-->>FE: Reserva creada, pago en proceso
+        FE-->>U: "Procesando pago..."
 
-    EB->>SQS_P: PaymentRequested
-    SQS_P->>PAY: Consume mensaje
+        EB->>SQS_P: PaymentRequested
+        SQS_P->>PAY: Consume mensaje
 
-    PAY->>STRIPE: Autorizar pago (sin cobro)
-    STRIPE-->>PAY: Autorización OK
+        PAY->>STRIPE: Autorizar pago (sin cobro)
+        STRIPE-->>PAY: Autorización OK
 
-    PAY->>EB: PaymentAuthorized
+        PAY->>EB: PaymentAuthorized
 
-    par Actualizar Booking
-        EB->>SQS_B: PaymentAuthorized
-        SQS_B->>BOOK: Consume mensaje
-        BOOK->>BOOK: Estado → PENDING_CONFIRMATION
-    and Notificar
-        EB->>SQS_N: PaymentAuthorized
-        SQS_N->>NOTIF: Consume mensaje
-        NOTIF->>NOTIF: Email al hotel: nueva reserva pendiente
+        par Actualizar Booking
+            EB->>SQS_B: PaymentAuthorized
+            SQS_B->>BOOK: Consume mensaje
+            BOOK->>BOOK: Estado → PENDING_CONFIRMATION
+        and Notificar
+            EB->>SQS_N: PaymentAuthorized
+            SQS_N->>NOTIF: Consume mensaje
+            NOTIF->>NOTIF: Email al hotel: nueva reserva pendiente
+        end
+    else HoldRejected
+        BOOK-->>ALB: 409 Sin disponibilidad
+        ALB-->>FE: Error de disponibilidad
+        FE-->>U: Selecciona otra opción
     end
 ```
 
@@ -300,7 +309,7 @@ CART → PENDING_PAYMENT → PENDING_CONFIRMATION
 ```
 
 **Manejo de fallos:**
-- Si la autorización falla (tarjeta rechazada, fondos insuficientes), Payment publica `PaymentFailed` → Booking libera inventario → Notificación al usuario.
+- Si la autorización falla (tarjeta rechazada, fondos insuficientes), Payment publica `PaymentFailed` → Booking llama a Catalog para `releaseHold` → Notificación al usuario.
 - Si el hold de 15 min expira antes de que el usuario envíe datos de pago, Booking libera inventario automáticamente.
 
 ---
@@ -318,6 +327,7 @@ sequenceDiagram
     participant FE as Portal Web
     participant ALB as ALB
     participant BOOK as Booking Service
+    participant CAT as Catalog Service
     participant EB as EventBridge
     participant SQS_P as Payment Queue
     participant PAY as Payment Service
@@ -347,6 +357,7 @@ sequenceDiagram
         EB->>SQS_B: PaymentSucceeded
         SQS_B->>BOOK: Consume mensaje
         BOOK->>BOOK: Estado → CONFIRMED
+        BOOK->>CAT: confirmHold (commit inventario)
         BOOK->>EB: BookingConfirmed
     and Notificar
         EB->>SQS_N: PaymentSucceeded
@@ -363,6 +374,7 @@ sequenceDiagram
     participant FE as Portal Web
     participant ALB as ALB
     participant BOOK as Booking Service
+    participant CAT as Catalog Service
     participant EB as EventBridge
     participant SQS_P as Payment Queue
     participant PAY as Payment Service
@@ -375,7 +387,8 @@ sequenceDiagram
     ALB->>BOOK: Rechazar reserva
 
     BOOK->>BOOK: Validar estado PENDING_CONFIRMATION
-    BOOK->>BOOK: Estado → REJECTED, liberar inventario
+    BOOK->>CAT: releaseHold (liberar inventario)
+    BOOK->>BOOK: Estado → REJECTED
     BOOK->>EB: PaymentCancelRequested
     BOOK->>EB: BookingCancelled
     BOOK-->>ALB: 200 OK
@@ -395,8 +408,8 @@ sequenceDiagram
 
 **Timeout automático:**
 Si el hotel no responde dentro de 24 horas, un proceso programado (cron/scheduled task) en el Booking Service evalúa la política del hotel:
-- **Auto-confirm:** Publica `PaymentCaptureRequested` (captura el pago y confirma).
-- **Auto-cancel:** Publica `PaymentCancelRequested` y `BookingCancelled` (libera autorización).
+- **Auto-confirm:** Publica `PaymentCaptureRequested` (captura el pago y, al confirmar, ejecuta `confirmHold` en Catalog).
+- **Auto-cancel:** Ejecuta `releaseHold` en Catalog y publica `PaymentCancelRequested` y `BookingCancelled` (libera autorización).
 
 ---
 
@@ -411,6 +424,7 @@ sequenceDiagram
     participant FE as App Web / Móvil
     participant ALB as ALB
     participant BOOK as Booking Service
+    participant CAT as Catalog Service
     participant EB as EventBridge
     participant SQS_P as Payment Queue
     participant PAY as Payment Service
@@ -433,7 +447,8 @@ sequenceDiagram
         BOOK->>BOOK: Reembolso = total
     end
 
-    BOOK->>BOOK: Estado → CANCELLED, liberar inventario
+    BOOK->>CAT: releaseInventory (reabrir cupo)
+    BOOK->>BOOK: Estado → CANCELLED
     BOOK->>EB: BookingCancelled
 
     opt Reembolso > 0
