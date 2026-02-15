@@ -17,6 +17,7 @@ Nuestra arquitectura busca favorecer los siguientes atributos de calidad, el ord
     - [1.1 Diagrama de Componentes](#11-diagrama-de-componentes)
     - [1.2 Diagrama de Despliegue (AWS)](#12-diagrama-de-despliegue-aws)
     - [1.3 Modelo de Dominio](#13-modelo-de-dominio)
+    - [1.4 Diagrama de Información](#14-diagrama-de-información)
   - [2. Decisiones Arquitectónicas (ADRs)](#2-decisiones-arquitectónicas-adrs)
   - [3. Tácticas y Patrones de Arquitectura](#3-tácticas-y-patrones-de-arquitectura)
     - [3.1 Tácticas por Atributo de Calidad](#31-tácticas-por-atributo-de-calidad)
@@ -114,6 +115,91 @@ Cada servicio accede **exclusivamente** a su propio esquema. Las referencias cru
 | **`BookingItem` entre `Booking` y `RoomType`**   | Soporta múltiples habitaciones por una misma reserva y cálculo granular de tarifa.            | Más tablas y validaciones transaccionales.                 |
 | **`RatePlan` + `CancellationPolicy` por tarifa** | Modela casos reales: misma habitación con tarifa flexible o no reembolsable.                  | Mayor complejidad de reglas al cotizar/cancelar.           |
 | **Snapshot de política en reserva**              | Garantiza consistencia histórica para reembolsos aunque cambie la política futura.            | Duplicación controlada de datos.                           |
+
+---
+
+### 1.4 Diagrama de Información
+
+```mermaid
+flowchart LR
+    U[Viajero]
+    H[Hotel / Agencia]
+    FE[App Web / Móvil]
+    ALB[ALB API Entry]
+
+    AUTH[User & Auth Service]
+    CAT[Catalog & Availability Service]
+    BOOK[Booking Service]
+    PAY[Payment Service]
+    NOTIF[Notification Service]
+
+    EB[EventBridge]
+    SQSP[Payment Queue]
+    SQSB[Booking Queue]
+    SQSN[Notification Queue]
+
+    PSTRIPE[Payment Provider<br/>Stripe / MercadoPago]
+    PNOTIF[Notification Provider<br/>SES / Push]
+
+    R_USERS[(users schema)]
+    R_PARTNERS[(partners schema)]
+    R_CATALOG[(catalog schema)]
+    R_BOOKING[(booking schema)]
+    R_PAY[(payments schema)]
+    R_NOTIF[(notifications schema)]
+    REDIS[(Redis Cache)]
+
+    U --> FE
+    H --> FE
+    FE --> ALB
+
+    ALB --> AUTH
+    ALB --> CAT
+    ALB --> BOOK
+    ALB --> PAY
+
+    AUTH --> R_USERS
+    AUTH --> R_PARTNERS
+
+    CAT <--> REDIS
+    CAT --> R_CATALOG
+
+    BOOK --> R_BOOKING
+    BOOK -->|createHold / releaseHold| CAT
+
+    BOOK -->|PaymentRequested| EB
+    EB --> SQSP
+    SQSP --> PAY
+
+    PAY -->|token + auth/capture/cancel| PSTRIPE
+    PAY --> R_PAY
+    PAY -->|PaymentAuthorized / PaymentSucceeded / PaymentFailed| EB
+
+    EB --> SQSB
+    SQSB --> BOOK
+
+    BOOK -->|BookingConfirmed / BookingCancelled| EB
+    EB --> SQSN
+    SQSN --> NOTIF
+
+    NOTIF --> R_NOTIF
+    NOTIF --> PNOTIF
+
+    classDef sensitive fill:#fef3c7,stroke:#d97706,color:#111827;
+    classDef restricted fill:#fee2e2,stroke:#dc2626,color:#111827;
+    classDef normal fill:#dbeafe,stroke:#2563eb,color:#111827;
+
+    class R_USERS,R_PARTNERS,R_BOOKING sensitive;
+    class R_PAY restricted;
+    class R_CATALOG,R_NOTIF,REDIS normal;
+```
+
+**Notas adicionales:**
+
+1. Ningún microservicio hace JOIN de negocio fuera de su esquema; solo intercambio por API/eventos + IDs de referencia.
+2. Los datos de tarjeta no se almacenan en TravelHub; solo tokens y metadatos de transacción.
+3. Todo cambio de estado de reserva/pago/notificación genera traza auditable (`timestamp`, `actor`, `origen`, `resultado`).
+4. Notificaciones consumen eventos de dominio; no leen directamente tablas de Booking o Payments.
 
 ---
 
