@@ -5,15 +5,14 @@
 - [Descripción de la Arquitectura — TravelHub](#descripción-de-la-arquitectura--travelhub)
   - [Tabla de Contenidos](#tabla-de-contenidos)
   - [1. Visión General](#1-visión-general)
-    - [1.1 Diagrama de Contexto](#11-diagrama-de-contexto)
-    - [1.2 Diagrama de Componentes](#12-diagrama-de-componentes)
-    - [1.3 Diagrama de Despliegue (AWS)](#13-diagrama-de-despliegue-aws)
-    - [1.4 Modelo de Dominio](#14-modelo-de-dominio)
+    - [1.1 Diagrama de Componentes](#11-diagrama-de-componentes)
+    - [1.2 Diagrama de Despliegue (AWS)](#12-diagrama-de-despliegue-aws)
+    - [1.3 Modelo de Dominio](#13-modelo-de-dominio)
   - [2. Decisiones Arquitectónicas (ADRs)](#2-decisiones-arquitectónicas-adrs)
   - [3. Tácticas y Patrones de Arquitectura](#3-tácticas-y-patrones-de-arquitectura)
     - [3.1 Tácticas por Atributo de Calidad](#31-tácticas-por-atributo-de-calidad)
       - [Desempeño](#desempeño)
-      - [Disponibilidad (99.95% uptime objetivo)](#disponibilidad-9995-uptime-objetivo)
+      - [Disponibilidad](#disponibilidad)
       - [Escalabilidad](#escalabilidad)
       - [Seguridad](#seguridad)
       - [Modificabilidad](#modificabilidad)
@@ -31,50 +30,13 @@
 
 ## 1. Visión General
 
-### 1.1 Diagrama de Contexto
-
-El diagrama de contexto muestra TravelHub como sistema central y sus interacciones con actores externos.
-
-**Actores:**
-
-| Actor                 | Descripción                                                    | Canal                            |
-| --------------------- | -------------------------------------------------------------- | -------------------------------- |
-| **Viajero**           | Usuario final que busca y reserva alojamiento                  | App Web (React), App Móvil       |
-| **Hotel / Hospedaje** | Propietario o administrador que gestiona inventario y reservas | Portal Web (incluido en App Web) |
-| **Agencia de Viaje**  | Intermediario que reserva en nombre de clientes                | Portal Web (incluido en App Web) |
-
-**Sistemas Externos:**
-
-| Sistema           | Rol                                                             | Protocolo        |
-| ----------------- | --------------------------------------------------------------- | ---------------- |
-| **Stripe**        | Pasarela de pago (authorization & capture, reembolsos)          | HTTPS + Webhooks |
-| **Mercado Pago**  | Pasarela de pago LATAM                                          | HTTPS + Webhooks |
-| **Amazon SES**    | Envío de emails transaccionales (confirmaciones, cancelaciones) | AWS SDK          |
-| **Push Provider** | Notificaciones push a dispositivos móviles                      | HTTPS            |
-
-**Justificación de decisiones (Diagrama de Contexto):**
-
-| Decisión                                               | Justificación                                                                                 | Trade-off                                                                         |
-| ------------------------------------------------------ | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| **Separar actores (Viajero, Hotel, Agencia)**          | Tienen objetivos y permisos distintos; habilita RBAC por rol y casos de uso diferenciados.    | Mayor complejidad en autenticación/autorización frente a un solo tipo de usuario. |
-| **Modelar pasarelas de pago como sistemas externos**   | Reduce acoplamiento y permite estrategia Adapter/Strategy para agregar proveedores en ≤40 hh. | Dependencia de disponibilidad/SLA de terceros.                                    |
-| **SES y Push Provider fuera del core transaccional**   | Notificaciones no bloquean reserva/pago; se desacoplan por eventos.                           | Consistencia eventual en notificaciones.                                          |
-| **No incluir detalles de infraestructura en contexto** | Mantiene el foco en límites del sistema y relaciones de negocio (C4 nivel contexto).          | Menor detalle técnico en este nivel (se compensa en componentes/despliegue).      |
-
-**Patrones aplicados y relación con ASRs (Contexto):**
-
-| Patrón                        | Aplicación en el diagrama                                       | ASR / Atributo de calidad                   | Justificación                                                                     |
-| ----------------------------- | --------------------------------------------------------------- | ------------------------------------------- | --------------------------------------------------------------------------------- |
-| **API Gateway**               | Punto de entrada único de clientes hacia la plataforma.         | ASR-30 (seguridad), ASR-10 (disponibilidad) | Centraliza TLS, control de acceso y simplifica operación del borde público.       |
-| **Adapter / Strategy**        | Integración con múltiples pasarelas de pago externas.           | ASR-44 (modificabilidad)                    | Permite agregar nuevos proveedores sin cambiar la lógica del dominio de reservas. |
-| **Event-Driven Architecture** | Notificaciones y pagos modelados como capacidades desacopladas. | ASR-17 (pago), ASR-10 (disponibilidad)      | Un fallo en un externo no debe detener el flujo principal de reserva.             |
-
----
-
-### 1.2 Diagrama de Componentes
+### 1.1 Diagrama de Componentes
 
 El diagrama de componentes muestra los componentes internos de TravelHub y cómo se comunican.
 
+![alt](https://github.com/user-attachments/assets/a98d8774-b203-4cbd-97e2-33c950d7c771)
+
+[Link Diagrama](https://github.com/user-attachments/assets/a98d8774-b203-4cbd-97e2-33c950d7c771)
 
 **Comunicación entre servicios:**
 
@@ -93,20 +55,13 @@ El diagrama de componentes muestra los componentes internos de TravelHub y cómo
 | **EventBridge + SQS para procesos asíncronos**                                   | Evita que una falla en pagos afecte reservas y búsquedas; habilita reintentos y DLQ. | Complejidad de trazabilidad y consistencia eventual.                            |
 | **Cloud Map para discovery interno**                                             | Evita IPs fijas y facilita autoscaling en ECS/Fargate.                               | Dependencia de DNS interno y configuración de red correcta.                     |
 
-**Patrones aplicados y relación con ASRs (Componentes):**
-
-| Patrón                        | Aplicación en el diagrama                                     | ASR / Atributo de calidad | Justificación                                                            |
-| ----------------------------- | ------------------------------------------------------------- | ------------------------- | ------------------------------------------------------------------------ |
-| **Event-Driven Architecture** | Booking, Payment y Notification se comunican por eventos.     | ASR-10, ASR-17, ASR-20    | Desacopla temporalmente servicios y aísla fallos de proveedores de pago. |
-| **Choreography-based Saga**   | Flujo distribuido de reserva-pago-confirmación/rechazo.       | ASR-17, ASR-46            | Coordina estados sin orquestador central y permite compensaciones.       |
-| **Cache-Aside**               | Catalog consulta Redis y luego PostgreSQL en cache miss.      | ASR-01, ASR-06            | Reduce latencia de lectura y carga de base de datos.                     |
-| **Competing Consumers**       | Múltiples instancias consumen colas SQS en paralelo.          | ASR-20 (escalabilidad)    | Permite absorber picos de tráfico sin bloquear servicios de front.       |
-| **Adapter / Strategy**        | Payment selecciona proveedor (Stripe/MercadoPago) en runtime. | ASR-44 (modificabilidad)  | Agregar proveedor no afecta otros componentes.                           |
-| **API Gateway**               | ALB centraliza entrada HTTP y routing por path.               | ASR-10, ASR-30            | Controla punto de entrada único y surface de exposición.                 |
-
 ---
 
-### 1.3 Diagrama de Despliegue (AWS)
+### 1.2 Diagrama de Despliegue (AWS)
+
+![alt](https://github.com/user-attachments/assets/33c4e1a4-a73d-4e13-8c5a-18e95de75a02)
+
+[Link Diagrama](https://github.com/user-attachments/assets/33c4e1a4-a73d-4e13-8c5a-18e95de75a02)
 
 **Decisiones de despliegue:**
 
@@ -118,30 +73,9 @@ El diagrama de componentes muestra los componentes internos de TravelHub y cómo
 | **TLS**                 | Terminación en ALB con ACM          | Certificados administrados, sin gestión manual                                                  |
 | **Secretos**            | AWS Secrets Manager                 | Las credenciales nunca están en código o variables de entorno en claro                          |
 
-**Trazabilidad de decisiones (Despliegue):**
-
-- **ASR-10 (Disponibilidad ≥99.95%)**: Multi-AZ en ECS/RDS + health checks ALB.
-- **ASR-20 (Escalabilidad a picos)**: Fargate con autoescalado independiente por servicio.
-- **ASR-25 / ASR-30 (Seguridad)**: subredes privadas, TLS 1.2+, Secrets Manager.
-- **ADR-001, ADR-004, ADR-005**: sustentan la estrategia de despliegue MVP con bajo riesgo operativo.
-
-**Alternativas descartadas (MVP):**
-
-- **Kubernetes/EKS**: mayor flexibilidad, pero mayor carga operativa para equipo de 4 personas y 16 semanas.
-- **Multi-región activa-activa**: mejora RTO/RPO, pero fuera del alcance de tiempo/costo del MVP.
-
-**Patrones aplicados y relación con ASRs (Despliegue):**
-
-| Patrón                            | Aplicación en el diagrama                             | ASR / Atributo de calidad | Justificación                                                        |
-| --------------------------------- | ----------------------------------------------------- | ------------------------- | -------------------------------------------------------------------- |
-| **API Gateway**                   | ALB como punto de entrada público único.              | ASR-10, ASR-30            | Simplifica hardening, certificados y balanceo.                       |
-| **Database per Service (lógico)** | Esquemas aislados por microservicio en RDS.           | ASR-44, ASR-46            | Mantiene independencia evolutiva dentro de una BD compartida en MVP. |
-| **Cache-Aside**                   | Redis desplegado como caché de lectura para catalog.  | ASR-01, ASR-06            | Asegura latencias objetivo en búsqueda/detalle.                      |
-| **Competing Consumers**           | Escalado horizontal de consumidores SQS por servicio. | ASR-20                    | Procesamiento paralelo de eventos en picos sin acoplar servicios.    |
-
 ---
 
-### 1.4 Modelo de Dominio
+### 1.3 Modelo de Dominio
 
 ![alt](https://github.com/user-attachments/assets/17e91e26-1213-4ee6-b20a-c288934bd862)
 
@@ -169,14 +103,6 @@ Cada servicio accede **exclusivamente** a su propio esquema. Las referencias cru
 | **`BookingItem` entre `Booking` y `RoomType`**   | Soporta múltiples habitaciones por una misma reserva y cálculo granular de tarifa.            | Más tablas y validaciones transaccionales.                 |
 | **`RatePlan` + `CancellationPolicy` por tarifa** | Modela casos reales: misma habitación con tarifa flexible o no reembolsable.                  | Mayor complejidad de reglas al cotizar/cancelar.           |
 | **Snapshot de política en reserva**              | Garantiza consistencia histórica para reembolsos aunque cambie la política futura.            | Duplicación controlada de datos.                           |
-
-**Patrones aplicados y relación con ASRs (Dominio):**
-
-| Patrón                                     | Aplicación en el diagrama                                                                                | ASR / Atributo de calidad                   | Justificación                                                                               |
-| ------------------------------------------ | -------------------------------------------------------------------------------------------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| **Database per Service (lógico)**          | Entidades separadas por esquemas `users`, `catalog`, `booking`, `payments`, `notifications`, `partners`. | ASR-44, ASR-46                              | Limita impacto de cambios y facilita migración a BD físicas separadas post-MVP.             |
-| **Aggregate Root (DDD)**                   | `Booking` como agregado principal con `BookingItem` e historial de estados.                              | ASR-46 (cambio de política), mantenibilidad | Encapsula reglas transaccionales de reserva/cancelación en un único límite de consistencia. |
-| **Value Object (Money / Policy Snapshot)** | Montos con moneda y snapshot de política aplicada en reserva.                                            | ASR-25 (integridad), ASR-46                 | Evita ambigüedad de cálculo y preserva consistencia histórica de reembolsos.                |
 
 ---
 
@@ -209,9 +135,9 @@ Cada servicio accede **exclusivamente** a su propio esquema. Las referencias cru
 | **Limitar tiempo de ejecución**     | Timeouts en llamadas a Stripe/MercadoPago; SQS visibility timeout libera mensaje si no se procesa a tiempo                     | Pago ≤3s (p95)                                     |
 | **Planificar el uso de recursos**   | Connection Pooling a PostgreSQL; hold de 15 min que reserva inventario y libera automáticamente al expirar                     | Operaciones de BD                                  |
 
-Estas tácticas atienden principalmente los ASRs de rendimiento: ASR-01 (búsqueda <800ms), ASR-06 (detalle propiedad <500ms), ASR-07 (histórico reservas <1s), ASR-17 (pagos ≤3s) y ASR-20 (escalado a 800 TPM en picos).
+Estas tácticas atienden principalmente los ASRs de rendimiento: ASR-01 (búsqueda <800ms), ASR-06 (detalle propiedad <500ms), ASR-07 (histórico reservas <1s), ASR-17 (pagos ≤3s) y ASR-59 (reserva en <1.5s).
 
-#### Disponibilidad (99.95% uptime objetivo)
+#### Disponibilidad
 
 | Táctica                             | Aplicación                                                                                                         |
 | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
