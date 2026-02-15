@@ -20,6 +20,8 @@
   - [4. Flujos Principales](#4-flujos-principales)
     - [4.1 Búsqueda de Hospedaje](#41-búsqueda-de-hospedaje)
     - [4.2 Creación de Reserva + Pago](#42-creación-de-reserva--pago)
+      - [4.2A Inicio de checkout + InventoryHold (15 min)](#42a-inicio-de-checkout--inventoryhold-15-min)
+      - [4.2B Confirmación de compra + PaymentAuthorizationHold](#42b-confirmación-de-compra--paymentauthorizationhold)
     - [4.3 Confirmación / Rechazo por Hotel](#43-confirmación--rechazo-por-hotel)
       - [Flujo de Confirmación](#flujo-de-confirmación)
       - [Flujo de Rechazo](#flujo-de-rechazo)
@@ -249,6 +251,10 @@ sequenceDiagram
 **Tácticas aplicadas:** Validación síncrona de inventario (Booking → Catalog), Async Processing, Choreography-based Saga, Authorization & Capture
 **Patrón:** Saga (coreografía)
 
+#### 4.2A Inicio de checkout + InventoryHold (15 min)
+
+**Objetivo:** bloquear inventario temporalmente mientras el usuario completa datos y pago.
+
 ```mermaid
 sequenceDiagram
     actor U as Viajero
@@ -256,6 +262,37 @@ sequenceDiagram
     participant ALB as ALB
     participant BOOK as Booking Service
     participant CAT as Catalog Service
+
+    U->>FE: Selecciona fechas, huéspedes, habitaciones
+    FE->>ALB: POST /api/bookings/checkout-start
+    ALB->>BOOK: Iniciar checkout
+
+    BOOK->>CAT: createHold(15 min)
+    CAT-->>BOOK: HoldCreated / HoldRejected
+
+    alt HoldCreated
+        BOOK->>BOOK: Crear Booking estado CART
+        BOOK->>BOOK: Guardar inventory_hold_id y hold_expires_at
+        BOOK-->>ALB: 201 booking_id
+        ALB-->>FE: Checkout iniciado
+        FE-->>U: Completar datos del viajero y pago
+    else HoldRejected
+        BOOK-->>ALB: 409 Sin disponibilidad
+        ALB-->>FE: No disponible
+        FE-->>U: Selecciona otra opción
+    end
+```
+
+#### 4.2B Confirmación de compra + PaymentAuthorizationHold
+
+**Objetivo:** iniciar pago asíncrono sin bloquear la UX; si se autoriza, la reserva pasa a espera de confirmación del hotel.
+
+```mermaid
+sequenceDiagram
+    actor U as Viajero
+    participant FE as App Web / Móvil
+    participant ALB as ALB
+    participant BOOK as Booking Service
     participant EB as EventBridge
     participant SQS_P as Payment Queue
     participant PAY as Payment Service
@@ -263,54 +300,56 @@ sequenceDiagram
     participant SQS_B as Booking Queue
     participant SQS_N as Notification Queue
     participant NOTIF as Notification Service
+    participant CAT as Catalog Service
 
-    U->>FE: Confirma reserva y datos de pago
-    FE->>ALB: POST /api/bookings
-    ALB->>BOOK: Crear reserva
+    U->>FE: Confirma compra y envía datos de pago
+    FE->>ALB: POST /api/bookings/{id}/checkout-confirm
+    ALB->>BOOK: Confirmar checkout
 
-    BOOK->>CAT: Validar disponibilidad + createHold (15 min)
-    CAT-->>BOOK: HoldCreated / HoldRejected
-    alt HoldCreated
-        BOOK->>BOOK: Crear reserva + guardar hold_id
-        BOOK->>EB: PaymentRequested
-        BOOK-->>ALB: 201 Reserva creada
-        ALB-->>FE: Reserva creada, pago en proceso
-        FE-->>U: "Procesando pago..."
+    BOOK->>BOOK: Validar booking en CART y hold vigente
+    BOOK->>BOOK: Estado -> PENDING_PAYMENT
+    BOOK->>EB: PaymentRequested
+    BOOK-->>ALB: 202 Pago en proceso
+    ALB-->>FE: Pago en proceso
+    FE-->>U: "Procesando pago..."
 
-        EB->>SQS_P: PaymentRequested
-        SQS_P->>PAY: Consume mensaje
+    EB->>SQS_P: PaymentRequested
+    SQS_P->>PAY: Consume mensaje
+    PAY->>STRIPE: Autorizar pago (sin cobro)
 
-        PAY->>STRIPE: Autorizar pago (sin cobro)
-        STRIPE-->>PAY: Autorización OK
-
+    alt Authorization OK
+        STRIPE-->>PAY: PaymentAuthorized
         PAY->>EB: PaymentAuthorized
-
-        par Actualizar Booking
-            EB->>SQS_B: PaymentAuthorized
-            SQS_B->>BOOK: Consume mensaje
-            BOOK->>BOOK: Estado → PENDING_CONFIRMATION
-        and Notificar
-            EB->>SQS_N: PaymentAuthorized
-            SQS_N->>NOTIF: Consume mensaje
-            NOTIF->>NOTIF: Email al hotel: nueva reserva pendiente
-        end
-    else HoldRejected
-        BOOK-->>ALB: 409 Sin disponibilidad
-        ALB-->>FE: Error de disponibilidad
-        FE-->>U: Selecciona otra opción
+        EB->>SQS_B: PaymentAuthorized
+        SQS_B->>BOOK: Consume mensaje
+        BOOK->>BOOK: Estado -> PENDING_CONFIRMATION
+        EB->>SQS_N: PaymentAuthorized
+        SQS_N->>NOTIF: Consume mensaje
+        NOTIF->>NOTIF: Email al hotel (reserva pendiente)
+    else Authorization Failed
+        STRIPE-->>PAY: PaymentFailed
+        PAY->>EB: PaymentFailed
+        EB->>SQS_B: PaymentFailed
+        SQS_B->>BOOK: Consume mensaje
+        BOOK->>CAT: releaseHold
+        BOOK->>BOOK: Estado -> CANCELLED
+        EB->>SQS_N: PaymentFailed
+        SQS_N->>NOTIF: Consume mensaje
+        NOTIF->>NOTIF: Notificar fallo al viajero
     end
 ```
 
 **Estados de la reserva en este flujo:**
 
 ```
-CART → PENDING_PAYMENT → PENDING_CONFIRMATION
-        (hold 15 min)     (espera al hotel)
+CART -> PENDING_PAYMENT -> PENDING_CONFIRMATION
+(InventoryHold 15 min)   (PaymentAuthorizationHold)
 ```
 
 **Manejo de fallos:**
-- Si la autorización falla (tarjeta rechazada, fondos insuficientes), Payment publica `PaymentFailed` → Booking llama a Catalog para `releaseHold` → Notificación al usuario.
-- Si el hold de 15 min expira antes de que el usuario envíe datos de pago, Booking libera inventario automáticamente.
+- Si expira `InventoryHold` antes de confirmar checkout, Booking cancela la reserva y Catalog libera inventario automáticamente.
+- Si falla autorización de pago, Booking ejecuta `releaseHold` y marca la reserva como `CANCELLED`.
+- La confirmación definitiva ocurre en 4.3 (hotel confirma/rechaza): `confirmHold` + capture o `releaseHold` + cancelación de autorización.
 
 ---
 
