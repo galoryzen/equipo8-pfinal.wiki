@@ -7,7 +7,7 @@
 | Resultados esperados                   | Determinar si la latencia p95 del endpoint `POST /api/bookings/checkout-start` se mantiene por debajo de 1.5s bajo los escenarios de carga definidos (normal, pico y alta contención), e identificar el umbral de concurrencia donde la táctica se quiebra, si existe. |
 | Recursos requeridos                    | AWS: 2 tareas ECS Fargate (Booking + Catalog), 1 ALB, 1 instancia RDS PostgreSQL, Cloud Map. Herramientas: Locust, CloudWatch.                                                                                                                                         |
 | Elementos de arquitectura involucrados | Booking Service, Catalog Service, ALB, PostgreSQL (esquemas booking + catalog), Cloud Map (service discovery)                                                                                                                                                          |
-| Esfuerzo estimado                      | 22 horas                                                                                                                                                                                                                                                               |
+| Esfuerzo estimado                      | 21 horas                                                                                                                                                                                                                                                               |
 
 ```mermaid
 sequenceDiagram
@@ -110,7 +110,7 @@ sequenceDiagram
 
 | Integrante     | Tareas a realizar                                                                                                                            | Esfuerzo estimado |
 | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- |
-| Isaac Blanco   | Implementar endpoint `createHold` en Catalog Service (SELECT FOR UPDATE + INSERT) y esquema de BD de inventario. Configurar connection pool. | 4h                |
-| Nicolás Calero | Implementar endpoint `checkout-start` en Booking Service (llamada HTTP a Catalog + persistencia de booking). Configurar Cloud Map.           | 4h                |
+| Isaac Blanco   | Implementar endpoint `createHold` en Catalog Service (SELECT FOR UPDATE + INSERT) y esquema de BD de inventario. Configurar connection pool. | 5h                |
+| Nicolás Calero | Implementar endpoint `checkout-start` en Booking Service (llamada HTTP a Catalog + persistencia de booking). Configurar Cloud Map.           | 5h                |
 | José García    | Configurar infraestructura AWS (ECS, ALB, RDS, Cloud Map, EC2 para carga). Scripts de IaC o setup manual documentado.                        | 6h                |
-| Raúl López     | Diseñar y ejecutar escenarios de carga con Locust. Recolectar métricas, analizar resultados y documentar conclusiones del experimento.       | 4h                |
+| Raúl López     | Diseñar y ejecutar escenarios de carga con Locust. Recolectar métricas, analizar resultados y documentar conclusiones del experimento.       | 5h                |
