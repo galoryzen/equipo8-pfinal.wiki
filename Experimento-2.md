@@ -7,7 +7,7 @@
 | Resultados esperados                   | Determinar si la latencia p95 del endpoint `POST /api/bookings/checkout-start` se mantiene por debajo de 1.5s bajo los escenarios de carga definidos (normal, pico y alta contención), e identificar el umbral de concurrencia donde la táctica se quiebra, si existe. |
 | Recursos requeridos                    | AWS: 2 tareas ECS Fargate (Booking + Catalog), 1 ALB, 1 instancia RDS PostgreSQL, Cloud Map. Herramientas: Locust, CloudWatch.                                                                                                                                         |
 | Elementos de arquitectura involucrados | Booking Service, Catalog Service, ALB, PostgreSQL (esquemas booking + catalog), Cloud Map (service discovery)                                                                                                                                                          |
-| Esfuerzo estimado                      | 21 horas                                                                                                                                                                                                                                                               |
+| Esfuerzo estimado                      | 21 horas / hombre                                                                                                                                                                                                                                                               |
 
 ```mermaid
 sequenceDiagram
