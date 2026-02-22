@@ -27,16 +27,27 @@ Nuestra arquitectura busca favorecer los siguientes atributos de calidad, el ord
       - [Seguridad](#seguridad)
       - [Modificabilidad](#modificabilidad)
     - [3.2 Patrones de Diseño](#32-patrones-de-diseño)
+      - [GRASP](#grasp)
+      - [SOLID](#solid)
+      - [GoF](#gof)
   - [4. Flujos Principales](#4-flujos-principales)
     - [4.1 Búsqueda de Hospedaje](#41-búsqueda-de-hospedaje)
+      - [Diagrama de Componentes](#diagrama-de-componentes)
+      - [Diagrama de Secuencia](#diagrama-de-secuencia)
     - [4.2 Creación de Reserva + Pago](#42-creación-de-reserva--pago)
+      - [Diagrama de Componentes](#diagrama-de-componentes-1)
       - [4.2A Inicio de checkout + InventoryHold (15 min)](#42a-inicio-de-checkout--inventoryhold-15-min)
       - [4.2B Confirmación de compra + PaymentAuthorizationHold](#42b-confirmación-de-compra--paymentauthorizationhold)
     - [4.3 Confirmación / Rechazo por Hotel](#43-confirmación--rechazo-por-hotel)
+      - [Diagrama de Componentes](#diagrama-de-componentes-2)
       - [Flujo de Confirmación](#flujo-de-confirmación)
       - [Flujo de Rechazo](#flujo-de-rechazo)
     - [4.4 Cancelación + Reembolso](#44-cancelación--reembolso)
+      - [Diagrama de Componentes](#diagrama-de-componentes-3)
+      - [Diagrama de Secuencia](#diagrama-de-secuencia-1)
     - [4.5 Flujo de Notificaciones](#45-flujo-de-notificaciones)
+      - [Diagrama de Componentes](#diagrama-de-componentes-4)
+      - [Diagrama de Secuencia](#diagrama-de-secuencia-2)
 
 ---
 
@@ -89,23 +100,22 @@ El diagrama de componentes muestra los componentes internos de TravelHub y cómo
 
 ### 1.3 Modelo de Dominio
 
-![alt](https://github.com/user-attachments/assets/17e91e26-1213-4ee6-b20a-c288934bd862)
+![alt](https://github.com/user-attachments/assets/db8e9c2a-1e0c-4814-aca2-03cd81e2bc63)
 
-[Link Diagrama](https://dbdiagram.io/d/6991481cbd82f5fce2bcc740)
+[Link Diagrama](https://dbdiagram.io/d/PF_Dominio_Refinado-699b6ef4bd82f5fce271851d)
 
 
 **Esquemas de base de datos (aislamiento lógico):**
 
 | Esquema         | Servicio                       | Entidades principales                                                                                               |
 | --------------- | ------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
-| `users`         | User & Auth Service            | User, Role, UserRole                                                                                                |
-| `partners`      | User & Auth Service            | Hotel, Agency, HotelUser, AgencyUser                                                                                |
+| `users`         | User & Auth Service            | User, Hotel, HotelUser, Agency, AgencyUser                                                                          |
 | `catalog`       | Catalog & Availability Service | Property, RoomType, Amenity, RoomTypeAmenity, RatePlan, RateCalendar, InventoryCalendar, CancellationPolicy, Review |
 | `booking`       | Booking Service                | Booking, BookingItem, BookingStatusHistory                                                                          |
 | `payments`      | Payment Service                | Payment, Refund                                                                                                     |
 | `notifications` | Notification Service           | Notification                                                                                                        |
 
-Cada servicio accede **exclusivamente** a su propio esquema. Las referencias cruzadas se manejan mediante IDs (por ejemplo: `booking.booking.user_id` referencia `users.user.id`, y `catalog.property.hotel_id` referencia `partners.hotel.id`), sin JOINs de negocio entre esquemas. Esto facilita la separación futura de bases de datos sin cambios en el código.
+Cada servicio accede **exclusivamente** a su propio esquema. Las referencias cruzadas se manejan mediante IDs (por ejemplo: `booking.booking.user_id` referencia `users.user.id`, y `catalog.property.hotel_id` referencia `users.hotel.id`), sin JOINs de negocio entre esquemas. Esto facilita la separación futura de bases de datos sin cambios en el código.
 
 **Justificación de decisiones (Modelo de Dominio):**
 
@@ -142,7 +152,6 @@ flowchart LR
     PNOTIF[Notification Provider<br/>SES / Push]
 
     R_USERS[(users schema)]
-    R_PARTNERS[(partners schema)]
     R_CATALOG[(catalog schema)]
     R_BOOKING[(booking schema)]
     R_PAY[(payments schema)]
@@ -159,7 +168,6 @@ flowchart LR
     ALB --> PAY
 
     AUTH --> R_USERS
-    AUTH --> R_PARTNERS
 
     CAT <--> REDIS
     CAT --> R_CATALOG
@@ -189,7 +197,7 @@ flowchart LR
     classDef restricted fill:#fee2e2,stroke:#dc2626,color:#111827;
     classDef normal fill:#dbeafe,stroke:#2563eb,color:#111827;
 
-    class R_USERS,R_PARTNERS,R_BOOKING sensitive;
+    class R_USERS,R_BOOKING sensitive;
     class R_PAY restricted;
     class R_CATALOG,R_NOTIF,REDIS normal;
 ```
@@ -274,15 +282,15 @@ Estas tácticas atienden los ASRs de seguridad: ASR-02 (RBAC y auditoría <2s), 
 
 #### Modificabilidad
 
-| Táctica                                   | Aplicación                                                                                                                                                                                                                                                                                     |
-| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Reducir el tamaño del módulo**          | 5 microservicios con responsabilidades claramente delimitadas; cada uno maneja un dominio acotado                                                                                                                                                                                              |
-| **Incrementar la cohesión**               | Cada servicio agrupa funcionalidades relacionadas (ej: todo lo de pagos en Payment Service, todo lo de búsqueda en Catalog)                                                                                                                                                                    |
-| **Reducir el acoplamiento**               | EventBridge + SQS desacopla Booking ↔ Payment ↔ Notification; cada servicio accede solo a su esquema de BD                                                                                                                                                                                     |
-| **Usar intermediarios**                   | EventBridge como intermediario entre productores y consumidores de eventos; ALB como intermediario entre clientes y servicios                                                                                                                                                                  |
-| **Diferir el enlace**                     | Adapter/Strategy en Payment Service: el proveedor de pago (Stripe/MercadoPago) se selecciona en tiempo de ejecución sin cambiar código                                                                                                                                                         |
-| **Abstraer servicios de infraestructura** | Los servicios cloud (colas, email, almacenamiento) se consumen a través de interfaces abstractas (Ports), no directamente con SDKs de AWS. Cambiar de proveedor cloud (AWS → GCP) requiere solo reemplazar la implementación concreta del adapter (ver Ports & Adapters en Patrones de Diseño) |
-| **Despliegue independiente**              | CI/CD con detección de cambios por carpeta; un servicio se despliega sin tocar los demás                                                                                                                                                                                                       |
+| Táctica                                   | Aplicación                                                                                                                                                                                             |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Reducir el tamaño del módulo**          | 5 microservicios con responsabilidades claramente delimitadas; cada uno maneja un dominio acotado                                                                                                      |
+| **Incrementar la cohesión**               | Cada servicio agrupa funcionalidades relacionadas (ej: todo lo de pagos en Payment Service, todo lo de búsqueda en Catalog)                                                                            |
+| **Reducir el acoplamiento**               | EventBridge + SQS desacopla Booking ↔ Payment ↔ Notification; cada servicio accede solo a su esquema de BD                                                                                             |
+| **Usar intermediarios**                   | EventBridge como intermediario entre productores y consumidores de eventos; ALB como intermediario entre clientes y servicios                                                                          |
+| **Diferir el enlace**                     | Adapter/Strategy en Payment Service: el proveedor de pago (Stripe/MercadoPago) se selecciona en tiempo de ejecución sin cambiar código                                                                 |
+| **Abstraer servicios de infraestructura** | Los servicios cloud se consumen a través de interfaces abstractas (Ports), no directamente con SDKs de AWS. Cambiar de proveedor cloud requiere solo reemplazar la implementación concreta del adapter |
+| **Despliegue independiente**              | CI/CD con detección de cambios por carpeta; un servicio se despliega sin tocar los demás                                                                                                               |
 
 Estas tácticas atienden los ASRs de modificabilidad: ASR-44 (nuevo proveedor de pago ≤40 hh), ASR-46 (cambiar política de cancelación ≤8 hh), ASR-53 (pipeline CI/CD ≤15 min) y ASR-50 (onboarding de nuevo desarrollador ≤3 días).
 
@@ -290,16 +298,35 @@ Estas tácticas atienden los ASRs de modificabilidad: ASR-44 (nuevo proveedor de
 
 ### 3.2 Patrones de Diseño
 
-| Patrón                            | Dónde se aplica                                                                             | Justificación                                                                                                                              |
-| --------------------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Event-Driven Architecture**     | EventBridge + SQS entre Booking, Payment y Notification                                     | Desacoplamiento temporal y espacial entre servicios. Un fallo en Payment no afecta búsquedas ni reservas                                   |
-| **Choreography-based Saga**       | Flujo de reserva + pago (PaymentRequested → Authorized → Capture/Cancel)                    | Transacción distribuida sin orquestador central; cada servicio reacciona a eventos publicados por otros                                    |
-| **Ports & Adapters (Hexagonal)**  | Interfaces abstractas para servicios de infraestructura cloud-agnostic (ver detalle abajo)  | El enunciado requiere portabilidad cloud. La lógica de negocio no depende de AWS; cambiar a GCP requiere solo nuevos adapters              |
-| **Adapter / Strategy**            | Payment Service con Stripe y MercadoPago como proveedores intercambiables                   | Agregar un nuevo proveedor de pago requiere solo implementar un nuevo adapter, sin cambiar lógica de negocio (requisito: ≤40 horas/hombre) |
-| **Cache-Aside**                   | Catalog Service lee de Redis primero; si cache miss, consulta PostgreSQL y escribe en Redis | Reduce latencia de búsqueda de 3-5s a ≤800ms y tráfico a BD en ~60-70%                                                                     |
-| **API Gateway**                   | ALB como punto de entrada único con routing por path                                        | Centraliza TLS termination, routing, health checks, y load balancing                                                                       |
-| **Database per Service (lógico)** | Esquemas separados en PostgreSQL por servicio                                               | Aislamiento de datos que facilita separación física futura sin cambiar código                                                              |
-| **Competing Consumers**           | Múltiples instancias de un servicio consumen de la misma cola SQS                           | Escalar procesamiento paralelo en picos (ej: múltiples instancias de Notification procesando emails simultáneamente)                       |
+#### GRASP
+
+| Patrón                   | Dónde se aplica                                                                                                                                                              | Justificación                                                                                                |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| **Information Expert**   | Cada microservicio gestiona exclusivamente los datos de su dominio: Catalog → búsquedas e inventario, Payment → transacciones, Booking → reservas                            | La responsabilidad se asigna al servicio que posee la información necesaria para cumplirla                   |
+| **Controller**           | Endpoints FastAPI como coordinadores (ej: `POST /api/bookings/checkout-confirm` coordina validación, cambio de estado y publicación de evento)                               | Componente coordinador que recibe eventos del sistema y delega a la lógica de dominio                        |
+| **Low Coupling**         | EventBridge + SQS desacopla Booking ↔ Payment ↔ Notification; cada servicio accede solo a su esquema de BD; referencias cruzadas solo por IDs                                | Minimiza dependencias directas entre servicios, reduce impacto de cambios                                    |
+| **High Cohesion**        | Todo lo de pagos en Payment Service, búsqueda y disponibilidad en Catalog, flujo de reservas en Booking                                                                      | Funcionalidades relacionadas agrupadas; cada servicio tiene un propósito claro y acotado                     |
+| **Pure Fabrication**     | Notification Service no representa un concepto del dominio de reservas; existe como servicio técnico transversal                                                             | Fabricación artificial para lograr bajo acoplamiento: los servicios de negocio no envían emails directamente |
+| **Indirection**          | ALB entre clientes y servicios; EventBridge entre productores y consumidores de eventos; Redis entre Catalog Service y PostgreSQL                                            | Intermediarios que desacoplan componentes y permiten evolución independiente                                 |
+| **Protected Variations** | Ports & Adapters (Hexagonal): los puertos definen interfaces estables que protegen la lógica de negocio de variaciones en proveedores externos (pago, cloud, notificaciones) | Cambiar de proveedor cloud o de pago requiere solo reemplazar el adapter, sin tocar lógica de negocio        |
+
+#### SOLID
+
+| Principio                 | Dónde se aplica                                                                                                                                                                                                         | Justificación                                                                                   |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| **Single Responsibility** | Cada microservicio tiene una sola razón para cambiar: Auth → reglas de autenticación, Catalog → lógica de búsqueda, Booking → flujo de reservas, Payment → integración de pagos, Notification → canales de comunicación | Cambios en la pasarela de pago no afectan el flujo de reservas ni las notificaciones            |
+| **Open/Closed**           | Payment Service abierto a nuevos proveedores (solo implementar nuevo Adapter sin modificar lógica de autorización/captura); EventBridge permite agregar consumidores sin modificar productores                          | Extensión por adición, no por modificación del código existente                                 |
+| **Liskov Substitution**   | `StripeAdapter` y `MercadoPagoAdapter` son sustituibles donde se espera `PaymentProvider` sin alterar el comportamiento del Payment Service                                                                             | Cualquier adapter cumple el contrato de la interfaz: `authorize`, `capture`, `cancel`, `refund` |
+
+#### GoF
+
+| Patrón       | Dónde se aplica                                                                                                                                                                                                                                | Justificación                                                                                                          |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| **Strategy** | Payment Service: interfaz `PaymentProvider` con `StripeAdapter` y `MercadoPagoAdapter`, seleccionado en runtime según configuración                                                                                                            | Familia de algoritmos intercambiables; agregar nuevo proveedor no requiere modificar lógica existente (ASR-44: ≤40 hh) |
+| **Adapter**  | Adapters de infraestructura cloud (AWS SES, SQS, S3 → interfaces genéricas) y adapters de pago (APIs de Stripe/MercadoPago → interfaz unificada `PaymentProvider`)                                                                             | Convierte interfaces externas incompatibles en la interfaz que el dominio espera                                       |
+| **Observer** | EventBridge: los servicios publican eventos de dominio (`BookingConfirmed`, `PaymentSucceeded`) y los suscriptores reaccionan vía reglas de enrutamiento, sin acoplamiento directo                                                             | Notificación automática a dependientes cuando cambia el estado de un objeto                                            |
+| **Facade**   | ALB como punto de entrada único con routing por path; oculta la complejidad de 5 microservicios internos detrás de un solo endpoint HTTPS                                                                                                      | Interfaz simplificada hacia un subsistema complejo                                                                     |
+| **State**    | Booking Service: la reserva cambia de comportamiento según su estado (`CART` → `PENDING_PAYMENT` → `PENDING_CONFIRMATION` → `CONFIRMED` / `CANCELLED` / `REJECTED`). Las transiciones válidas y acciones permitidas dependen del estado actual | Permite que un objeto altere su comportamiento cuando cambia su estado interno                                         |
 
 
 ## 4. Flujos Principales
@@ -308,6 +335,38 @@ Estas tácticas atienden los ASRs de modificabilidad: ASR-44 (nuevo proveedor de
 
 **SLA:** ≤ 800ms (p95)
 **Tácticas aplicadas:** Cache-Aside (Redis), Database Indexing, CDN (CloudFront)
+
+#### Diagrama de Componentes
+
+```mermaid
+flowchart LR
+    FE["App Web / Móvil<br><i>Cliente</i>"]
+
+    subgraph gw["API Gateway"]
+        ALB["ALB<br>«Facade»"]
+    end
+
+    subgraph cat["Catalog Service"]
+        direction TB
+        API["FastAPI"]
+        SEARCH["SearchService<br><small>Búsqueda + filtros</small>"]
+        RANK["RankingEngine"]
+        API --> SEARCH
+        SEARCH --> RANK
+    end
+
+    subgraph store["Almacenamiento"]
+        REDIS[("Redis")]
+        PG[("PostgreSQL<br>catalog_schema")]
+    end
+
+    FE -- "HTTPS" --> ALB
+    ALB -- "/api/catalog/*" --> API
+    SEARCH -. "redis-py" .-> REDIS
+    SEARCH -. "SQLAlchemy" .-> PG
+```
+
+#### Diagrama de Secuencia
 
 ```mermaid
 sequenceDiagram
@@ -345,6 +404,54 @@ sequenceDiagram
 **SLAs:** Creación de reserva ≤ 1.5s (p95), Procesamiento de pago ≤ 3s (p95)
 **Tácticas aplicadas:** Validación síncrona de inventario (Booking → Catalog), Async Processing, Choreography-based Saga, Authorization & Capture
 **Patrón:** Saga (coreografía)
+
+#### Diagrama de Componentes
+
+```mermaid
+flowchart LR
+    FE["App Web / Móvil<br><i>Viajero</i>"]
+
+    subgraph gw["API Gateway"]
+        ALB["ALB<br>«Facade»"]
+    end
+
+    subgraph book["Booking Service"]
+        BAPI["FastAPI"]
+        BM["BookingManager<br><small>«State»</small>"]
+        BAPI --> BM
+    end
+
+    subgraph cat["Catalog Service"]
+        INV["InventoryService<br><small>createHold / releaseHold</small>"]
+    end
+
+    subgraph bus["Mensajería «Observer»"]
+        EB["EventBridge"]
+        SQS_P[/"Payment Queue"/]
+        SQS_B[/"Booking Queue"/]
+        SQS_N[/"Notification Queue"/]
+    end
+
+    subgraph pay["Payment Service «Strategy»"]
+        PP["PaymentProcessor"]
+    end
+
+    STRIPE["Stripe / MercadoPago"]
+    NOTIF["Notification Service"]
+    PG[("PostgreSQL")]
+
+    FE -- "HTTPS" --> ALB
+    ALB --> BAPI
+    BM -- "createHold (síncrono)" --> INV
+    BM -- "PaymentRequested" --> EB
+    EB --> SQS_P & SQS_B & SQS_N
+    SQS_P --> PP
+    PP -. "adapter" .-> STRIPE
+    SQS_B --> BM
+    SQS_N --> NOTIF
+    book -. "SQLAlchemy" .-> PG
+    pay -. "SQLAlchemy" .-> PG
+```
 
 #### 4.2A Inicio de checkout + InventoryHold (15 min)
 
@@ -453,6 +560,52 @@ CART -> PENDING_PAYMENT -> PENDING_CONFIRMATION
 **Tácticas aplicadas:** Authorization & Capture, Choreography-based Saga
 **Patrón:** Saga (coreografía), continuación del flujo 4.2
 
+#### Diagrama de Componentes
+
+```mermaid
+flowchart LR
+    H["Portal Web<br><i>Hotel</i>"]
+
+    subgraph gw["API Gateway"]
+        ALB["ALB<br>«Facade»"]
+    end
+
+    subgraph book["Booking Service"]
+        BAPI["FastAPI"]
+        BM["BookingManager<br><small>«State»</small>"]
+        BAPI --> BM
+    end
+
+    subgraph cat["Catalog Service"]
+        INV["InventoryService<br><small>confirmHold / releaseHold</small>"]
+    end
+
+    subgraph bus["Mensajería «Observer»"]
+        EB["EventBridge"]
+        SQS_P[/"Payment Queue"/]
+        SQS_N[/"Notification Queue"/]
+    end
+
+    subgraph pay["Payment Service «Strategy»"]
+        PP["PaymentProcessor"]
+    end
+
+    STRIPE["Stripe / MercadoPago"]
+    NOTIF["Notification Service"]
+    PG[("PostgreSQL")]
+
+    H -- "HTTPS" --> ALB
+    ALB --> BAPI
+    BM -- "confirmHold / releaseHold" --> INV
+    BM -- "CaptureRequested / CancelRequested" --> EB
+    EB --> SQS_P & SQS_N
+    SQS_P --> PP
+    PP -. "capture / cancel" .-> STRIPE
+    SQS_N --> NOTIF
+    book -. "SQLAlchemy" .-> PG
+    pay -. "SQLAlchemy" .-> PG
+```
+
 #### Flujo de Confirmación
 
 ```mermaid
@@ -552,6 +705,54 @@ Si el hotel no responde dentro de 24 horas, un proceso programado (cron/schedule
 **Tácticas aplicadas:** Policy-based Processing, Async Processing
 **Contexto:** El viajero cancela una reserva que ya fue confirmada (pago ya capturado). El reembolso depende de la política de cancelación de la propiedad.
 
+#### Diagrama de Componentes
+
+```mermaid
+flowchart LR
+    FE["App Web / Móvil<br><i>Viajero</i>"]
+
+    subgraph gw["API Gateway"]
+        ALB["ALB<br>«Facade»"]
+    end
+
+    subgraph book["Booking Service"]
+        BAPI["FastAPI"]
+        BM["BookingManager<br><small>«State» + Política cancelación</small>"]
+        BAPI --> BM
+    end
+
+    subgraph cat["Catalog Service"]
+        INV["InventoryService<br><small>releaseInventory</small>"]
+    end
+
+    subgraph bus["Mensajería «Observer»"]
+        EB["EventBridge"]
+        SQS_P[/"Payment Queue"/]
+        SQS_N[/"Notification Queue"/]
+    end
+
+    subgraph pay["Payment Service"]
+        PP["PaymentProcessor<br><small>refund</small>"]
+    end
+
+    STRIPE["Stripe / MercadoPago"]
+    NOTIF["Notification Service"]
+    PG[("PostgreSQL")]
+
+    FE -- "HTTPS" --> ALB
+    ALB --> BAPI
+    BM -- "releaseInventory" --> INV
+    BM -- "BookingCancelled + RefundRequested" --> EB
+    EB --> SQS_P & SQS_N
+    SQS_P --> PP
+    PP -. "refund" .-> STRIPE
+    SQS_N --> NOTIF
+    book -. "SQLAlchemy" .-> PG
+    pay -. "SQLAlchemy" .-> PG
+```
+
+#### Diagrama de Secuencia
+
 ```mermaid
 sequenceDiagram
     actor U as Viajero
@@ -616,6 +817,40 @@ sequenceDiagram
 
 **Tácticas aplicadas:** Competing Consumers, Async Processing
 **Patrón:** Event-Driven, Competing Consumers
+
+#### Diagrama de Componentes
+
+```mermaid
+flowchart LR
+    subgraph bus["Mensajería"]
+        EB["EventBridge"]
+        SQS[/"Notification Queue"/]
+        DLQ[/"Dead Letter Queue"/]
+    end
+
+    subgraph notif["Notification Service (N instancias)"]
+        direction TB
+        NH["NotificationHandler"]
+        TR["TemplateRenderer"]
+        NH --> TR
+    end
+
+    subgraph channels["Canales de Envío"]
+        SES["Amazon SES<br><small>Email</small>"]
+        PUSH["Push Provider<br><small>Móvil</small>"]
+    end
+
+    PG[("PostgreSQL<br><small>notification_log</small>")]
+
+    EB --> SQS
+    SQS --> NH
+    SQS -. "reintentos agotados" .-> DLQ
+    NH -. "boto3" .-> SES
+    NH -. "SDK" .-> PUSH
+    NH -. "SQLAlchemy" .-> PG
+```
+
+#### Diagrama de Secuencia
 
 ```mermaid
 sequenceDiagram
