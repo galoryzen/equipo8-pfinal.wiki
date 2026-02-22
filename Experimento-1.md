@@ -1,130 +1,112 @@
-# Experimento de Rendimiento — ASR-01 (Motor de Búsqueda)
+# Experimento 1
 
-## Título del Experimento
+|                                        |                                                                                                                                                                                                                                                                                      |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Título del experimento                 | Validación de latencia de búsqueda de hospedaje con patrón cache-aside (Redis) bajo carga pico                                                                                                                                                                                      |
+| Propósito del experimento              | Validar que la táctica de múltiples copias de datos (cache-aside con Redis) permite al Catalog Service cumplir el SLA de latencia p95 ≤ 800ms para búsquedas de hospedaje bajo carga pico, y determinar el impacto del cache hit ratio en el cumplimiento del SLA.                    |
+| Resultados esperados                   | Determinar si la latencia p95 del endpoint `GET /api/catalog/search` se mantiene por debajo de 800ms bajo los escenarios de carga definidos, e identificar el umbral de hit ratio por debajo del cual el SLA se quiebra.                                                             |
+| Recursos requeridos                    | AWS: 1 tarea ECS Fargate (Catalog Service), 1 ALB, 1 instancia RDS PostgreSQL, 1 nodo ElastiCache Redis. Local: Locust. Herramientas: Locust, CloudWatch.                                                                                                                           |
+| Elementos de arquitectura involucrados | Catalog Service, ALB, Redis (ElastiCache), PostgreSQL (esquema catalog), Cloud Map (service discovery)                                                                                                                                                                               |
+| Esfuerzo estimado                      | 20 horas / hombre                                                                                                                                                                                                                                                                    |
 
-Validación de rendimiento del motor de búsqueda de hospedaje por ciudad, fechas y capacidad en hora pico (ASR-01).
+```mermaid
+sequenceDiagram
+    participant LC as Generador de Carga
+    participant ALB as ALB
+    participant CAT as Catalog Service
+    participant REDIS as Redis (ElastiCache)
+    participant DB as PostgreSQL
 
-## Propósito del Experimento
+    Note over LC: N usuarios concurrentes<br/>simulando búsquedas
 
-Usando la técnica de cache-aside combinada con escalado horizontal queremos demostrar que el `SearchService` mantiene una latencia p95 ≤ 800ms bajo carga representativa de hora pico (400–600 TPM). La incertidumbre principal está en (1) el hit ratio efectivo de la caché y (2) la frecuencia de invalidaciones/sincronización que podrían forzar solicitudes a la base de datos.
+    LC->>ALB: GET /api/catalog/search?city=...&dates=...
+    ALB->>CAT: Enruta petición
 
-## Resultados Esperados
+    CAT->>REDIS: GET cache_key(city, dates, capacity)
 
-- Latencia p95 de búsqueda ≤ 800ms bajo carga de hora pico (≥ 400 TPM).
-- Tasa de errores: priorizar la detección y minimización de `429` (Too Many Requests) y `408` (Request Timeout); mantener `5xx` por debajo de 0.1% como objetivo secundario.
+    alt Cache HIT
+        REDIS-->>CAT: Resultados cacheados
+    else Cache MISS
+        REDIS-->>CAT: null
+        Note over CAT,DB: Punto de sensibilidad:<br/>hit ratio bajo = más queries a BD
+        CAT->>DB: SELECT properties WHERE filters
+        DB-->>CAT: Resultados
+        CAT->>REDIS: SET cache_key (TTL 1-2 min)
+    end
 
-## Recursos Requeridos
+    CAT-->>ALB: 200 resultados
+    ALB-->>LC: 200 resultados
 
-- Lenguaje y runtime: Python 3.11+.
-- Framework y servidor ASGI: FastAPI + Uvicorn.
-- Contenerización: Docker (imágenes reproducibles); ECR opcional.
-- Orquestación / Hosting: AWS ECS (Fargate) con ALB; Kubernetes opcional.
-- Base de datos: PostgreSQL (RDS) — accesado por `CatalogClient`.
-- Caché: Redis (ElastiCache) siguiendo patrón cache-aside.
-- Observabilidad: AWS CloudWatch para métricas de infraestructura (DB, CPU, red). El cálculo de latencias y reportes de prueba será realizado por la herramienta de carga (`k6` o `Locust`).
-- Pruebas de carga: k6 o Locust (escenarios 400–600 TPM).
-- Herramienta de análisis: Grafana/Prometheus y scripts Python (pandas); Google Sheets opcional.
-- Librerías: redis-py, SQLAlchemy 2.0, HTTPX, Pydantic v2.
+    Note over LC: Mide latencia end-to-end<br/>p50, p95, p99
+```
 
-## Elementos de Arquitectura Involucrados
+----
 
-- ASR-01 (SLO objetivo) — definición y umbrales del experimento.
-- `SearchService` (FastAPI / Uvicorn) — lógica de búsqueda y orquestación de consultas.
-- `CacheClient` (cliente a Redis) — responsable de lecturas/escrituras cache-aside.
-- `CatalogClient` (cliente a PostgreSQL) — responsable de consultas de catálogo cuando hay cache-miss.
-- ALB / API Gateway — enrutamiento y balanceo hacia réplicas del servicio.
+# Hipótesis de diseño
 
-Punto de sensibilidad: la coherencia y tasa de invalidación de la caché (hit ratio) y la latencia de consultas a PostgreSQL.
+|                                   |                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Punto de sensibilidad             | El Catalog Service implementa cache-aside con Redis: ante cada búsqueda, primero consulta Redis y solo va a PostgreSQL si hay cache miss. El TTL del caché es de 1-2 minutos. Si la frecuencia de invalidaciones es alta (actualizaciones de disponibilidad, tarifas) o la variedad de queries es muy amplia, el hit ratio caerá y la mayoría de búsquedas golpearán directamente a PostgreSQL, aumentando la latencia. No conocemos el hit ratio efectivo bajo carga real ni el umbral donde el SLA se quiebra. |
+| Historia de Arquitectura asociada | **ASR-01:** Búsqueda de hospedaje en tiempo objetivo (≤ 800ms p95) <br/> **Como** viajero que busca hospedaje por ciudad, fechas y capacidad, **cuando** realice una búsqueda en hora pico, **quiero** recibir resultados disponibles en menos de 800ms (p95), de modo que la experiencia de búsqueda sea fluida.                                                                                                                        |
+| Nivel de incertidumbre            | **Medio.** Con cache hit, la latencia estimada es ~5-20ms (Redis). Con cache miss, sube a ~50-200ms (PostgreSQL con índices). El SLA de 800ms parece alcanzable en ambos casos, pero no sabemos cuál será el hit ratio efectivo bajo carga pico real, ni si la combinación de queries diversas + invalidaciones frecuentes degradará la latencia más allá del SLA.                                                                        |
 
-## Esfuerzo Estimado
+# Estilos y Tácticas de arquitectura
 
-Total: 16 horas (4 horas por desarrollador)
+| Estilo (C&C)                              | Análisis                                                                                                                                                                                                                                                                                                        |
+| ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Llamado-Retorno (Cliente-Servidor)        | El ALB enruta peticiones de búsqueda al Catalog Service, que responde sincrónicamente con los resultados. El estilo favorece el desempeño (respuesta inmediata al usuario). Pero desfavorece la disponibilidad, ya que si el Catalog Service falla, las búsquedas dejan de funcionar.                             |
+| Orientado a Depósitos (Datos Compartidos) | Redis y PostgreSQL son almacenes de datos compartidos que el Catalog Service consume. El estilo favorece la simplicidad operacional (un solo servicio accede a ambos stores). Pero desfavorece el desempeño bajo alta concurrencia si el caché tiene bajo hit ratio, ya que las queries caen directamente a la BD. |
 
-| Actividad | Horas |
-|---|---:|
-| Preparar entorno y dataset / imágenes Docker | 4 |
-| Implementar scripts y métricas / escenarios de carga | 4 |
-| Ejecutar pruebas y observabilidad | 4 |
-| Analizar resultados y documentar | 4 |
+| Táctica                           | Análisis                                                                                                                                                                                                                                                                         |
+| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Múltiples copias de datos         | Cache-aside con Redis replica los resultados de búsqueda desde PostgreSQL a Redis. Reduce la latencia de ~50-200ms (BD) a ~5-20ms (caché) y disminuye la carga de lectura en la BD en un estimado de 60-70%. Es la táctica principal bajo evaluación.                             |
+| Manejar la rata de muestreo      | El TTL del caché (1-2 min) controla la frecuencia con la que se refrescan los datos desde PostgreSQL. Un TTL corto garantiza datos más frescos pero reduce el hit ratio; un TTL largo mejora el hit ratio pero puede servir datos desactualizados.                                |
+| Introducir concurrencia           | FastAPI con async/await permite que el Catalog Service procese múltiples búsquedas de forma concurrente sin bloquear hilos. Esto es clave para mantener el throughput cuando hay muchas búsquedas simultáneas, especialmente durante cache misses que esperan respuesta de la BD. |
+| Planificar el uso de los recursos | Connection pooling a PostgreSQL (asyncpg) y a Redis (redis-py async) reutiliza conexiones existentes. Evita el overhead de establecimiento de conexión y controla el número máximo de conexiones concurrentes a cada store.                                                      |
 
-## Hipótesis de Diseño
+----
 
-- Con cache-aside y un aprovisionamiento de réplicas dinámicas del `SearchService`, el p95 se mantendrá ≤ 800ms bajo 400–600 TPM.
-- Si el hit ratio cae por debajo de ~50–60% o las invalidaciones son frecuentes, el SLO se verá comprometido.
- - Si el hit ratio cae por debajo de ~50–60% o las invalidaciones son frecuentes, el SLO se verá comprometido.
- - La creación y mantenimiento de índices adecuados en `CatalogDB` (columnas como `ciudad`, `fecha_inicio`, `fecha_fin` y `capacidad`) reducirá la latencia de consultas en cache-miss y contribuirá a alcanzar el objetivo de p95; la condición de disponibilidad debe gestionarse mediante cache o proyecciones para evitar escrituras/actualizaciones frecuentes.
+# Listado de componentes
 
-## Punto de Sensibilidad
+| Componente         | Propósito y comportamiento esperado                                                                                                                                                                                            | Tecnología asociada           |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------- |
+| Catalog Service    | Recibe las búsquedas de hospedaje, implementa la lógica cache-aside (consulta Redis primero, PostgreSQL en cache miss), aplica filtros y ranking, y retorna los resultados. Es el servicio bajo prueba.                         | FastAPI (Python), ECS Fargate |
+| Redis              | Almacena resultados de búsqueda cacheados con TTL de 1-2 minutos. Claves compuestas por criterios de búsqueda (ciudad, fechas, capacidad). Es el componente cuyo hit ratio determina el comportamiento de latencia.            | Amazon ElastiCache Redis      |
+| PostgreSQL         | Almacena el catálogo de propiedades, disponibilidad y tarifas (esquema catalog). Responde queries de búsqueda en cache miss. Optimizado con índices en columnas de filtro (ciudad, fechas, capacidad).                          | Amazon RDS PostgreSQL         |
+| Generador de carga | Simula múltiples usuarios concurrentes haciendo búsquedas a `GET /api/catalog/search` a través del ALB. Mide latencia end-to-end, throughput, tasa de error y permite variar patrones de búsqueda para afectar el hit ratio.   | Locust (local)                |
+| ALB                | Punto de entrada que enruta las peticiones al Catalog Service. Incluido para medir la latencia realista del camino completo.                                                                                                    | AWS Application Load Balancer |
 
-La incertidumbre está en la razón operativa: con cache-aside, la alta frecuencia de actualizaciones puede causar invalidaciones constantes de la caché; si eso ocurre, la mayoría de las búsquedas golpearán la BD y la latencia aumentará.
+----
 
-## Historia de arquitectura asociada
+# Conectores evaluados
 
-Como viajero que busca hospedaje por ciudad, fechas y capacidad,
-cuando realice una búsqueda en hora pico (400+ TPM),
-dado que el sistema debe atender altas tasas de concurrencia y sincronización de datos,
-quiero recibir resultados de hospedaje disponibles en menos de 800ms (p95)
-para evitar degradación en la experiencia de búsqueda y pérdidas de conversión.
+| Conector                                | Comportamiento esperado en el conector                                                                                                                                                                                         | Tecnología asociada        |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------- |
+| HTTP síncrono (ALB → Catalog)           | Enruta peticiones del generador de carga al Catalog Service. Se espera latencia baja. No debería ser cuello de botella.                                                                                                        | ALB + Target Group         |
+| Conexión a caché (Catalog → Redis)      | Lectura/escritura cache-aside. En cache hit retorna resultados en ~1-5ms. En cache miss retorna null y el Catalog Service procede a consultar PostgreSQL. Es el conector cuyo comportamiento (hit/miss) define la latencia.     | redis-py async + ElastiCache |
+| Conexión a BD (Catalog → PostgreSQL)    | Pool de conexiones del Catalog Service a PostgreSQL. Ejecuta queries de búsqueda con filtros e índices. Solo se invoca en cache miss. Bajo hit ratio bajo, la cantidad de queries a BD aumenta y puede generar carga.           | SQLAlchemy async + asyncpg + RDS |
 
-## Nivel de Incertidumbre
+----
 
-Medio — debido a que la coherencia de la caché, su estrategia de invalidación y la carga puesta por las múltiples réplicas son la principal incógnita del experimento.
+# Ficha de Resumen
 
-## Estilos de arquitectura asociados
+| Tecnología asociada      | Justificación                                                                                                                                     |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Lenguaje de programación | Python 3.11+ — lenguaje definido por el proyecto para todos los microservicios                                                                    |
+| Plataforma de despliegue | AWS ECS Fargate — orquestación serverless de contenedores, consistente con la arquitectura de producción                                          |
+| Base de datos            | Amazon RDS PostgreSQL — misma tecnología de producción; índices en columnas de filtro para optimizar queries de búsqueda                          |
+| Caché                    | Amazon ElastiCache Redis — implementa el patrón cache-aside que es la táctica principal bajo evaluación                                           |
+| Herramientas de análisis | Locust (generador de carga y métricas de latencia), Amazon CloudWatch (métricas de infraestructura: CPU, memoria, conexiones)                     |
+| Librerías                | FastAPI, SQLAlchemy async con asyncpg (connection pool a BD), redis-py async (connection pool a Redis), httpx (cliente HTTP), Pydantic (validación) |
+| Frameworks               | FastAPI (framework web async del microservicio), Locust (framework de pruebas de carga)                                                           |
 
-- Microservicios: despliegues independientes y escalado horizontal.
-- Event-Driven Architecture (EDA): sincronización asíncrona de proyecciones/caches.
+----
 
-## Tácticas de rendimiento
+# Distribución de actividades por integrante
 
-Táctica | Descripción
----|---
-Cache-aside (Redis) | Uso de cache-aside con claves compuestas por criterios de búsqueda; TTL y políticas de invalidación controladas para reducir cargas a la BD.
-Indexación | Creación y mantenimiento de índices en columnas usadas por filtros y ordenamientos (ciudad, fecha_inicio, fecha_fin, capacidad) para acelerar consultas; evitar indexar columnas de alta volatilidad como la disponibilidad y gestionarlas mediante cache o proyecciones.
-Aprovisionamiento de réplicas dinámicas | Auto-scaling horizontal con réplicas activadas/desactivadas según demanda para mantener p95 objetivo.
---
-Connection pooling | Pooling eficiente de conexiones a PostgreSQL para evitar latencias por apertura/cierre de conexiones.
-Rate limiting y backpressure | Limitar y encolar solicitudes en el borde (ALB/API Gateway) para proteger la capa de aplicación y la BD.
-Retries con jitter | Reintentos con backoff exponencial y jitter para reducir ráfagas de reintentos en fallos transitorios.
-Warm-up / pre-populate cache | Precalentar cachés y/o pre-popular datos críticos antes de la ventana de alta demanda para mejorar hit ratio.
-
-## Listado de componentes
-
-Componente | Propósito y comportamiento esperado | Tecnología asociada
----|---|---
-`SearchService` | Servicio principal que atiende solicitudes de búsqueda, aplica cache-aside y expone métricas de latencia. | Python, FastAPI + Uvicorn
-`Cache (Redis)` | Cache-aside con TTLs y métricas de hit/miss; responsable de reducir cargas a la BD y mejorar latencias. | Redis / ElastiCache
-`CatalogDB` | Base de datos relacional con inventario y disponibilidad; optimizada mediante índices. | PostgreSQL (RDS)
-`Load Balancer (ALB)` | Distribuye tráfico hacia réplicas del `SearchService` y aplica políticas de rate limiting si configurado. | AWS ALB
-`Load Generator` | Generador de carga para simular tráfico real y medir latencias/errores (k6 o Locust). | k6 / Locust
-`Observability` | Recolección de métricas infra (CPU, IOPS DB, latencias) y alarmas; CloudWatch guarda métricas y alarmas. | AWS CloudWatch
-`Orquestador / Auto-scaling` | Despliegue y autoscaling de réplicas del servicio según políticas y métricas. | AWS ECS (Fargate) / Auto Scaling
-
-## Conectores evaluados
-
-Conector | Comportamiento deseado en el experimento | Tecnología asociada
----|---|---
-Load Generator → ALB | Generación de tráfico a través del ALB para simular acceso real; ALB aplica rate limits si configurado. | k6/Locust → AWS ALB
-ALB → `SearchService` | Distribución de solicitudes entre réplicas; salud, sticky sessions si necesarias y soporte de TLS. | AWS ALB → FastAPI (Uvicorn)
-`SearchService` → Redis | Lectura/escritura cache-aside; consultas rápidas, TTL, métricas de hit/miss y operaciones de invalidación. | redis-py → Redis / ElastiCache
-`SearchService` → CatalogDB | Consultas en cache-miss; uso de índices y connection pooling. | SQLAlchemy → PostgreSQL (RDS)
-Observability → CloudWatch | Envío de métricas infra (CPU, IOPS DB, latencia de red) y logs de sistema; alarmas para thresholds críticos. | AWS CloudWatch
-`SearchService` → Trace/Logs collector (opcional) | Exportar trazas y logs para diagnóstico en pruebas fallidas (opcional, para trazabilidad detallada). | OpenTelemetry (opcional)
-
-## Tecnología asociada al experimento
-
-- Lenguajes: Python, TypeScript
-- Plataforma de despliegue: Local / Docker (Linux Containers)
-- Base de datos: SQLite (para pruebas locales) o PostgreSQL (RDS) para ensayos realistas
-- Herramienta de análisis: Google Sheets o scripts Python (pandas)
-- Librerías: httpx, redis-py, SQLAlchemy, React
-- Frameworks: FastAPI
-
-## Distribución de actividades por integrante
-
-Integrante | Tareas a realizar | Esfuerzo estimado
----|---|---:|
-Isaac Blanco | Definición del SLO y criterios de éxito; diseño del plan de medición (métricas, dashboards, alarmas). | 4 h
-Nicolás Calero | Construcción e implementación del `SearchService` (endpoints de búsqueda, lógica cache-aside, integración con `CacheClient` y `CatalogDB`), pruebas unitarias e integración, y métricas de aplicación (instrumentación para CloudWatch). | 4 h
-José García | Preparar `Dockerfile`, configurar pipeline CI (build/tests), despliegue en ECS/Fargate; configurar ALB, target groups y políticas de auto-scaling dinámico. | 4 h
-Raúl López | Diseñar y ejecutar escenarios de carga con `k6`/`Locust`; recolectar latencias p50/p95/p99, tasas 429/408/5xx y generar reportes. | 4 h
+| Integrante     | Tareas a realizar                                                                                                                                                            | Esfuerzo estimado |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- |
+| Isaac Blanco   | Implementar lógica cache-aside en Catalog Service (integración con Redis, TTL, claves compuestas) y esquema de BD con índices en columnas de filtro.                          | 5h                |
+| Nicolás Calero | Implementar endpoint `GET /api/catalog/search` en Catalog Service (filtros, queries a BD, ranking) y connection pooling a PostgreSQL y Redis.                                 | 5h                |
+| José García    | Configurar infraestructura AWS (ECS, ALB, RDS, ElastiCache Redis, EC2 para carga). Pre-cargar datos de prueba (propiedades, disponibilidad, tarifas).                         | 5h                |
+| Raúl López     | Diseñar y ejecutar escenarios de carga con Locust (variando patrones de búsqueda para afectar hit ratio). Recolectar métricas, analizar resultados y documentar conclusiones. | 5h                |
