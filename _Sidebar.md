@@ -57,3 +57,5 @@ ___
 - [Experimento 2](Experimento-2)
 - [Arquitectura Detallada](Arquitectura-Detallada)
 - [Documento de estrategia de pruebas](Documento-de-estrategia-de-pruebas-Semana-4)
+
+# Semana 6
