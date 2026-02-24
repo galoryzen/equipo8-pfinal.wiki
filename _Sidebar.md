@@ -59,3 +59,5 @@ ___
 - [Documento de estrategia de pruebas](Documento-de-estrategia-de-pruebas-Semana-4)
 
 # Semana 6
+
+- [Resultados Experimento 1](Resultados-experimento-1)
