@@ -31,6 +31,7 @@
     - [7.2 El punto de sensibilidad se confirmó pero no compromete las tácticas](#72-el-punto-de-sensibilidad-se-confirmó-pero-no-compromete-las-tácticas)
   - [8. Impacto en la arquitectura propuesta](#8-impacto-en-la-arquitectura-propuesta)
   - [9. Evidencias](#9-evidencias)
+    - [9.1 Video de Evidencias](#91-video-de-evidencias)
     - [9.1 Reportes de Locust (HTML)](#91-reportes-de-locust-html)
     - [9.2 Datos crudos (CSV)](#92-datos-crudos-csv)
     - [9.3 Código fuente del experimento](#93-código-fuente-del-experimento)
@@ -185,6 +186,11 @@ La contención de locks existe: el p99 crece 3.7x (200ms → 730ms) de 10 a 100 
 **No se requieren cambios en la arquitectura.** Las tácticas evaluadas — comunicación síncrona, concurrencia pesimista, timeout, y async con connection pooling — son adecuadas para la escala de operación esperada.
 
 ## 9. Evidencias
+
+### 9.1 Video de Evidencias
+
+El video de evidencias lo pueden encontrar en el siguiente enlace:
+[Video de Evidencias del Experimento 2](https://youtu.be/pkZusETUgFs)
 
 ### 9.1 Reportes de Locust (HTML)
 
