@@ -9,7 +9,7 @@ Validación de latencia en creación de reserva con comunicación síncrona Book
 ## Tabla de Contenidos
 
 - [Resultado del Experimento 2](#resultado-del-experimento-2)
-  - [Validación de latencia en creación de reserva con comunicación síncrona Booking → Catalog bajo carga concurrente](#validación-de-latencia-en-creación-de-reserva-con-comunicación-síncrona-booking--catalog-bajo-carga-concurrente)
+  - [Título del experimento](#título-del-experimento)
   - [Tabla de Contenidos](#tabla-de-contenidos)
   - [1. Objetivo del experimento](#1-objetivo-del-experimento)
   - [2. Hipótesis](#2-hipótesis)
