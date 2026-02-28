@@ -1,6 +1,8 @@
 # Resultado del Experimento 2
 
-## Validación de latencia en creación de reserva con comunicación síncrona Booking → Catalog bajo carga concurrente
+## Título del experimento
+
+Validación de latencia en creación de reserva con comunicación síncrona Booking → Catalog bajo carga concurrente
 
 ---
 
