@@ -61,3 +61,4 @@ ___
 # Semana 6
 
 - [Resultados Experimento 1](Resultados-experimento-1)
+- [Resultados Experimento 2](Resultados-experimento-2)
