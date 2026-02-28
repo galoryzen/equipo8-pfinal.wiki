@@ -190,12 +190,12 @@ La contención de locks existe: el p99 crece 3.7x (200ms → 730ms) de 10 a 100 
 
 Cada escenario generó un reporte HTML interactivo con gráficas de latencia, throughput y distribución de tiempos de respuesta:
 
-| Escenario    | Reporte                                                                                                                                          |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 10 usuarios  | [scenario_10.html](https://htmlpreview.github.io/?https://github.com/galoryzen/equipo8-pfinal/blob/main/experimento2/results/scenario_10.html)   |
-| 25 usuarios  | [scenario_25.html](https://htmlpreview.github.io/?https://github.com/galoryzen/equipo8-pfinal/blob/main/experimento2/results/scenario_25.html)   |
-| 50 usuarios  | [scenario_50.html](https://htmlpreview.github.io/?https://github.com/galoryzen/equipo8-pfinal/blob/main/experimento2/results/scenario_50.html)   |
-| 100 usuarios | [scenario_100.html](https://htmlpreview.github.io/?https://github.com/galoryzen/equipo8-pfinal/blob/main/experimento2/results/scenario_100.html) |
+| Escenario    | Reporte                                                                                                |
+| ------------ | ------------------------------------------------------------------------------------------------------ |
+| 10 usuarios  | [scenario_10.html](https://galoryzen.github.io/equipo8-pfinal/experimento2/results/scenario_10.html)   |
+| 25 usuarios  | [scenario_25.html](https://galoryzen.github.io/equipo8-pfinal/experimento2/results/scenario_25.html)   |
+| 50 usuarios  | [scenario_50.html](https://galoryzen.github.io/equipo8-pfinal/experimento2/results/scenario_50.html)   |
+| 100 usuarios | [scenario_100.html](https://galoryzen.github.io/equipo8-pfinal/experimento2/results/scenario_100.html) |
 
 ### 9.2 Datos crudos (CSV)
 
