@@ -37,9 +37,10 @@ Validacion de latencia de busqueda de hospedaje con patron cache-aside (Redis) b
     - [7.2 El punto de sensibilidad se confirmo y delimita el umbral operativo](#72-el-punto-de-sensibilidad-se-confirmo-y-delimita-el-umbral-operativo)
   - [8. Impacto en la arquitectura propuesta](#8-impacto-en-la-arquitectura-propuesta)
   - [9. Evidencias](#9-evidencias)
-    - [9.1 Reportes de Locust (HTML)](#91-reportes-de-locust-html)
-    - [9.2 Datos crudos (CSV)](#92-datos-crudos-csv)
-    - [9.3 Codigo fuente del experimento](#93-codigo-fuente-del-experimento)
+    - [9.1 Video de Evidencias](#91-video-de-evidencias)
+    - [9.1 Reportes de Locust (HTML)](#92-reportes-de-locust-html)
+    - [9.2 Datos crudos (CSV)](#93-datos-crudos-csv)
+    - [9.3 Codigo fuente del experimento](#94-codigo-fuente-del-experimento)
 
 ---
 
@@ -268,7 +269,12 @@ Sin embargo, estas son medidas reactivas que no se justifican con la carga actua
 
 ## 9. Evidencias
 
-### 9.1 Reportes de Locust (HTML)
+### 9.1 Video de Evidencias
+
+El video de evidencias lo pueden encontrar en el siguiente enlace:
+[Video de Evidencias del Experimento 1](https://youtu.be/i2FOq_Gr3MI)
+
+### 9.2 Reportes de Locust (HTML)
 
 Cada escenario genero un reporte HTML interactivo con graficas de latencia, throughput y distribucion de tiempos de respuesta:
 
@@ -281,7 +287,7 @@ Cada escenario genero un reporte HTML interactivo con graficas de latencia, thro
 | 500u / high_hit | [scenario_500u_high_hit.html](https://galoryzen.github.io/equipo8-pfinal/experimento1/results/scenario_500u_high_hit.html) |
 | 500u / low_hit  | [scenario_500u_low_hit.html](https://galoryzen.github.io/equipo8-pfinal/experimento1/results/scenario_500u_low_hit.html)   |
 
-### 9.2 Datos crudos (CSV)
+### 9.3 Datos crudos (CSV)
 
 Los datos completos de cada escenario estan disponibles en formato CSV para analisis adicional:
 
@@ -294,7 +300,7 @@ Los datos completos de cada escenario estan disponibles en formato CSV para anal
 
 Todos los archivos se encuentran en el directorio [`experimento1/results/`](https://github.com/galoryzen/equipo8-pfinal/tree/main/experimento1/results).
 
-### 9.3 Codigo fuente del experimento
+### 9.4 Codigo fuente del experimento
 
 | Componente             | Ruta                                                                                                                          |
 | ---------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
