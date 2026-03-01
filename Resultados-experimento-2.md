@@ -34,9 +34,9 @@ Validación de latencia en creación de reserva con comunicación síncrona Book
   - [8. Impacto en la arquitectura propuesta](#8-impacto-en-la-arquitectura-propuesta)
   - [9. Evidencias](#9-evidencias)
     - [9.1 Video de Evidencias](#91-video-de-evidencias)
-    - [9.1 Reportes de Locust (HTML)](#91-reportes-de-locust-html)
-    - [9.2 Datos crudos (CSV)](#92-datos-crudos-csv)
-    - [9.3 Código fuente del experimento](#93-código-fuente-del-experimento)
+    - [9.2 Reportes de Locust (HTML)](#92-reportes-de-locust-html)
+    - [9.3 Datos crudos (CSV)](#93-datos-crudos-csv)
+    - [9.4 Código fuente del experimento](#94-código-fuente-del-experimento)
 
 ---
 
@@ -194,7 +194,7 @@ La contención de locks existe: el p99 crece 3.7x (200ms → 730ms) de 10 a 100 
 El video de evidencias lo pueden encontrar en el siguiente enlace:
 [Video de Evidencias del Experimento 2](https://youtu.be/pkZusETUgFs)
 
-### 9.1 Reportes de Locust (HTML)
+### 9.2 Reportes de Locust (HTML)
 
 Cada escenario generó un reporte HTML interactivo con gráficas de latencia, throughput y distribución de tiempos de respuesta:
 
@@ -205,7 +205,7 @@ Cada escenario generó un reporte HTML interactivo con gráficas de latencia, th
 | 50 usuarios  | [scenario_50.html](https://galoryzen.github.io/equipo8-pfinal/experimento2/results/scenario_50.html)   |
 | 100 usuarios | [scenario_100.html](https://galoryzen.github.io/equipo8-pfinal/experimento2/results/scenario_100.html) |
 
-### 9.2 Datos crudos (CSV)
+### 9.3 Datos crudos (CSV)
 
 Los datos completos de cada escenario están disponibles en formato CSV para análisis adicional:
 
@@ -217,7 +217,7 @@ Los datos completos de cada escenario están disponibles en formato CSV para an�
 
 Todos los archivos se encuentran en el directorio [`experimento2/results/`](https://github.com/galoryzen/equipo8-pfinal/tree/main/experimento2/results).
 
-### 9.3 Código fuente del experimento
+### 9.4 Código fuente del experimento
 
 | Componente             | Ruta                                                                                                                          |
 | ---------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
