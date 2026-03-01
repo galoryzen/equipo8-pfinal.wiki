@@ -215,17 +215,17 @@ Los datos completos de cada escenario están disponibles en formato CSV para an�
 | `scenario_N_stats_history.csv` | Serie temporal segundo a segundo (para gráficas) |
 | `scenario_N_failures.csv`      | Detalle de cada tipo de fallo y su frecuencia    |
 
-Todos los archivos se encuentran en el directorio [`results/`](results/).
+Todos los archivos se encuentran en el directorio [`experimento2/results/`](https://github.com/galoryzen/equipo8-pfinal/tree/main/experimento2/results).
 
 ### 9.3 Código fuente del experimento
 
-| Componente             | Ruta                                                       |
-| ---------------------- | ---------------------------------------------------------- |
-| Booking Service        | [`services/booking/app/`](services/booking/app/)           |
-| Catalog Service        | [`services/catalog/app/`](services/catalog/app/)           |
-| Esquema de BD          | [`db/init.sql`](db/init.sql)                               |
-| Datos de prueba        | [`db/seed.sql`](db/seed.sql)                               |
-| Locustfile             | [`locustfile.py`](locustfile.py)                           |
-| Script de ejecución    | [`scripts/run_experiments.sh`](scripts/run_experiments.sh) |
-| Docker Compose (local) | [`docker-compose.yml`](docker-compose.yml)                 |
-| Infraestructura AWS    | [`terraform/`](terraform/)                                 |
+| Componente             | Ruta                                                                                                                          |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Booking Service        | [`services/booking/app/`](https://github.com/galoryzen/equipo8-pfinal/tree/main/experimento2/services/booking/app)            |
+| Catalog Service        | [`services/catalog/app/`](https://github.com/galoryzen/equipo8-pfinal/tree/main/experimento2/services/catalog/app)            |
+| Esquema de BD          | [`db/init.sql`](https://github.com/galoryzen/equipo8-pfinal/blob/main/experimento2/db/init.sql)                               |
+| Datos de prueba        | [`db/seed.sql`](https://github.com/galoryzen/equipo8-pfinal/blob/main/experimento2/db/seed.sql)                               |
+| Locustfile             | [`locustfile.py`](https://github.com/galoryzen/equipo8-pfinal/blob/main/experimento2/locustfile.py)                           |
+| Script de ejecución    | [`scripts/run_experiments.sh`](https://github.com/galoryzen/equipo8-pfinal/blob/main/experimento2/scripts/run_experiments.sh) |
+| Docker Compose (local) | [`docker-compose.yml`](https://github.com/galoryzen/equipo8-pfinal/blob/main/experimento2/docker-compose.yml)                 |
+| Infraestructura AWS    | [`terraform/`](https://github.com/galoryzen/equipo8-pfinal/tree/main/experimento2/terraform)                                  |
