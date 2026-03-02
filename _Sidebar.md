@@ -62,3 +62,5 @@ ___
 
 - [Resultados Experimento 1](Resultados-experimento-1)
 - [Resultados Experimento 2](Resultados-experimento-2)
+- [Arquitectura Detallada](Arquitectura-Detallada)
+- [Prototipos](Prototipos)
