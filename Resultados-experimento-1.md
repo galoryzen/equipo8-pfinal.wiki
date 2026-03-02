@@ -57,6 +57,8 @@ Esta imagen es utilizada por el servicio en ECS Fargate para ejecutar el contene
 
 #### Evidencia
 <img alt="imagen" src="https://github.com/user-attachments/assets/c6a49fce-9854-4a03-aaaa-4431f3f6aefa" />
+<img alt="imagen" src="https://github.com/user-attachments/assets/eeb8557a-d33c-419c-86cb-c48d4cfdc8e1" />
+
 
 
 ## 5. Definición de Tarea – Amazon ECS
