@@ -36,7 +36,10 @@ Se desplegó un replication group de Redis con el propósito de implementar la c
 Este componente permitirá evaluar la reducción de latencia en consultas repetidas mediante almacenamiento temporal en memoria.
 
 #### Evidencia
-<img alt="imagen" src="https://github.com/user-attachments/assets/18378eb4-1842-4731-9885-ad504a09db67" />
+<img alt="imagen" src="https://github.com/user-attachments/assets/c8296131-47e5-4662-a4b4-247a166630fc" />
+<img alt="imagen" src="https://github.com/user-attachments/assets/14d6bbe0-cf22-4bf7-91b6-f6cc4ba1bbfd" />
+
+
 
 
 ## 4. Construcción y Publicación de Imagen – Amazon ECR
