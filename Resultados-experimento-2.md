@@ -29,7 +29,7 @@ Validación de latencia en creación de reserva con comunicación síncrona Book
     - [5.3 Los 504 timeouts confirman el punto de sensibilidad](#53-los-504-timeouts-confirman-el-punto-de-sensibilidad)
   - [6. Contextualización de la carga](#6-contextualización-de-la-carga)
   - [7. Conclusiones](#7-conclusiones)
-    - [7.1 La hipótesis se valida — las tácticas arquitectónicas son adecuadas](#71-la-hipótesis-se-valida--las-tácticas-arquitectónicas-son-adecuadas)
+    - [7.1 La hipótesis se valida, las tácticas arquitectónicas son adecuadas](#71-la-hipótesis-se-valida--las-tácticas-arquitectónicas-son-adecuadas)
     - [7.2 El punto de sensibilidad se confirmó pero no compromete las tácticas](#72-el-punto-de-sensibilidad-se-confirmó-pero-no-compromete-las-tácticas)
   - [8. Impacto en la arquitectura propuesta](#8-impacto-en-la-arquitectura-propuesta)
   - [9. Evidencias](#9-evidencias)
@@ -46,7 +46,7 @@ Validar que la táctica de comunicación síncrona HTTP entre Booking Service y 
 
 ## 2. Hipótesis
 
-Las tácticas y patrones arquitectónicos seleccionados para el flujo de reserva — **comunicación síncrona HTTP** (estilo Llamado-Retorno) entre Booking y Catalog, **control de concurrencia pesimista** (`SELECT FOR UPDATE`) en PostgreSQL, **limitación de tiempo de ejecución** (timeout 500ms), e **introducción de concurrencia** (FastAPI async + connection pooling) — son suficientes para mantener la latencia p95 por debajo de 1.5 segundos bajo carga pico.
+Las tácticas y patrones arquitectónicos seleccionados para el flujo de reserva **comunicación síncrona HTTP** (estilo Llamado-Retorno) entre Booking y Catalog, **control de concurrencia pesimista** (`SELECT FOR UPDATE`) en PostgreSQL, **limitación de tiempo de ejecución** (timeout 500ms), e **introducción de concurrencia** (FastAPI async + connection pooling) son suficientes para mantener la latencia p95 por debajo de 1.5 segundos bajo carga pico.
 
 El punto de sensibilidad identificado es la contención de locks a nivel de fila en `inventory_calendar`: bajo alta concurrencia, múltiples transacciones compiten por lockear las mismas filas, lo que podría degradar la latencia de forma no lineal. El experimento busca determinar si las tácticas elegidas mitigan este riesgo dentro de los escenarios de carga esperados.
 
@@ -77,7 +77,7 @@ Se utilizó **Locust** ejecutado desde una máquina local contra el ALB público
 Para maximizar la contención de locks y poner a prueba el punto de sensibilidad:
 
 - **Distribución HOT/COLD:** 3 room_types (de 20 totales) reciben el 80% del tráfico. Esto concentra los `SELECT FOR UPDATE` en pocas filas de `inventory_calendar`.
-- **Overlap de fechas:** un pool de 4 fechas de check-in con estancias de 2 noches genera solapamiento en las filas lockeadas (ej: check-in 03-01 lockea filas 03-01 y 03-02; check-in 03-02 lockea filas 03-02 y 03-03 — la fila 03-02 es compartida).
+- **Overlap de fechas:** un pool de 4 fechas de check-in con estancias de 2 noches genera solapamiento en las filas lockeadas (ej: check-in 03-01 lockea filas 03-01 y 03-02; check-in 03-02 lockea filas 03-02 y 03-03 la fila 03-02 es compartida).
 - **Inventario suficiente:** 10,000 unidades por room_type/día para evitar agotamiento de inventario durante la prueba y medir contención pura de locks.
 
 ### 3.4 Escenarios de carga
@@ -143,7 +143,7 @@ La mediana se mantuvo prácticamente constante entre 91ms y 94ms a través de lo
 La degradación de latencia se concentra en los percentiles altos y crece de forma no lineal:
 
 - **p95:** creció linealmente de 110ms a 260ms (2.4x) al multiplicar los usuarios por 10x
-- **p99:** creció de 200ms a 730ms (3.7x) — ya no es lineal
+- **p99:** creció de 200ms a 730ms (3.7x)
 - **p99.9:** creció de 380ms a 1,100ms (2.9x)
 - **Max:** creció de 384ms a 1,394ms (3.6x)
 
@@ -170,7 +170,7 @@ Considerando que una cadena de 5 hoteles podría procesar entre 500 y 2,000 rese
 
 ## 7. Conclusiones
 
-### 7.1 La hipótesis se valida — las tácticas arquitectónicas son adecuadas
+### 7.1 La hipótesis se valida, las tácticas arquitectónicas son adecuadas
 
 Las tácticas y patrones seleccionados demuestran ser suficientes para cumplir el SLA bajo todos los niveles de carga probados:
 
@@ -185,7 +185,7 @@ La contención de locks existe: el p99 crece 3.7x (200ms → 730ms) de 10 a 100 
 
 ## 8. Impacto en la arquitectura propuesta
 
-**No se requieren cambios en la arquitectura.** Las tácticas evaluadas — comunicación síncrona, concurrencia pesimista, timeout, y async con connection pooling — son adecuadas para la escala de operación esperada.
+**No se requieren cambios en la arquitectura.** Las tácticas evaluadas, comunicación síncrona, concurrencia pesimista, timeout, y async con connection pooling, son adecuadas para la escala de operación esperada.
 
 ## 9. Evidencias
 
