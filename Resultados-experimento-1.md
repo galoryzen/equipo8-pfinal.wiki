@@ -379,7 +379,7 @@ El escenario MIXED muestra un comportamiento intermedio entre baseline y HOT:
 
 4. **Validación de la táctica para carga pico esperada:** El escenario MIXED valida que el cache-aside es efectivo para la carga pico esperada (100 usuarios) incluso con hit ratio medio-alto, cumpliendo el SLA con amplio margen.
 
-<img width="1511" height="1181" alt="imagen" src="https://github.com/user-attachments/assets/c88c125e-67c5-4e2f-a317-6e7599605cdd" />
+<img alt="imagen" src="https://github.com/user-attachments/assets/c88c125e-67c5-4e2f-a317-6e7599605cdd" />
 [ttl90_mixed_100u.html](https://github.com/user-attachments/files/25817338/ttl90_mixed_100u.html)
 
 
