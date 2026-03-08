@@ -64,5 +64,5 @@ ___
 - [Resultados Experimento 2](Resultados-experimento-2)
 - [Arquitectura Detallada](Arquitectura-Detallada)
 - [Prototipos](Prototipos)
-- [Plan de trabajo sprints](Plan-de-trabajo-sprints)
+- [Plan de trabajo Sprints](Plan-de-trabajo-sprints)
 - [Historias de Usuario ‐ Sprint 1](Historias-de-Usuario-‐-Sprint-1)
