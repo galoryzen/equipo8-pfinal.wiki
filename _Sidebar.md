@@ -58,7 +58,7 @@ ___
 - [Arquitectura Detallada](Arquitectura-Detallada)
 - [Documento de estrategia de pruebas](Documento-de-estrategia-de-pruebas-Semana-4)
 
-# Semana 6
+# Semana 6 y 7
 
 - [Resultados Experimento 1](Resultados-experimento-1)
 - [Resultados Experimento 2](Resultados-experimento-2)
