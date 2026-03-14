@@ -1,134 +1,200 @@
-# 1. Introduccion
+# 1. Introducción
 
-TravelHub es una plataforma digital creada para facilitar la busqueda, reserva y geestion de hospedajes mediante una experiencia unifidatre clientes y los hoteles. Ofreciendo la capacidad a sus clientes de poder realizar busquedas personalizadas de sus hospedajes, realizar el proceso de reservar y pago ademas de gestionar sus reservas actuales y ver las pasadas.
+**TravelHub** es una plataforma digital diseñada para facilitar la búsqueda, reserva y gestión de hospedajes mediante una experiencia unificada entre viajeros y hoteles.
 
-De igual manera, TravelHub ofrece una segunda experiencia a los hoteles aliados que les permite administrar todo lo que componene al manejo de sus propiedades y visualizacion de datos. Donde el usuario contara con un panel de informacion de las metricas mas recientes de su propiedad, la capacidad de rechazar o confirmar reservas, establecer politicas y definir sus precios.
+A través de TravelHub, los viajeros pueden realizar búsquedas personalizadas de hospedajes, consultar disponibilidad, revisar los detalles de cada propiedad y completar el proceso de reserva y pago. Además, los usuarios registrados pueden gestionar sus reservas activas y consultar el historial de viajes realizados.
 
-La presente busca ser una guia para ambos usuarios, donde describiremos las funcionalidades presentes y los flujos dentro de nuestra aplicacion.
+Por otro lado, TravelHub ofrece una experiencia dedicada para los hoteles aliados. Desde su portal administrativo, los hoteles pueden gestionar sus propiedades, administrar reservas y visualizar métricas clave relacionadas con el rendimiento de su negocio. Los administradores del hotel pueden confirmar o rechazar reservas, definir políticas de hospedaje y establecer precios para sus habitaciones.
+
+El presente documento tiene como objetivo servir como **guía de uso para los diferentes tipos de usuarios de la plataforma**, describiendo las funcionalidades disponibles y los principales flujos dentro de la aplicación.
+
+---
 
 # 2. Alcance y roles
 
-La plataforma TravelHub en este documento contempla dos interfaces principales:
+La plataforma TravelHub contempla **dos interfaces principales**:
 
 - **Plataforma web para viajeros**
 - **Portal web para hoteles**
 
-Dentro del mismo contamos con distintos tipos de usuario, para el usuario que accede a la **plataforma web**:
+Dentro de estas interfaces existen distintos tipos de usuarios.
 
-| Rol | Descripcion|
-| ---- | ---- |
-| Anonimo | Son los usuarios que acceden a nuestra plataforma sin ningun tipo de cuenta asosciada, estos pueden realizar busquedas, ver las propiedades y sus detalles, y consultar el estado de disponibilidad de las mismas. |
-| Viajero | Son los usuarios qeu acceden con una cuenta que los identifica en la plataforma, estos pueden realizar todas las operaciones que puede hacer el usuario anonimo, pero, tiene la opcion de realizar reservas, pagos y ver el historial de viajes anteriores. |
+## Usuarios de la plataforma web (viajeros)
 
-Dentro del **portal web**, contamos solo con el tipo de usuario **administrador**, donde se le sera proveido su usuario y contrasena, donde el tiene los permisos de realizar todas las operaciones que concieren al manejo del hotel, como el manejo de reservas, visualizacion de metricas y reportes.
+| Rol | Descripción |
+|----|----|
+| **Anónimo** | Usuarios que acceden a la plataforma sin tener una cuenta registrada. Pueden realizar búsquedas, explorar propiedades, visualizar sus detalles y consultar disponibilidad. |
+| **Viajero** | Usuarios registrados dentro de la plataforma. Además de las funcionalidades disponibles para usuarios anónimos, pueden realizar reservas, efectuar pagos y consultar el historial de viajes realizados. |
+
+## Usuarios del portal web para hoteles
+
+En el **portal web para hoteles** existe un único rol:
+
+| Rol | Descripción |
+|----|----|
+| **Administrador del hotel** | Usuario autorizado para gestionar las operaciones del hotel dentro de la plataforma. Tiene acceso a la administración de reservas, visualización de métricas, configuración de políticas y gestión de precios de las habitaciones. |
+
+---
 
 # 3. Funcionalidades disponibles por rol
 
-| Funcionalidad| Aplicacion Web - Viajero  | Aplicacion Web - Anonimo| Portal Web - Hotel |
-|---|---|---| --- |
-| Inicio de sesion  | ✅ | ✅ | ✅ |
-| Registro  | ✅ | ✅ | ❌ |
-| Ver detalles de una propiedad  | ✅ | ✅ | ❌ |
-| Busqueda de propiedades  | ✅ | ✅ | ❌ |
-| Gestion de reservas  | ✅ | ❌ | ✅ |
+| Funcionalidad | Aplicación Web - Viajero | Aplicación Web - Anónimo | Portal Web - Hotel |
+|---|---|---|---|
+| Inicio de sesión | ✅ | ✅ | ✅ |
+| Registro de cuenta | ✅ | ✅ | ❌ |
+| Visualizar detalles de propiedades | ✅ | ✅ | ❌ |
+| Búsqueda de propiedades | ✅ | ✅ | ❌ |
+| Gestión de reservas | ✅ | ❌ | ✅ |
 | Pago de reservas | ✅ | ❌ | ❌ |
-| Cancelar reservas | ✅ |  ❌ | ✅ |
-| Notificaciones por correo  | ✅ | ❌ | ❌  |
-| Edicion del hotel | ❌  | ❌ | ✅ |
-| Dashboard de KPIs | ❌  |  ❌ | ✅ |
-| Confirmacion de reservas | ❌ | ❌ | ✅ |
-| Rechazo de reservas | ❌  |  ❌ | ✅ |
-| Edicion de politicas de las habitaciones | ❌ | ❌ | ✅ |
-| Reporte de metricas | ❌  | ❌ | ✅ |
+| Cancelación de reservas | ✅ | ❌ | ✅ |
+| Notificaciones por correo | ✅ | ❌ | ❌ |
+| Edición de información del hotel | ❌ | ❌ | ✅ |
+| Dashboard de KPIs | ❌ | ❌ | ✅ |
+| Confirmación de reservas | ❌ | ❌ | ✅ |
+| Rechazo de reservas | ❌ | ❌ | ✅ |
+| Edición de políticas de habitaciones | ❌ | ❌ | ✅ |
+| Reportes y métricas | ❌ | ❌ | ✅ |
 
-# 4. Cambio del idioma
+---
 
-Tanto el portal web como la aplicacion web contara con una opcion en la parte superior de la barra de navegacion que le permita al usuario seleccionar el idioma con el que desea visualizar los aplicativos.
+# 4. Cambio de idioma
 
+Tanto el **portal web** como la **aplicación web para viajeros** incluyen una opción para cambiar el idioma de la interfaz.
 
-<img width="1280" height="1024" alt="Body" src="https://github.com/user-attachments/assets/81c1e2c2-4d53-43c7-8704-01f84d9b024b" />
+Esta opción se encuentra disponible en la **parte superior de la barra de navegación**, permitiendo al usuario seleccionar el idioma en el que desea visualizar la plataforma.
 
-# Funcionalidades - Viajero
+<img width="800" src="https://github.com/user-attachments/assets/81c1e2c2-4d53-43c7-8704-01f84d9b024b" />
 
-## Inicio de sesion
-1. El usuario abre el inicio de la aplicacion
-2. Ingresa su correo y su contrasena
-3. Procede a iniciar sesion
+---
 
-<img width="1280" height="1024" alt="Login" src="https://github.com/user-attachments/assets/4bb1ba54-fa5d-4566-8054-80fb23f8c8b6" />
+# Funcionalidades — Viajero
 
-## Cerrar sesion
-1. El usuario hace click en su perfil
-2. Presiona el boton de "Cerrar sesion"
-<img width="1292" height="2255" alt="Body (1)" src="https://github.com/user-attachments/assets/930856a1-f358-443c-b102-4e199daa96e4" />
-"Cerrar sesion"
+## Inicio de sesión
 
+Para iniciar sesión en la plataforma:
 
+1. El usuario accede a la página principal de la aplicación.
+2. Ingresa su **correo electrónico** y **contraseña**.
+3. Presiona el botón **Iniciar sesión**.
 
-## Registro
-1. El usuario abre el inicio de la aplicacion
-2. Hace click en la parte de "Crear cuenta"
-3. Procede a ingresar la informacion necesaria
-4. Crea su cuenta 
+<img width="800" src="https://github.com/user-attachments/assets/4bb1ba54-fa5d-4566-8054-80fb23f8c8b6" />
 
-<img width="1280" height="1024" alt="Login" src="https://github.com/user-attachments/assets/e408d8e4-ae74-45ab-9080-de9f409efae9" />
+---
 
-## Busqueda
-1. El usuario selecciona su destino, numero de ocupantes y fechas de llegada y salida
-2. El usuario presiona el boton de buscar
+## Cerrar sesión
 
-<img width="1284" height="2255" alt="Body" src="https://github.com/user-attachments/assets/d04451bc-e32e-4cb7-8075-8c1bcdb55c61" />
+Para cerrar sesión:
 
-## Busqueda por filtros
+1. El usuario hace clic en su **perfil** ubicado en la barra de navegación.
+2. Selecciona la opción **Cerrar sesión**.
 
-1. El usuario ingresa a la pantalla principal de busqueda
-2. El usuario es redirigido a la pantalla de resultados
-3. En la parte superior y en la barra de navegacion el usuario puede seleccionar sus filtros
+<img width="800" src="https://github.com/user-attachments/assets/930856a1-f358-443c-b102-4e199daa96e4" />
 
-<img width="1284" height="1705" alt="Search" src="https://github.com/user-attachments/assets/8b12849d-6597-4ab3-a180-ae110907323d" />
+---
+
+## Registro de usuario
+
+Para crear una cuenta en la plataforma:
+
+1. El usuario accede a la página principal.
+2. Hace clic en **Crear cuenta**.
+3. Completa la información requerida en el formulario de registro.
+4. Presiona el botón **Crear cuenta**.
+
+<img width="800" src="https://github.com/user-attachments/assets/e408d8e4-ae74-45ab-9080-de9f409efae9" />
+
+---
+
+## Búsqueda de hospedajes
+
+Para buscar propiedades disponibles:
+
+1. El usuario selecciona:
+   - Destino
+   - Número de ocupantes
+   - Fecha de llegada
+   - Fecha de salida
+2. Presiona el botón **Buscar**.
+
+<img width="800" src="https://github.com/user-attachments/assets/d04451bc-e32e-4cb7-8075-8c1bcdb55c61" />
+
+---
+
+## Búsqueda mediante filtros
+
+La plataforma permite refinar los resultados utilizando filtros.
+
+1. El usuario realiza una búsqueda inicial.
+2. Es redirigido a la pantalla de **resultados de búsqueda**.
+3. Desde la barra superior o lateral puede aplicar filtros como:
+   - Precio
+   - Disponibilidad
+   - Tipo de propiedad
+   - Calificación
+
+<img width="800" src="https://github.com/user-attachments/assets/8b12849d-6597-4ab3-a180-ae110907323d" />
+
+---
 
 ## Detalles de una propiedad
 
-1. El usuario selecciona la propiedad que quiere averiguar
-2. Dentro de la pantalla puede ver:
- - Descripcionl
- - Imagenes descatadasc
- - Resenas
- - Costo
- - Habitaciones disponibles
+Para visualizar los detalles de una propiedad:
 
-<img width="1284" height="3211" alt="Property Details View" src="https://github.com/user-attachments/assets/05c8411f-423c-4f31-9cd9-f18443af09e5" />
+1. El usuario selecciona la propiedad de interés en los resultados de búsqueda.
+2. Dentro de la página podrá consultar información como:
+
+- Descripción del hospedaje
+- Imágenes destacadas
+- Reseñas de otros viajeros
+- Precio por noche
+- Habitaciones disponibles
+
+<img width="800" src="https://github.com/user-attachments/assets/05c8411f-423c-4f31-9cd9-f18443af09e5" />
+
+---
 
 ## Pago de una reserva
-1. El usuario selecciona una habitacion dentro de la propiedad
-2. El usuario es redirigido a la seccion de pagos donde selecciona el metodo pago
-3. Posterior a su pago, el usuario es redirigido a la pantalla de espera
-5. Cuandoe el hotel confirma, es redirigido a la pantalla de reserva pendiente
 
+Para realizar el pago de una reserva:
 
-<img width="1280" height="1240" alt="Secure Checkout and Payment" src="https://github.com/user-attachments/assets/17a70f60-01b4-4e43-91c3-649192537954" />
+1. El usuario selecciona una habitación disponible dentro de la propiedad.
+2. Es redirigido a la sección de **pago**, donde puede seleccionar su método de pago.
+3. Después de completar el pago, la plataforma mostrará una pantalla indicando que la reserva está **en proceso de confirmación**.
+4. Una vez el hotel confirme la reserva, el usuario podrá visualizar su estado actualizado.
 
-<img width="1284" height="1090" alt="Processing Reservation Transition" src="https://github.com/user-attachments/assets/a07e6429-f02a-40b9-bd38-3c709edde61d" />
+<img width="800" src="https://github.com/user-attachments/assets/17a70f60-01b4-4e43-91c3-649192537954" />
 
-<img width="1284" height="1373" alt="Reservation Confirmation Pending" src="https://github.com/user-attachments/assets/1f9c2902-9501-4844-93ac-f3b5f88fefe9" />
+<img width="800" src="https://github.com/user-attachments/assets/a07e6429-f02a-40b9-bd38-3c709edde61d" />
 
-## Confirmacion de reserva
-1. El usuuario ingresa a ver el estado de su reserva
-2. El usuario presiona la reserva
-3. El usuario ve el estado de su reserva
+<img width="800" src="https://github.com/user-attachments/assets/1f9c2902-9501-4844-93ac-f3b5f88fefe9" />
 
-<img width="1284" height="1318" alt="Booking Confirmation Success" src="https://github.com/user-attachments/assets/dc573e71-4cb4-4abf-b7ec-df75d50ebe27" />
+---
 
-## Visualizacion de reservas
-1. El usuario ingresa a la seccion de "Mis viajes"
-2. El usuario presiona el boton de "Proximas"
-3. El usuario presiona el boton de "Pasadas"
+## Confirmación de reserva
 
-<img width="1284" height="1329" alt="Body" src="https://github.com/user-attachments/assets/ee25daba-16b9-4773-a635-097ba5a268a9" />
-<img width="1284" height="1321" alt="My Trips Management" src="https://github.com/user-attachments/assets/e44539ae-7bd7-4ada-b627-78609db6539c" />
+Para verificar el estado de una reserva:
 
+1. El usuario accede a la sección **Mis viajes**.
+2. Selecciona la reserva que desea consultar.
+3. En la vista de detalle podrá ver el **estado actual de la reserva**.
 
+<img width="800" src="https://github.com/user-attachments/assets/dc573e71-4cb4-4abf-b7ec-df75d50ebe27" />
 
+---
 
+## Visualización de reservas
 
-# Funcionalidades - Hotelero
+Para consultar el historial de reservas:
+
+1. El usuario accede a la sección **Mis viajes**.
+2. Puede alternar entre:
+   - **Próximas reservas**
+   - **Reservas pasadas**
+
+<img width="800" src="https://github.com/user-attachments/assets/ee25daba-16b9-4773-a635-097ba5a268a9" />
+
+<img width="800" src="https://github.com/user-attachments/assets/e44539ae-7bd7-4ada-b627-78609db6539c" />
+
+---
+
+# Funcionalidades — Hotelero
