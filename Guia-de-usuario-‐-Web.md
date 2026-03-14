@@ -7,7 +7,11 @@
 | Inicio de sesion  | ✅ |  ✅ |
 | Inicio de sesion  | ✅ |  ✅ |
 | Inicio de sesion  | ✅ |  ✅ |
-
+| Inicio de sesion  | ✅ |  ✅ |
+| Inicio de sesion  | ✅ |  ✅ |
+| Inicio de sesion  | ✅ |  ✅ |
+| Inicio de sesion  | ✅ |  ✅ |
+| Inicio de sesion  | ✅ |  ✅ |
 
 # Funcionalidades - Viajero
 
