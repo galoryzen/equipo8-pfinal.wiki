@@ -57,6 +57,14 @@ Tanto el portal web como la aplicacion web contara con una opcion en la parte su
 
 <img width="1280" height="1024" alt="Login" src="https://github.com/user-attachments/assets/4bb1ba54-fa5d-4566-8054-80fb23f8c8b6" />
 
+## Cerrar sesion
+1. El usuario hace click en su perfil
+2. Presiona el boton de "Cerrar sesion"
+<img width="1292" height="2255" alt="Body (1)" src="https://github.com/user-attachments/assets/930856a1-f358-443c-b102-4e199daa96e4" />
+"Cerrar sesion"
+
+
+
 ## Registro
 1. El usuario abre el inicio de la aplicacion
 2. Hace click en la parte de "Crear cuenta"
@@ -110,6 +118,14 @@ Tanto el portal web como la aplicacion web contara con una opcion en la parte su
 3. El usuario ve el estado de su reserva
 
 <img width="1284" height="1318" alt="Booking Confirmation Success" src="https://github.com/user-attachments/assets/dc573e71-4cb4-4abf-b7ec-df75d50ebe27" />
+
+## Visualizacion de reservas
+1. El usuario ingresa a la seccion de "Mis viajes"
+2. El usuario presiona el boton de "Proximas"
+3. El usuario presiona el boton de "Pasadas"
+
+<img width="1284" height="1329" alt="Body" src="https://github.com/user-attachments/assets/ee25daba-16b9-4773-a635-097ba5a268a9" />
+<img width="1284" height="1321" alt="My Trips Management" src="https://github.com/user-attachments/assets/e44539ae-7bd7-4ada-b627-78609db6539c" />
 
 
 
