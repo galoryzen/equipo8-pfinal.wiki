@@ -1,12 +1,47 @@
+# Manual de Usuario — TravelHub
+
+---
+
+# Índice
+
+1. [Introducción](#1-introducción)  
+2. [Alcance y roles](#2-alcance-y-roles)  
+3. [Funcionalidades disponibles por rol](#3-funcionalidades-disponibles-por-rol)  
+4. [Cambio de idioma](#4-cambio-de-idioma)  
+
+## Plataforma de Viajeros
+5. [Inicio de sesión](#inicio-de-sesión)  
+6. [Cerrar sesión](#cerrar-sesión)  
+7. [Registro de usuario](#registro-de-usuario)  
+8. [Búsqueda de hospedajes](#búsqueda-de-hospedajes)  
+9. [Búsqueda mediante filtros](#búsqueda-mediante-filtros)  
+10. [Detalles de una propiedad](#detalles-de-una-propiedad)  
+11. [Pago de una reserva](#pago-de-una-reserva)  
+12. [Confirmación de reserva](#confirmación-de-reserva)  
+13. [Visualización de reservas](#visualización-de-reservas)
+
+## Portal para Hoteles
+14. [Inicio de sesión — Portal de Hoteles](#inicio-de-sesión--portal-de-hoteles)  
+15. [Dashboard de administración](#dashboard-de-administración)  
+16. [Gestión de reservas](#gestión-de-reservas)  
+17. [Gestión de hoteles](#gestión-de-hoteles)  
+18. [Gestión de habitaciones](#gestión-de-habitaciones)  
+19. [Configuración de habitaciones](#configuración-de-habitaciones)  
+20. [Edición del perfil del hotel](#edición-del-perfil-del-hotel)  
+21. [Notificaciones de reservas](#notificaciones-de-reservas)  
+22. [Reportes financieros](#reportes-financieros)
+
+---
+
 # 1. Introducción
 
-**TravelHub** es una plataforma digital diseñada para facilitar la búsqueda, reserva y gestión de hospedajes mediante una experiencia unificada entre viajeros y hoteles.
+**TravelHub** es una plataforma digital diseñada para facilitar la búsqueda, reserva y gestión de hospedajes mediante una experiencia integrada entre viajeros y hoteles.
 
-A través de TravelHub, los viajeros pueden realizar búsquedas personalizadas de hospedajes, consultar disponibilidad, revisar los detalles de cada propiedad y completar el proceso de reserva y pago. Además, los usuarios registrados pueden gestionar sus reservas activas y consultar el historial de viajes realizados.
+A través de TravelHub, los viajeros pueden realizar búsquedas personalizadas de hospedajes, consultar disponibilidad en tiempo real, revisar los detalles de cada propiedad y completar el proceso de reserva y pago de forma segura. Además, los usuarios registrados pueden gestionar sus reservas activas y consultar el historial de viajes realizados.
 
 Por otro lado, TravelHub ofrece una experiencia dedicada para los hoteles aliados. Desde su portal administrativo, los hoteles pueden gestionar sus propiedades, administrar reservas y visualizar métricas clave relacionadas con el rendimiento de su negocio. Los administradores del hotel pueden confirmar o rechazar reservas, definir políticas de hospedaje y establecer precios para sus habitaciones.
 
-El presente documento tiene como objetivo servir como **guía de uso para los diferentes tipos de usuarios de la plataforma**, describiendo las funcionalidades disponibles y los principales flujos dentro de la aplicación.
+Este documento tiene como objetivo servir como **guía de uso para los diferentes tipos de usuarios de la plataforma**, describiendo las funcionalidades disponibles y los principales flujos dentro de la aplicación.
 
 ---
 
@@ -17,7 +52,7 @@ La plataforma TravelHub contempla **dos interfaces principales**:
 - **Plataforma web para viajeros**
 - **Portal web para hoteles**
 
-Dentro de estas interfaces existen distintos tipos de usuarios.
+Cada una de estas interfaces cuenta con distintos tipos de usuario y niveles de acceso.
 
 ## Usuarios de la plataforma web (viajeros)
 
@@ -27,8 +62,6 @@ Dentro de estas interfaces existen distintos tipos de usuarios.
 | **Viajero** | Usuarios registrados dentro de la plataforma. Además de las funcionalidades disponibles para usuarios anónimos, pueden realizar reservas, efectuar pagos y consultar el historial de viajes realizados. |
 
 ## Usuarios del portal web para hoteles
-
-En el **portal web para hoteles** existe un único rol:
 
 | Rol | Descripción |
 |----|----|
@@ -98,8 +131,8 @@ Para crear una cuenta en la plataforma:
 
 1. El usuario accede a la página principal.
 2. Hace clic en **Crear cuenta**.
-3. Completa la información requerida en el formulario de registro.
-4. Presiona el botón **Crear cuenta**.
+3. Completa la información solicitada en el formulario de registro.
+4. Presiona el botón **Crear cuenta** para finalizar el proceso.
 
 <img width="800" src="https://github.com/user-attachments/assets/e408d8e4-ae74-45ab-9080-de9f409efae9" />
 
@@ -107,7 +140,7 @@ Para crear una cuenta en la plataforma:
 
 ## Búsqueda de hospedajes
 
-Para buscar propiedades disponibles:
+Para buscar hospedajes disponibles:
 
 1. El usuario selecciona:
    - Destino
@@ -127,10 +160,11 @@ La plataforma permite refinar los resultados utilizando filtros.
 1. El usuario realiza una búsqueda inicial.
 2. Es redirigido a la pantalla de **resultados de búsqueda**.
 3. Desde la barra superior o lateral puede aplicar filtros como:
-   - Precio
-   - Disponibilidad
-   - Tipo de propiedad
-   - Calificación
+
+- Precio  
+- Disponibilidad  
+- Tipo de propiedad  
+- Calificación  
 
 <img width="800" src="https://github.com/user-attachments/assets/8b12849d-6597-4ab3-a180-ae110907323d" />
 
@@ -138,16 +172,16 @@ La plataforma permite refinar los resultados utilizando filtros.
 
 ## Detalles de una propiedad
 
-Para visualizar los detalles de una propiedad:
+Para visualizar la información de una propiedad:
 
-1. El usuario selecciona la propiedad de interés en los resultados de búsqueda.
-2. Dentro de la página podrá consultar información como:
+1. El usuario selecciona la propiedad de interés dentro de los resultados de búsqueda.
+2. En la página de detalles podrá consultar:
 
-- Descripción del hospedaje
-- Imágenes destacadas
-- Reseñas de otros viajeros
-- Precio por noche
-- Habitaciones disponibles
+- Descripción del hospedaje  
+- Imágenes destacadas  
+- Reseñas de otros viajeros  
+- Precio por noche  
+- Habitaciones disponibles  
 
 <img width="800" src="https://github.com/user-attachments/assets/05c8411f-423c-4f31-9cd9-f18443af09e5" />
 
@@ -155,12 +189,12 @@ Para visualizar los detalles de una propiedad:
 
 ## Pago de una reserva
 
-Para realizar el pago de una reserva:
+Para completar el proceso de reserva:
 
-1. El usuario selecciona una habitación disponible dentro de la propiedad.
-2. Es redirigido a la sección de **pago**, donde puede seleccionar su método de pago.
+1. El usuario selecciona una habitación dentro de la propiedad.
+2. Es redirigido a la sección de **pago**, donde podrá seleccionar el método de pago.
 3. Después de completar el pago, la plataforma mostrará una pantalla indicando que la reserva está **en proceso de confirmación**.
-4. Una vez el hotel confirme la reserva, el usuario podrá visualizar su estado actualizado.
+4. Una vez el hotel confirme la reserva, el usuario podrá visualizar el estado actualizado de la misma.
 
 <img width="800" src="https://github.com/user-attachments/assets/17a70f60-01b4-4e43-91c3-649192537954" />
 
@@ -176,7 +210,7 @@ Para verificar el estado de una reserva:
 
 1. El usuario accede a la sección **Mis viajes**.
 2. Selecciona la reserva que desea consultar.
-3. En la vista de detalle podrá ver el **estado actual de la reserva**.
+3. En la vista de detalle podrá observar el **estado actual de la reserva**.
 
 <img width="800" src="https://github.com/user-attachments/assets/dc573e71-4cb4-4abf-b7ec-df75d50ebe27" />
 
@@ -188,8 +222,9 @@ Para consultar el historial de reservas:
 
 1. El usuario accede a la sección **Mis viajes**.
 2. Puede alternar entre:
-   - **Próximas reservas**
-   - **Reservas pasadas**
+
+- **Próximas reservas**
+- **Reservas pasadas**
 
 <img width="800" src="https://github.com/user-attachments/assets/ee25daba-16b9-4773-a635-097ba5a268a9" />
 
@@ -199,7 +234,9 @@ Para consultar el historial de reservas:
 
 # Funcionalidades — Hotelero
 
-La sección para **Hoteles** permite a los administradores gestionar todos los aspectos operativos de sus propiedades dentro de la plataforma TravelHub. Desde este portal se pueden administrar reservas, habitaciones, configuraciones del hotel, notificaciones y reportes financieros.
+La sección destinada a **Hoteles** permite a los administradores gestionar todos los aspectos operativos de sus propiedades dentro de la plataforma TravelHub.
+
+Desde este portal es posible administrar reservas, habitaciones, configuraciones del hotel, notificaciones y reportes financieros.
 
 ---
 
@@ -207,7 +244,7 @@ La sección para **Hoteles** permite a los administradores gestionar todos los a
 
 Para acceder al portal administrativo:
 
-1. El administrador accede a la página de inicio de sesión del portal.
+1. El administrador accede a la página de inicio de sesión.
 2. Ingresa su **correo electrónico** y **contraseña**.
 3. Presiona el botón **Continue** para iniciar sesión.
 
@@ -217,16 +254,16 @@ Para acceder al portal administrativo:
 
 # Dashboard de administración
 
-El **Dashboard** proporciona una visión general del estado actual del hotel y sus métricas principales.
+El **Dashboard** ofrece una visión general del estado del hotel y sus métricas principales.
 
-Desde esta vista el administrador puede visualizar información clave como:
+Desde esta sección el administrador puede visualizar información clave como:
 
 - Total de reservas realizadas
 - Cancelaciones activas
 - Habitaciones disponibles
 - Ingresos generados
 
-También se incluyen:
+Además, se incluyen:
 
 - Tendencias de reservas
 - Actividad reciente del sistema
@@ -245,17 +282,11 @@ La sección **Bookings** permite a los hoteles administrar todas las reservas re
 Desde esta interfaz el administrador puede:
 
 - Visualizar todas las reservas registradas
-- Filtrar reservas por estado:
-  - Confirmadas
-  - Pendientes
-  - Canceladas
-  - Check-ins del día
-  - Check-outs del día
-- Consultar detalles del huésped
+- Filtrar reservas por estado (confirmadas, pendientes o canceladas)
+- Revisar check-ins y check-outs del día
+- Consultar información del huésped
 - Revisar fechas de entrada y salida
-- Ver el valor total de la reserva
-
-Adicionalmente, se puede acceder al **detalle de cada reserva** para revisar información completa del huésped y la habitación reservada.
+- Visualizar el valor total de cada reserva
 
 <img width="800" src="https://github.com/user-attachments/assets/5fbec04d-1cec-4b8c-a50c-82cebdffec77" />
 
@@ -265,17 +296,13 @@ Adicionalmente, se puede acceder al **detalle de cada reserva** para revisar inf
 
 La sección **My Hotels** permite a los administradores visualizar todas las propiedades registradas en la plataforma.
 
-Dentro de esta vista el usuario puede:
+Desde esta vista se puede:
 
 - Consultar la lista de hoteles registrados
-- Visualizar su ubicación
-- Revisar el estado del hotel
-- Ver el inventario de habitaciones disponibles
-- Acceder a la gestión detallada de cada propiedad
-
-Cada hotel cuenta con un botón **Manage Rooms**, desde donde se puede administrar el inventario de habitaciones.
-
-<img width="800" src="MY_HOTELS_IMAGE_URL" />
+- Visualizar la ubicación de cada propiedad
+- Revisar su estado
+- Consultar el inventario de habitaciones
+- Acceder a la gestión de habitaciones
 
 ---
 
@@ -283,50 +310,35 @@ Cada hotel cuenta con un botón **Manage Rooms**, desde donde se puede administr
 
 Dentro de cada propiedad, el administrador puede gestionar las habitaciones disponibles.
 
-En esta sección se pueden realizar las siguientes acciones:
+Entre las acciones disponibles se incluyen:
 
 - Visualizar todas las habitaciones del hotel
-- Identificar su tipo (Suite, Deluxe, etc.)
-- Consultar el estado de cada habitación:
-  - Disponible
-  - Ocupada
+- Identificar el tipo de habitación
+- Revisar su disponibilidad
 - Administrar habitaciones existentes
-- Crear nuevas habitaciones
-
-Cada tarjeta de habitación incluye información como número de habitación, tipo y estado de disponibilidad.
-
-<img width="800" src="ROOM_MANAGEMENT_IMAGE_URL" />
+- Agregar nuevas habitaciones
 
 ---
 
 # Configuración de habitaciones
 
-El administrador puede configurar las propiedades específicas de cada tipo de habitación.
+El administrador puede configurar las características específicas de cada tipo de habitación.
 
-Entre las configuraciones disponibles se incluyen:
+Esto incluye:
 
 ### Periodo de disponibilidad
-Permite establecer el rango de fechas en el que la habitación estará disponible para reservas.
+Definir el rango de fechas en el que una habitación estará disponible para reservas.
 
 ### Precios y ofertas
-Se pueden aplicar descuentos porcentuales sobre la tarifa base de la habitación durante determinados periodos.
+Aplicar descuentos o promociones sobre la tarifa base.
 
 ### Políticas de cancelación
-El administrador puede definir el tipo de política aplicable a la habitación:
 
-- **Totalmente reembolsable**  
-  El huésped recibe el reembolso completo si cancela antes de la fecha establecida.
+- **Totalmente reembolsable**
+- **Parcialmente reembolsable**
+- **No reembolsable**
 
-- **Parcialmente reembolsable**  
-  Se devuelve un porcentaje específico del valor de la reserva.
-
-- **No reembolsable**  
-  No se realiza devolución del pago independientemente de la fecha de cancelación.
-
-También se puede definir:
-
-- Porcentaje de reembolso
-- Fecha límite para aplicar la política
+También se puede definir el porcentaje de reembolso y la fecha límite de cancelación.
 
 <img width="800" src="https://github.com/user-attachments/assets/3cfac5eb-6de2-4edf-b761-619277741106" />
 
@@ -334,37 +346,14 @@ También se puede definir:
 
 # Edición del perfil del hotel
 
-Los administradores pueden editar la información pública de su hotel dentro de la plataforma.
+Los administradores pueden editar la información pública del hotel.
 
-Las configuraciones disponibles incluyen:
+Entre las configuraciones disponibles se incluyen:
 
-### Descripción del hotel
-Permite agregar una descripción detallada de la propiedad para atraer a potenciales huéspedes.
-
-### Servicios y amenidades
-Se pueden seleccionar las amenidades disponibles en el hotel, por ejemplo:
-
-- WiFi gratuito
-- Restaurante
-- Bar
-- Estacionamiento
-- Piscina
-- Spa
-- Gimnasio
-
-### Políticas del hotel
-Permite definir reglas importantes para los huéspedes, como:
-
-- Horarios de check-in y check-out
-- Normas de la propiedad
-- Políticas adicionales
-
-### Galería de imágenes
-Los administradores pueden:
-
-- Subir nuevas imágenes
-- Seleccionar una imagen principal
-- Administrar la galería visual del hotel
+- Descripción del hotel
+- Servicios y amenidades
+- Políticas de hospedaje
+- Galería de imágenes
 
 <img width="800" src="https://github.com/user-attachments/assets/bd53ba58-560a-4b03-ac35-93826e273832" />
 
@@ -372,23 +361,16 @@ Los administradores pueden:
 
 # Notificaciones de reservas
 
-La sección **Notifications** permite al administrador visualizar solicitudes de reserva que requieren atención.
+La sección **Notifications** permite gestionar solicitudes de reserva pendientes.
 
-Desde esta vista se puede:
+Desde esta vista el administrador puede:
 
-- Revisar nuevas solicitudes de reserva
+- Revisar solicitudes nuevas
 - Consultar detalles de la estancia
 - Ver información del huésped
-- Visualizar el valor total de la reserva
+- Confirmar o rechazar reservas
 
-El administrador puede tomar dos acciones:
-
-- **Accept Request** — Confirmar la reserva
-- **Decline** — Rechazar la solicitud
-
-Esto permite una gestión rápida de solicitudes pendientes.
-
-<img width="1280" height="1024" alt="Container" src="https://github.com/user-attachments/assets/65947d25-f729-4dd3-a0d3-631d4d85ebad" />
+<img width="800" src="https://github.com/user-attachments/assets/65947d25-f729-4dd3-a0d3-631d4d85ebad" />
 
 ---
 
@@ -399,20 +381,13 @@ La sección **Reports** permite analizar el desempeño financiero del hotel.
 El administrador puede generar reportes seleccionando:
 
 - El hotel
-- El rango de fechas a analizar
+- El rango de fechas
 
-Entre las métricas disponibles se encuentran:
+Las métricas disponibles incluyen:
 
-- **Ingresos totales**
-- **Tarifa promedio diaria (ADR)**
-- **Tasa de ocupación**
-
-También se incluyen visualizaciones como:
-
-- Tendencias de ingresos
+- Ingresos totales
+- Tarifa promedio diaria (ADR)
+- Tasa de ocupación
 - Ingresos por tipo de habitación
-- Total de unidades vendidas
-
-Estos reportes permiten al administrador evaluar el rendimiento del negocio y tomar decisiones estratégicas.
 
 <img width="800" src="https://github.com/user-attachments/assets/3b7e8b02-4f3e-4993-8a30-7369e636343e" />
