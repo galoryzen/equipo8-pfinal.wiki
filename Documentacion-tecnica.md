@@ -64,8 +64,6 @@ Ordenados por prioridad en el diseño:
 ![Diagrama de Componentes](https://github.com/user-attachments/assets/4d715427-caf1-4e6e-a96d-825b5cf3a6b6)
 
 
-
-
 **Comunicación entre servicios:**
 
 | Tipo              | Mecanismo                      | Uso                                                                      |
