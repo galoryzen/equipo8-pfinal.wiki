@@ -108,7 +108,7 @@ Para iniciar sesión en la plataforma:
 
 1. El usuario accede a la página principal de la aplicación.
 2. Ingresa su **correo electrónico** y **contraseña**.
-3. Presiona el botón **Iniciar sesión**.
+3. Presiona el botón **Continue** para iniciar sesión.
 
 <img width="800" src="https://github.com/user-attachments/assets/4bb1ba54-fa5d-4566-8054-80fb23f8c8b6" />
 
