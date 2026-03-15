@@ -80,7 +80,6 @@ Ordenados por prioridad en el diseño:
 
 | Aspecto             | Decisión                                                 |
 | ------------------- | -------------------------------------------------------- |
-| Región              | us-east-1 (single region para MVP)                       |
 | Alta disponibilidad | Multi-AZ en ECS y RDS                                    |
 | Red                 | Microservicios en subredes privadas; solo ALB es público |
 | TLS                 | Terminación en ALB con ACM                               |
