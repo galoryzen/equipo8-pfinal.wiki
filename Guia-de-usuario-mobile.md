@@ -35,7 +35,7 @@ Esta guía cubre únicamente la plataforma para viajeros en dispositivos móvile
 
 El selector de idioma está disponible en la parte superior del menú o en la barra de navegación. En mobile puede presentarse como un menú desplegable compacto.
 
-[Imagen: home_busqueda.png]
+<img width="432" height="894" alt="image" src="https://github.com/user-attachments/assets/1d284528-f81a-423e-a171-a73ac95b5662" />
 
 ---
 
