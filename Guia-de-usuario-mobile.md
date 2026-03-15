@@ -59,7 +59,7 @@ Para explorar alojamientos destacados:
 2. Toca una tarjeta para ver un resumen rápido o acceder a la ficha de la propiedad.
 3. Usa el control de filtros rápidos si desea refinar la exploración.
 
-[Imagen: exploracion_tarjetas.png]
+<img width="800" height="3335" alt="exploracion_tarjetas" src="https://github.com/user-attachments/assets/a681db9e-dc95-4257-b7cd-e9a44623f2a3" />
 
 ---
 
@@ -71,7 +71,7 @@ Para revisar la lista de resultados:
 2. Cada tarjeta muestra imagen, nombre, calificación y precio por noche.
 3. Tocar una tarjeta abre la `Ficha de propiedad` con más detalles.
 
-[Imagen: resultados_lista.png]
+<img width="800" height="2276" alt="resultados_lista" src="https://github.com/user-attachments/assets/38c48843-2912-4671-8efd-626a0fbee539" />
 
 ---
 
@@ -83,7 +83,7 @@ Para ver los detalles completos de una propiedad:
 2. Desliza hacia abajo para leer la descripción, servicios y reseñas.
 3. Pulsa "Seleccionar habitación" para ir a la pantalla de tipos de habitación.
 
-[Imagen: ficha_propiedad.png]
+<img width="800" height="2361" alt="ficha_propiedad" src="https://github.com/user-attachments/assets/5774f341-b2d7-48b4-bf37-23acb17ae45d" />
 
 ---
 
@@ -95,7 +95,7 @@ Para elegir una habitación:
 2. Consulta breve descripción, capacidad y tarifa por noche en cada card.
 3. Pulsa "Ver detalle" o "Seleccionar" en la habitación deseada para proceder.
 
-[Imagen: seleccion_habitacion.png]
+<img width="800" height="2680" alt="seleccion_habitacion" src="https://github.com/user-attachments/assets/afca1a61-3af9-4dca-9577-8fcae29c7c50" />
 
 ---
 
@@ -107,7 +107,7 @@ Para revisar la información completa de una habitación:
 2. Confirma número de huéspedes y fechas seleccionadas.
 3. Pulsa "Reservar" para iniciar el flujo de pago.
 
-[Imagen: detalle_habitacion.png]
+<img width="800" height="2272" alt="detalle_habitacion" src="https://github.com/user-attachments/assets/7fcc6bc9-6601-4d58-b895-56dadd5b6774" />
 
 ---
 
@@ -119,7 +119,7 @@ Para confirmar o ver el estado de la reserva mediante el overlay:
 2. En el modal se muestra el estado (pendiente/confirmado), información breve y acciones rápidas.
 3. Cierra el modal o pulsa "Ver reserva" para ir a `Mis reservas`.
 
-[Imagen: overlay_confirmacion.png]
+<img width="800" height="2723" alt="overlay_confirmacion" src="https://github.com/user-attachments/assets/83b088cf-a2ac-4e5e-aed6-bdce6aa9aec5" />
 
 ---
 
@@ -131,7 +131,7 @@ Para completar el pago de una reserva:
 2. Selecciona el método de pago e ingresa los datos requeridos.
 3. Pulsa "Confirmar pago" y espera la verificación; luego se mostrará el overlay de confirmación.
 
-[Imagen: pago_checkout.png]
+<img width="800" height="2196" alt="pago_checkout" src="https://github.com/user-attachments/assets/76f97aa5-fdd3-4f60-bf0e-c8a1490a94b8" />
 
 ---
 
@@ -143,4 +143,5 @@ Para ver y gestionar tus reservas:
 2. Cambia entre próximas y pasadas para revisar estados y detalles.
 3. Selecciona una reserva para ver el detalle o cancelar si la política lo permite.
 
-[Imagen: mis_reservas.png]
+<img width="800" height="2152" alt="mis_reservas" src="https://github.com/user-attachments/assets/bc0b00c4-18a8-4efd-90da-1eb55cea4be7" />
+
