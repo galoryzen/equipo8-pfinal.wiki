@@ -70,7 +70,7 @@ ___
 # Semana 8
 - [Documento Final de Arquitectura](Arquitectura-Detallada)
 - [Prototipos](Prototipos)
-- [Guia de Usuario Mobile](Guia-de-usuario-mobile)
-- [Guia de Usuario Web](https://github.com/galoryzen/equipo8-pfinal/wiki/Guia-de-usuario-%E2%80%90-Web)
+- [Guía de Usuario Móvil](Guia-de-usuario-mobile)
+- [Guía de Usuario Web](https://github.com/galoryzen/equipo8-pfinal/wiki/Guia-de-usuario-%E2%80%90-Web)
 - [Documentación Técnica](Documentacion-tecnica)
 - [Lecciones Aprendidas](Lecciones-aprendidas)
