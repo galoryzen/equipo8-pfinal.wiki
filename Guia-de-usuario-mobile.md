@@ -47,7 +47,7 @@ Para buscar hospedajes en la plataforma:
 2. Completa los campos de búsqueda: destino, fecha de llegada, fecha de salida y número de huéspedes.
 3. Presiona el botón "Buscar" para ver resultados.
 
-[Imagen: home_busqueda.png]
+<img width="800" height="3491" alt="home_busqueda" src="https://github.com/user-attachments/assets/d2d553f1-1755-4150-9252-b38756a89354" />
 
 ---
 
