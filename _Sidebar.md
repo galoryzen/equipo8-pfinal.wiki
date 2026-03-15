@@ -68,7 +68,7 @@ ___
 - [Historias de Usuario ‐ Sprint 1](Historias-de-Usuario-‐-Sprint-1)
 
 # Semana 8
-- [Documento Final de Arquitectura](Documento-final-de-arquitectura)
+- [Documento Final de Arquitectura](Arquitectura-Detallada)
 - [Prototipos](Prototipos)
 - [Guia de Usuario Mobile](Guia-de-usuario-mobile)
 - [Guia de Usuario Web](https://github.com/galoryzen/equipo8-pfinal/wiki/Guia-de-usuario-%E2%80%90-Web)
