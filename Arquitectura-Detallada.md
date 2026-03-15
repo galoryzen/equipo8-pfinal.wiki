@@ -57,9 +57,9 @@ Nuestra arquitectura busca favorecer los siguientes atributos de calidad, el ord
 
 El diagrama de componentes muestra los componentes internos de TravelHub y cómo se comunican.
 
-![alt](https://github.com/user-attachments/assets/a98d8774-b203-4cbd-97e2-33c950d7c771)
+![Diagrama de Componentes](https://github.com/user-attachments/assets/4d715427-caf1-4e6e-a96d-825b5cf3a6b6)
 
-[Link Diagrama](https://github.com/user-attachments/assets/a98d8774-b203-4cbd-97e2-33c950d7c771)
+[Link Diagrama](https://github.com/user-attachments/assets/4d715427-caf1-4e6e-a96d-825b5cf3a6b6)
 
 **Comunicación entre servicios:**
 
