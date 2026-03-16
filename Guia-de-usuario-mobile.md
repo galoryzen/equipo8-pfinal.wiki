@@ -1,147 +1,293 @@
-# Manual de Usuario — TravelHub (Mobile)
+# Manual de Usuario — TravelHub (Aplicación Móvil)
 
 ---
 
 # Índice
 
 1. [Introducción](#1-introducción)
-2. [Alcance](#2-alcance)
-3. [Cambio de idioma](#3-cambio-de-idioma)
-4. [Home / Búsqueda](#4-home-búsqueda)
-5. [Exploración — Tarjetas](#5-exploración-tarjetas)
-6. [Resultados (lista)](#6-resultados-lista)
-7. [Ficha de propiedad](#7-ficha-de-propiedad)
-8. [Selección de habitación](#8-selección-de-habitación)
-9. [Detalle de habitación](#9-detalle-de-habitación)
-10. [Overlay de confirmación](#10-overlay-de-confirmación)
-11. [Pago (Checkout)](#11-pago-checkout)
-12. [Mis reservas](#12-mis-reservas)
+2. [Alcance y roles](#2-alcance-y-roles)
+3. [Funcionalidades disponibles por rol](#3-funcionalidades-disponibles-por-rol)
+4. [Cambio de idioma](#4-cambio-de-idioma)
+
+## Flujo del Viajero
+5. [Pantalla de bienvenida](#pantalla-de-bienvenida)
+6. [Inicio de sesión](#inicio-de-sesión)
+7. [Registro de usuario](#registro-de-usuario)
+8. [Pantalla principal — Búsqueda de hospedajes](#pantalla-principal--búsqueda-de-hospedajes)
+9. [Resultados de búsqueda](#resultados-de-búsqueda)
+10. [Búsqueda en página y filtros](#búsqueda-en-página-y-filtros)
+11. [Detalle de hotel](#detalle-de-hotel)
+12. [Selección de habitación](#selección-de-habitación)
+13. [Detalle de habitación](#detalle-de-habitación)
+14. [Pasarela de pago](#pasarela-de-pago)
+15. [Reserva pendiente de confirmación](#reserva-pendiente-de-confirmación)
+16. [Confirmación de reserva (Check-in confirmado)](#confirmación-de-reserva-check-in-confirmado)
+17. [Check-in mediante código QR](#check-in-mediante-código-qr)
+18. [Mis viajes](#mis-viajes)
+19. [Viajes pasados](#viajes-pasados)
+
 
 ---
 
 # 1. Introducción
 
-Breve descripción: esta guía muestra la experiencia móvil de la plataforma de viajeros TravelHub y documenta las 9 pantallas principales desde búsqueda hasta gestión de reservas.
+**TravelHub** es una plataforma digital diseñada para facilitar la búsqueda, reserva y gestión de hospedajes. La aplicación móvil ofrece a los viajeros una experiencia optimizada para dispositivos móviles, permitiendo buscar hospedajes, consultar disponibilidad, revisar detalles de propiedades y completar reservas desde cualquier lugar.
+
+Este documento describe las funcionalidades disponibles en la **aplicación móvil para viajeros** de TravelHub.
 
 ---
 
-# 2. Alcance
+# 2. Alcance y roles
 
-Esta guía cubre únicamente la plataforma para viajeros en dispositivos móviles. No existen roles diferenciados en la aplicación; todas las funcionalidades documentadas están orientadas al usuario viajero.
+La aplicación móvil de TravelHub está dirigida exclusivamente a **viajeros** y contempla dos tipos de usuario:
 
----
-
-# 3. Cambio de idioma
-
-El selector de idioma está disponible en la parte superior del menú o en la barra de navegación. En mobile puede presentarse como un menú desplegable compacto.
-
-<img width="432" height="894" alt="image" src="https://github.com/user-attachments/assets/1d284528-f81a-423e-a171-a73ac95b5662" />
+| Rol         | Descripción                                                                                                                                                                                             |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Anónimo** | Usuarios que acceden a la aplicación sin tener una cuenta registrada. Pueden realizar búsquedas, explorar propiedades y visualizar sus detalles.                                                        |
+| **Viajero** | Usuarios registrados dentro de la plataforma. Además de las funcionalidades disponibles para usuarios anónimos, pueden realizar reservas, efectuar pagos y consultar el historial de viajes realizados. |
 
 ---
 
-# 4. Home / Búsqueda
+# 3. Funcionalidades disponibles por rol
 
-Para buscar hospedajes en la plataforma:
-
-1. El usuario accede a la pantalla principal de la aplicación.
-2. Completa los campos de búsqueda: destino, fecha de llegada, fecha de salida y número de huéspedes.
-3. Presiona el botón "Buscar" para ver resultados.
-
-<img width="800" height="3491" alt="home_busqueda" src="https://github.com/user-attachments/assets/d2d553f1-1755-4150-9252-b38756a89354" />
-
----
-
-# 5. Exploración — Tarjetas
-
-Para explorar alojamientos destacados:
-
-1. Desde la pantalla principal el usuario desplaza la sección de tarjetas destacadas.
-2. Toca una tarjeta para ver un resumen rápido o acceder a la ficha de la propiedad.
-3. Usa el control de filtros rápidos si desea refinar la exploración.
-
-<img width="800" height="3335" alt="exploracion_tarjetas" src="https://github.com/user-attachments/assets/a681db9e-dc95-4257-b7cd-e9a44623f2a3" />
+| Funcionalidad                      | Viajero registrado | Usuario anónimo |
+| ---------------------------------- | ------------------ | --------------- |
+| Búsqueda de hospedajes             | ✅                  | ✅               |
+| Visualizar detalles de propiedades | ✅                  | ✅               |
+| Filtrar resultados de búsqueda     | ✅                  | ✅               |
+| Registro de cuenta                 | ✅                  | ✅               |
+| Inicio de sesión                   | ✅                  | ✅               |
+| Reserva de habitaciones            | ✅                  | ❌               |
+| Pago de reservas                   | ✅                  | ❌               |
+| Visualización de reservas          | ✅                  | ❌               |
+| Check-in mediante código QR        | ✅                  | ❌               |
+| Historial de viajes                | ✅                  | ❌               |
 
 ---
 
-# 6. Resultados (lista)
+# 4. Cambio de idioma
 
-Para revisar la lista de resultados:
+La aplicación móvil incluye una opción para cambiar el idioma de la interfaz. Esta opción se encuentra en la **esquina superior derecha** de la pantalla principal, representada por un ícono de globo terráqueo con el código del idioma actual (por ejemplo, **EN** para inglés o **ES** para español).
 
-1. Tras realizar la búsqueda, la aplicación muestra una lista vertical de tarjetas.
-2. Cada tarjeta muestra imagen, nombre, calificación y precio por noche.
-3. Tocar una tarjeta abre la `Ficha de propiedad` con más detalles.
-
-<img width="800" height="2276" alt="resultados_lista" src="https://github.com/user-attachments/assets/38c48843-2912-4671-8efd-626a0fbee539" />
+![alt](https://github.com/user-attachments/assets/df5af62f-5180-4c06-8c52-fc699c8754f6)
+![alt](https://github.com/user-attachments/assets/028283b1-6419-4c1f-9dbd-a3eadf8dd067)
 
 ---
 
-# 7. Ficha de propiedad
+# Funcionalidades — Viajero
 
-Para ver los detalles completos de una propiedad:
+## Pantalla de bienvenida
 
-1. En la ficha, la galería de imágenes aparece en la parte superior.
-2. Desliza hacia abajo para leer la descripción, servicios y reseñas.
-3. Pulsa "Seleccionar habitación" para ir a la pantalla de tipos de habitación.
+Al abrir la aplicación por primera vez, el usuario es recibido con la pantalla de bienvenida de TravelHub.
 
-<img width="800" height="2361" alt="ficha_propiedad" src="https://github.com/user-attachments/assets/5774f341-b2d7-48b4-bf37-23acb17ae45d" />
+Desde esta pantalla el usuario puede:
 
----
+1. Presionar **Search Stays** para comenzar a buscar hospedajes.
+2. Presionar **Log in / Sign up** para iniciar sesión o registrarse.
 
-# 8. Selección de habitación
-
-Para elegir una habitación:
-
-1. Revisa la lista de tipos de habitación disponibles para la propiedad.
-2. Consulta breve descripción, capacidad y tarifa por noche en cada card.
-3. Pulsa "Ver detalle" o "Seleccionar" en la habitación deseada para proceder.
-
-<img width="800" height="2680" alt="seleccion_habitacion" src="https://github.com/user-attachments/assets/afca1a61-3af9-4dca-9577-8fcae29c7c50" />
+![Pantalla de bienvenida](https://github.com/user-attachments/assets/b4e7fae0-5ff6-4564-9ce6-4114e0035156)
 
 ---
 
-# 9. Detalle de habitación
+## Inicio de sesión
 
-Para revisar la información completa de una habitación:
+Para iniciar sesión en la aplicación:
 
-1. En la vista de detalle verás fotos, lista de servicios y políticas de cancelación.
-2. Confirma número de huéspedes y fechas seleccionadas.
-3. Pulsa "Reservar" para iniciar el flujo de pago.
+1. El usuario presiona **Log in / Sign up** desde la pantalla de bienvenida, o el ícono de **Login** en la barra de navegación inferior.
+2. Ingresa su **correo electrónico** y **contraseña**.
+3. Presiona el botón **Continue →** para iniciar sesión.
 
-<img width="800" height="2272" alt="detalle_habitacion" src="https://github.com/user-attachments/assets/7fcc6bc9-6601-4d58-b895-56dadd5b6774" />
+![Inicio de sesión](https://github.com/user-attachments/assets/c798b9b8-a49d-42b9-8d13-6f7ad8838d50)
 
----
-
-# 10. Overlay de confirmación
-
-Para confirmar o ver el estado de la reserva mediante el overlay:
-
-1. Tras enviar la solicitud o completar el pago, aparece un modal de confirmación.
-2. En el modal se muestra el estado (pendiente/confirmado), información breve y acciones rápidas.
-3. Cierra el modal o pulsa "Ver reserva" para ir a `Mis reservas`.
-
-<img width="800" height="2723" alt="overlay_confirmacion" src="https://github.com/user-attachments/assets/83b088cf-a2ac-4e5e-aed6-bdce6aa9aec5" />
 
 ---
 
-# 11. Pago (Checkout)
+## Registro de usuario
 
-Para completar el pago de una reserva:
+Para crear una cuenta en la aplicación:
 
-1. Revisa el resumen de la reserva (fechas, habitación, total).
-2. Selecciona el método de pago e ingresa los datos requeridos.
-3. Pulsa "Confirmar pago" y espera la verificación; luego se mostrará el overlay de confirmación.
+1. Desde la pantalla de inicio de sesión, el usuario presiona el enlace **Sign Up**.
+2. Completa la información solicitada en el formulario de registro.
+3. Presiona el botón **Crear cuenta** para finalizar el proceso.
 
-<img width="800" height="2196" alt="pago_checkout" src="https://github.com/user-attachments/assets/76f97aa5-fdd3-4f60-bf0e-c8a1490a94b8" />
+![Registro de usuario](https://github.com/user-attachments/assets/99df2567-8265-404a-9c9f-b2f7062e90fe)
 
 ---
 
-# 12. Mis reservas
+## Pantalla principal — Búsqueda de hospedajes
 
-Para ver y gestionar tus reservas:
+La pantalla principal permite al usuario buscar hospedajes disponibles.
 
-1. Accede a la sección "Mis reservas" desde el menú o el footer.
-2. Cambia entre próximas y pasadas para revisar estados y detalles.
-3. Selecciona una reserva para ver el detalle o cancelar si la política lo permite.
+1. El usuario puede ingresar:
+   - **Destino** (campo "Where to go?")
+   - **Fechas** de llegada y salida
+   - **Número de huéspedes**
+2. Presiona el botón **Search** para realizar la búsqueda.
 
-<img width="800" height="2152" alt="mis_reservas" src="https://github.com/user-attachments/assets/bc0b00c4-18a8-4efd-90da-1eb55cea4be7" />
+Además, la pantalla principal muestra:
+
+- **Destinos populares** (Cusco, Río de Janeiro, Cartagena, Ciudad de México, entre otros)
+- **Hospedajes recomendados** con calificación y precio por noche
+
+![Pantalla principal](https://github.com/user-attachments/assets/61b0ef80-bb0e-4661-825c-0c3f6cb1c447)
+
+---
+
+## Resultados de búsqueda
+
+Después de realizar una búsqueda, la aplicación muestra una lista de hospedajes disponibles.
+
+Cada resultado incluye:
+
+- Imagen del hospedaje
+- Nombre de la propiedad
+- Ubicación
+- Calificación
+- Precio por noche
+- Servicios destacados
+
+El usuario puede desplazarse verticalmente para explorar más resultados.
+
+![Resultados de búsqueda](https://github.com/user-attachments/assets/cb496282-6131-4bf6-a631-05cb98c296d4)
+
+---
+
+## Búsqueda en página y filtros
+
+La aplicación permite refinar los resultados de búsqueda mediante filtros.
+
+Entre los filtros disponibles se incluyen:
+
+- **Rango de precios** (selector deslizable)
+- **Tipo de propiedad**
+- **Calificación**
+
+![Filtros de búsqueda](https://github.com/user-attachments/assets/9e0519e1-f1f9-4c1e-9099-a763bbef55ea)
+
+---
+
+## Detalle de hotel
+
+Para visualizar la información completa de un hotel:
+
+1. El usuario selecciona una propiedad dentro de los resultados de búsqueda.
+2. En la pantalla de detalles podrá consultar:
+
+- Galería de imágenes del hotel
+- Descripción del hospedaje
+- Servicios y amenidades
+- Reseñas de otros viajeros
+- Ubicación
+
+3. Para consultar la disponibilidad de habitaciones, el usuario presiona el botón **View Availability**.
+
+![Detalle de hotel](https://github.com/user-attachments/assets/faf76836-eb24-40e2-90ad-b72e28f1854b)
+
+---
+
+## Selección de habitación
+
+Después de presionar **View Availability** en el detalle del hotel, se muestra la lista de habitaciones disponibles.
+
+1. Se presenta una lista con los tipos de habitación disponibles (por ejemplo, *Deluxe King Room*, *Suite*, etc.).
+2. Cada opción muestra:
+   - Imagen de la habitación
+   - Nombre del tipo de habitación
+   - Precio por noche
+   - Capacidad de ocupantes
+   - Servicios incluidos (WiFi, aire acondicionado, etc.)
+3. El usuario presiona **Reserve** para continuar con la reserva.
+
+![alt](https://github.com/user-attachments/assets/c0c9ef62-c484-42eb-82ae-cccd32057524)
+
+---
+
+## Detalle de habitación
+
+El usuario puede ver información ampliada de una habitación específica.
+
+La vista de detalle incluye:
+
+- Imágenes de la habitación
+- Descripción completa
+- Lista detallada de amenidades
+- Política de cancelación
+- Precio total de la estancia
+
+![Detalle de habitación](https://github.com/user-attachments/assets/69acb472-8824-4b7a-822e-233d93e071f0)
+
+---
+
+## Pasarela de pago
+
+Para completar el proceso de reserva:
+
+1. El usuario ingresa la **información de los huéspedes** (nombre, correo electrónico, teléfono, solicitudes especiales).
+2. Revisa el resumen de su reserva.
+3. Ingresa los **datos de pago** (tarjeta de crédito/débito).
+4. Presiona el botón de **confirmar pago**.
+
+![Pasarela de pago](https://github.com/user-attachments/assets/b507ceeb-e690-4d5c-983b-fb399ee54d31)
+
+---
+
+## Reserva pendiente de confirmación
+
+Después de completar el pago, la aplicación muestra una pantalla indicando que la reserva está **pendiente de confirmación** por parte del hotel.
+
+El usuario puede:
+
+- Ver el estado de la reserva
+- Consultar los detalles de la estancia
+- Regresar a la pantalla principal
+
+![alt](https://github.com/user-attachments/assets/f9664897-4b56-46cf-89f2-d0054c5ce133)
+
+---
+
+## Confirmación de reserva (Check-in confirmado)
+
+Una vez que el hotel confirma la reserva, el usuario recibe una notificación y puede visualizar la reserva confirmada con todos los detalles del check-in.
+
+![alt](https://github.com/user-attachments/assets/19372409-12c4-4866-9735-7d406770b008)
+
+---
+
+## Check-in mediante código QR
+
+Una vez que la reserva ha sido confirmada por el hotel, el usuario puede realizar el check-in de forma digital utilizando un código QR.
+
+1. El usuario accede a la reserva confirmada desde la sección **My Trips**.
+2. En la vista de detalle de la reserva, se muestra un **código QR** único asociado a la estancia.
+3. Al llegar al hotel, el viajero presenta el código QR en la recepción para completar el proceso de check-in sin necesidad de trámites adicionales.
+
+El código QR contiene la información necesaria para que el hotel valide la reserva de forma rápida y segura.
+
+![alt](https://github.com/user-attachments/assets/19372409-12c4-4866-9735-7d406770b008)
+![alt](https://github.com/user-attachments/assets/e61a4217-f3bc-49cf-a537-71807d4d033e)
+
+---
+
+## Mis viajes
+
+Para consultar las reservas activas:
+
+1. El usuario accede a la sección **My Trips** desde la barra de navegación inferior.
+2. Se muestran las reservas próximas con:
+   - Nombre del hotel
+   - Fechas de la estancia
+   - Estado de la reserva
+
+![alt](https://github.com/user-attachments/assets/55455730-0c65-4394-9e57-b33f6855a8a0)
+
+---
+
+## Viajes pasados
+
+El usuario puede consultar su historial de viajes realizados.
+
+1. Desde la sección **My Trips**, alterna a la pestaña de **viajes pasados**.
+2. Se muestra el listado de reservas completadas.
+
+![alt](https://github.com/user-attachments/assets/72629291-672b-4449-a125-3aa894e36f38)
 
