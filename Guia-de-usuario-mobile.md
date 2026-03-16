@@ -108,7 +108,7 @@ Para crear una cuenta en la aplicación:
 
 1. Desde la pantalla de inicio de sesión, el usuario presiona el enlace **Sign Up**.
 2. Completa la información solicitada en el formulario de registro.
-3. Presiona el botón **Crear cuenta** para finalizar el proceso.
+3. Presiona el botón **Create Account** para finalizar el proceso.
 
 ![Registro de usuario](https://github.com/user-attachments/assets/99df2567-8265-404a-9c9f-b2f7062e90fe)
 
@@ -196,7 +196,7 @@ Después de presionar **View Availability** en el detalle del hotel, se muestra 
    - Precio por noche
    - Capacidad de ocupantes
    - Servicios incluidos (WiFi, aire acondicionado, etc.)
-3. El usuario presiona **Reserve** para continuar con la reserva.
+3. El usuario presiona **Select** para continuar con la reserva.
 
 ![alt](https://github.com/user-attachments/assets/c0c9ef62-c484-42eb-82ae-cccd32057524)
 
