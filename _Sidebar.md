@@ -1,8 +1,8 @@
 # Home
 
 * [Home](Home)
+* [Proyecto 1](proyecto-1)
 
-### [Proyecto 1](proyecto-1)
 ___
 
 # [Proyecto 2](proyecto-2)
