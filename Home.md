@@ -11,3 +11,5 @@ Bienvenidos a la Wiki del Equipo 8.
 
 
 # [Proyecto 1](proyecto-1)
+
+# [Proyecto 2](proyecto-2)
