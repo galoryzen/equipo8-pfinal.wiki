@@ -10,6 +10,4 @@ Bienvenidos a la Wiki del Equipo 8.
 | José Manuel García            | jm.garciad1@uniandes.edu.co   | @jmgarciad1            |
 
 
-## Proyecto 1
-
-[Proyecto 1](proyecto-1)
+# [Proyecto 1](proyecto-1)
