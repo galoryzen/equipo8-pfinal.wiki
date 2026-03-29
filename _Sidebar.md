@@ -9,6 +9,9 @@ ___
 
 # Semana 1
 
+- [Estrategias de DevOps](estrategias-de-devops)
+- [Graficas](graficas-w1)
+
 # Semana 2
 
 # Semana 3
