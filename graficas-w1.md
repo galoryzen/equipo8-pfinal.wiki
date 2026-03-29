@@ -6,6 +6,10 @@
 
 Accesible [desde Jira](https://uniandes8.atlassian.net/jira/software/projects/SCRUM/boards/1/reports/burndown?source=overview)
 
+### Aclaración
+
+Aqui hacemos una pequeña claridad y es que como tenemos una semana de vacaciones, la gráfica se ve más larga alargada, en vista de que pareciera que el sprint es de 3 semanas.
+
 ## Velocity Chart
 
 ## Business Value Chart
