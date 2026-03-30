@@ -12,4 +12,9 @@ Aqui hacemos una pequeña claridad y es que como tenemos una semana de vacacione
 
 ## Velocity Chart
 
+![velocity](https://github.com/user-attachments/assets/8960b0e9-9ff2-441c-8fd4-110d7d3ca5ae)
+
+
 ## Business Value Chart
+
+![bv](https://github.com/user-attachments/assets/f91428f7-170b-4f52-bed6-a72e34bebc8e)
