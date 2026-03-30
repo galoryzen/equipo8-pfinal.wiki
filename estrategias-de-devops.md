@@ -1,5 +1,7 @@
 # Evidencias de Estrategias de DevOps - Semana 1
 
+# [Video Evidencias](https://youtu.be/IqKD_vs-DSI)
+
 ## 1. Parametrización de Integración Continua / Despliegue Continuo
 
 El proyecto cuenta con **4 workflows de GitHub Actions** configurados en [.github/workflows](https://github.com/galoryzen/equipo8-pfinal/tree/main/.github/workflows)
