@@ -17,4 +17,4 @@ Aqui hacemos una pequeña claridad y es que como tenemos una semana de vacacione
 
 ## Business Value Chart
 
-![bv](https://github.com/user-attachments/assets/f91428f7-170b-4f52-bed6-a72e34bebc8e)
+![bv](https://github.com/user-attachments/assets/a1f0e836-41a6-4f7a-a825-f5c1e125a283)
