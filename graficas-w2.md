@@ -14,10 +14,13 @@ Aqui hacemos una pequeña claridad y es que como tenemos una semana de vacacione
 
 ![velocity](https://github.com/user-attachments/assets/b267e907-5019-4168-bf82-8ca8f02bf6fd)
 
-
 ## Business Value Chart
 
 ![bv](https://github.com/user-attachments/assets/531b9a09-76d2-49a4-bc36-4780a7d59e87)
+
+## Release Burndown Chart
+
+![rbc](https://github.com/user-attachments/assets/69fad25f-55af-471e-9f81-c753745abb7f)
 
 ## Code Coverage
 
