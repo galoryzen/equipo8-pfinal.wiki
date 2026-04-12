@@ -7,25 +7,15 @@ ___
 
 # [Proyecto 2](proyecto-2)
 
-# Semana 1
+# Sprint 1
 
 - [Estrategias de DevOps](estrategias-de-devops)
-- [Graficas](graficas-w1)
+- [Graficas W1](graficas-w1)
+- [Graficas W2](graficas-w2)
 
-# Semana 2
+# Sprint 2
 
-- [Estrategias de DevOps](estrategias-de-devops)
-- [Graficas](graficas-w2)
-
-# Semana 3
-
-# Semana 4
-
-# Semana 5
-
-# Semana 6
-
-# Semana 7
+# Sprint 3
 
 # Semana 8
 
