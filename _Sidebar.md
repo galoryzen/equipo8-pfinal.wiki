@@ -14,6 +14,9 @@ ___
 
 # Semana 2
 
+- [Estrategias de DevOps](estrategias-de-devops)
+- [Graficas](graficas-w2)
+
 # Semana 3
 
 # Semana 4
