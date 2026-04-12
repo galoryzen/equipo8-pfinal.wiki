@@ -18,3 +18,19 @@ Aqui hacemos una pequeña claridad y es que como tenemos una semana de vacacione
 ## Business Value Chart
 
 ![bv](https://github.com/user-attachments/assets/531b9a09-76d2-49a4-bc36-4780a7d59e87)
+
+## Code Coverage
+
+### General
+![ccg](https://github.com/user-attachments/assets/d32cbe78-e6d4-4840-8336-355c4d62dfa2)
+
+### Backend
+![ccb](https://github.com/user-attachments/assets/62714b18-10ea-4e1a-9a63-05f8bd6aa52d)
+
+### Mobile
+![ccm](https://github.com/user-attachments/assets/f0a20367-6a49-480d-aa7f-b159a8aee22a)
+
+![mobileresult](https://github.com/user-attachments/assets/9a735875-f9ea-4504-830f-75592344d244)
+
+### Frontend
+![ccf](https://github.com/user-attachments/assets/d64935b4-4daa-4ac4-b0e1-2f2188b9ceee)
