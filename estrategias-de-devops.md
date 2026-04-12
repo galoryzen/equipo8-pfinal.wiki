@@ -1,4 +1,4 @@
-# Evidencias de Estrategias de DevOps - Semana 2
+# Evidencias de Estrategias de DevOps - Sprint 1
 
 # [Video Evidencias Semana 1](https://youtu.be/IqKD_vs-DSI)
 
