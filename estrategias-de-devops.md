@@ -1,6 +1,6 @@
-# Evidencias de Estrategias de DevOps - Semana 1
+# Evidencias de Estrategias de DevOps - Semana 2
 
-# [Video Evidencias](https://youtu.be/IqKD_vs-DSI)
+# [Video Evidencias Semana 1](https://youtu.be/IqKD_vs-DSI)
 
 ## 1. Parametrización de Integración Continua / Despliegue Continuo
 
@@ -11,6 +11,7 @@ El proyecto cuenta con **4 workflows de GitHub Actions** configurados en [.githu
 - **Trigger:** push y pull request a `main`, workflow dispatch manual.
 - **Detección inteligente de cambios:** usa `dorny/paths-filter` para identificar cuáles de los 5 microservicios fueron modificados (auth, catalog, booking, payment, notification). También detecta cambios en `backend/libs/` (librerías compartidas).
 - **Ejecución selectiva:** solo ejecuta `pytest` sobre los servicios que realmente cambiaron, optimizando el tiempo de CI.
+- **Coverage gate:** cada servicio debe tener minimo 70% de cobertura de lineas (`--cov=app --cov-fail-under=70`), alineado con el objetivo OBJ-002.
 - **Pipeline CD (solo en push a main):** despliega automaticamente solo los servicios modificados:
   1. Configura credenciales AWS via OIDC (`role-to-assume`)
   2. Pull de imagen `latest` desde ECR como cache de capas Docker (inline cache con BuildKit)
@@ -79,15 +80,33 @@ Esto significa que **ningún código llega a `main` sin pasar los 3 pipelines de
 
 ### Sprint 1 — Resumen
 
-| Metrica      | Valor                                                 |
-| ------------ | ----------------------------------------------------- |
-| Historias    | 20                                                    |
-| Story Points | 32 pts                                                |
-| Foco         | Busqueda, detalle de propiedad, autenticacion viajero |
+| Metrica               | Valor                                                 |
+| ---------------------- | ----------------------------------------------------- |
+| Historias              | 20                                                    |
+| Story Points           | 32 pts                                                |
+| Velocity real          | S1-W1: 19 pts, S1-W2: 13 pts (32/32 completados)     |
+| Business Value         | 28.5% acumulado                                       |
+| Foco                   | Busqueda, detalle de propiedad, autenticacion viajero |
 
 ### Objetivo del Sprint
 
 Entregar la experiencia base del viajero: buscar hospedajes con filtros, ver detalle de propiedades y autenticarse en la plataforma (web y movil).
+
+### Features entregadas en Sprint 1
+
+**Semana 1:**
+- Busqueda por ubicacion, fechas, rango de precio y amenidades (web)
+- Listado de hospedajes destacados (web)
+- Autenticacion viajero con JWT (web)
+- Arquitectura hexagonal y CI/CD base
+
+**Semana 2:**
+- Detalle de propiedad con resenas (#96, #100)
+- Filtros por huespedes, amenidades y precio (movil) (#97, #99, #101)
+- Home page y navbar (web) (#98)
+- Cache con Redis para busquedas (#102)
+- Calificacion promedio de propiedades (#105)
+- Consultar reservas del viajero (#106)
 
 ### Asignacion por Integrante
 
@@ -158,7 +177,7 @@ Basada en el documento formal de estrategia (`docs/DocumentoEstrategiaPruebas.pd
 
 - **Framework:** pytest con soporte asyncio (`asyncio_mode = "auto"`)
 - **Arquitectura hexagonal:** las pruebas usan mocks de puertos (CachePort, database session) permitiendo testing aislado de la logica de negocio
-- **Ejecucion en CI:** `pytest tests/ -v` por cada servicio modificado
+- **Ejecucion en CI:** `pytest tests/ -v --cov=app --cov-fail-under=70` por cada servicio modificado
 - **Ejecucion local:** `make test s=catalog` o `make coverage s=catalog`
 
 ### Frontend — Vitest
@@ -183,6 +202,18 @@ Las pruebas se ejecutan automaticamente en cada PR y push a main. Evidencia de e
 [Últimos actions](https://github.com/galoryzen/equipo8-pfinal/actions/workflows/backend.yml?query=event%3Apush)
 
 Las pruebas son un **requisito bloqueante** para mergear: si alguno de los 3 pipelines falla, el PR no puede ser mergeado.
+
+### Coverage gate en los 3 layers
+
+A partir de semana 2, **los 3 layers tienen coverage gate >= 70%** enforceado en CI:
+
+| Layer    | Mecanismo                                  | Cobertura actual |
+| -------- | ------------------------------------------ | ---------------- |
+| Backend  | `pytest --cov-fail-under=70` (por servicio)| 82.8%            |
+| Frontend | Vitest `thresholds: { lines: 70 }`         | 78.2%            |
+| Mobile   | Jest `coverageThreshold: 70%`              | 91.2%            |
+
+Si cualquier layer baja de 70%, el CI falla y el PR no puede ser mergeado.
 
 ---
 
