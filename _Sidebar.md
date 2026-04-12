@@ -12,6 +12,7 @@ ___
 - [Estrategias de DevOps](estrategias-de-devops)
 - [Graficas W1](graficas-w1)
 - [Graficas W2](graficas-w2)
+- [Retrospectiva(retrospectiva-s1)
 
 # Sprint 2
 
