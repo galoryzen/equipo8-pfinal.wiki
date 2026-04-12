@@ -34,3 +34,5 @@ Aqui hacemos una pequeña claridad y es que como tenemos una semana de vacacione
 
 ### Frontend
 ![ccf](https://github.com/user-attachments/assets/d64935b4-4daa-4ac4-b0e1-2f2188b9ceee)
+
+![frontend-result](https://github.com/user-attachments/assets/6c8c394d-45e1-473e-8b6c-fd9bd5dc5ea9)
