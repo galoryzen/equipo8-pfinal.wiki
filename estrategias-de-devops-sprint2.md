@@ -1,6 +1,8 @@
 # Evidencias de Estrategias de DevOps - Sprint 2
 
-# [Video Evidencias Semana 1](https://youtu.be/IqKD_vs-DSI)
+# [Video Evidencias Sprint 1](https://youtu.be/IqKD_vs-DSI)
+
+> Dejamos este video pues no ha cambiado mucho el flujo
 
 
 ## 1. Parametrización de Integración Continua / Despliegue Continuo
