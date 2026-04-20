@@ -17,6 +17,9 @@ ___
 
 # Sprint 2
 
+- [Estrategias de DevOps](estrategias-de-devops-sprint2)
+- [Graficas W3](graficas-w3)
+
 # Sprint 3
 
 # Semana 8
