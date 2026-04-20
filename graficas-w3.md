@@ -2,7 +2,8 @@
 
 ## Burndown Chart
 
-![burndown](https://github.com/user-attachments/assets/5268aa4e-835b-4de1-af48-13fe078ed102)
+![burndown](https://github.com/user-attachments/assets/cde106da-5ac3-4df7-b380-1d3bba6bea1b)
+
 
 Accesible [desde Jira](https://uniandes8.atlassian.net/jira/software/projects/SCRUM/boards/1/reports/burndown?source=overview)
 
