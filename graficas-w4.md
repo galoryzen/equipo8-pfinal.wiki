@@ -8,15 +8,15 @@ Accesible [desde Jira](https://uniandes8.atlassian.net/jira/software/projects/SC
 
 ## Velocity Chart
 
-![velocity](https://github.com/user-attachments/assets/b267e907-5019-4168-bf82-8ca8f02bf6fd)
+![velocity](https://github.com/user-attachments/assets/7307b38d-45b2-47de-95a5-f7d71f5539f6)
 
 ## Business Value Chart
 
-![bv](https://github.com/user-attachments/assets/531b9a09-76d2-49a4-bc36-4780a7d59e87)
+![bv](https://github.com/user-attachments/assets/8029636e-9168-4674-9d6a-9da3e190da1a)
 
 ## Release Burndown Chart
 
-![rbc](https://github.com/user-attachments/assets/69fad25f-55af-471e-9f81-c753745abb7f)
+![rbc](https://github.com/user-attachments/assets/50f156d2-cee3-44a4-be2e-70b60dca9d5c)
 
 ## Code Coverage
 
