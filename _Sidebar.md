@@ -19,6 +19,9 @@ ___
 
 - [Estrategias de DevOps](estrategias-de-devops-sprint2)
 - [Graficas W3](graficas-w3)
+- [Graficas W4](graficas-w4)
+- [Entrega Mobile](entrega-mobile-s2)
+- [Retrospectiva](retrospectiva-s2)
 
 # Sprint 3
 
