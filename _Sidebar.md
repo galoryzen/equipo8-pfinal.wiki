@@ -22,6 +22,7 @@ ___
 - [Graficas W4](graficas-w4)
 - [Entrega Mobile](entrega-mobile-s2)
 - [Retrospectiva](retrospectiva-s2)
+- [Video funcionalidades](video-funcional)
 
 # Sprint 3
 
