@@ -21,17 +21,18 @@ Accesible [desde Jira](https://uniandes8.atlassian.net/jira/software/projects/SC
 ## Code Coverage
 
 ### General
-![ccg](https://github.com/user-attachments/assets/d32cbe78-e6d4-4840-8336-355c4d62dfa2)
+<img width="1782" height="881" alt="coverage_chart" src="https://github.com/user-attachments/assets/a4738e09-06ec-47cd-9796-407deee8280e" />
+
 
 ### Backend
-![ccb](https://github.com/user-attachments/assets/62714b18-10ea-4e1a-9a63-05f8bd6aa52d)
+<img width="1782" height="884" alt="coverage_chart_backend" src="https://github.com/user-attachments/assets/b3c5eca1-b5c8-4595-925c-e040e388afaa" />
 
 ### Mobile
-![ccm](https://github.com/user-attachments/assets/f0a20367-6a49-480d-aa7f-b159a8aee22a)
+<img width="1782" height="883" alt="coverage_chart_mobile" src="https://github.com/user-attachments/assets/9f5eff66-ac8c-4dd6-aa3f-8f9e9a6c4106" />
 
 ![mobileresult](https://github.com/user-attachments/assets/9a735875-f9ea-4504-830f-75592344d244)
 
 ### Frontend
-![ccf](https://github.com/user-attachments/assets/d64935b4-4daa-4ac4-b0e1-2f2188b9ceee)
+<img width="1782" height="884" alt="coverage_chart_web" src="https://github.com/user-attachments/assets/fbae17cd-92d0-4665-aaf3-a8c24e836427" />
 
 ![frontend-result](https://github.com/user-attachments/assets/6c8c394d-45e1-473e-8b6c-fd9bd5dc5ea9)
