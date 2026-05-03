@@ -13,4 +13,4 @@ Accesible [desde Jira](https://uniandes8.atlassian.net/jira/software/projects/SC
 
 ## Business Value Chart
 
-![bv](https://github.com/user-attachments/assets/3f28825f-c922-4d17-839c-09c6307d334f)
+![bv](https://github.com/user-attachments/assets/40902761-6449-4be0-b592-069951e3204d)
