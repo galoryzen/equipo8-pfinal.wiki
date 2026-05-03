@@ -4,12 +4,11 @@
 
 ![burndown](https://github.com/user-attachments/assets/a0c4aaf4-d194-4019-bb98-d47d863d542d)
 
-
 Accesible [desde Jira](https://uniandes8.atlassian.net/jira/software/projects/SCRUM/boards/1/reports/burndown?source=overview)
 
 ## Velocity Chart
 
-![velocity](https://github.com/user-attachments/assets/6104f698-e965-443e-8ea9-8d8774decdab)
+![velocity](https://github.com/user-attachments/assets/4b952813-be9d-41bc-91ca-f6879afefb92)
 
 
 ## Business Value Chart
