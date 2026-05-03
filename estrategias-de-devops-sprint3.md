@@ -95,27 +95,26 @@ Esto significa que **ningún código llega a `main` sin pasar los 3 pipelines de
 
 ## 2. Sprint Backlog y Asignación por Integrante
 
-### Sprint 2 — Resumen (en curso)
+### Sprint 3 — Resumen (semana 1)
 
-| Metrica          | Valor                                                                            |
-| ---------------- | -------------------------------------------------------------------------------- |
-| Historias        | 19 (incluye 2 tecnicas: SCRUM-272 i18n y SCRUM-273 a11y)                         |
-| Story Points     | 34 pts                                                                           |
-| Velocity parcial | S2-W1: **15 pts** completados (9 historias)                                      |
-| Work in Progress | SCRUM-199 (In Review, 2 pts), SCRUM-200 (In Progress, 2 pts)                     |
-| Business Value   | **46% acumulado** (+17.5% vs cierre de S1)                                       |
-| Foco             | Reservas, carrito, pagos, registro hotel/agencia, a11y + i18n, dashboard hoteles |
+| Metrica          | Valor                                                                                              |
+| ---------------- | -------------------------------------------------------------------------------------------------- |
+| Historias        | 32                                                                                                 |
+| Story Points     | 48 pts                                                                                             |
+| Velocity parcial | S3-W1: **16 pts** completados (~33% del sprint)                                                    |
+| Work in Progress | SCRUM-91 (In Progress, 3 pts), SCRUM-156 (In Progress, 2 pts), SCRUM-106 (In Review, 1 pt)         |
+| Foco             | RBAC + login portal hoteles, configuracion completa del hotel, check-in QR, push, ranking, refunds |
 
-**Objetivo del Sprint:** habilitar el flujo completo reserva → pago → confirmacion (web y movil) + iniciar el portal de gestion para hoteles, soportado por una arquitectura de eventos (saga por coreografia: EventBridge+SQS en AWS, RabbitMQ en local).
+**Objetivo del Sprint:** completar las funcionalidades avanzadas del producto — autorizacion por roles end-to-end (portal hoteles), configuracion completa del hotel (info, galeria, amenidades, politicas, tarifas), check-in con QR en movil, notificaciones push, ranking inteligente de busqueda y cancelaciones con validacion de politica + reembolso automatico.
 
-### Asignacion por Integrante — Sprint 2
+### Asignacion por Integrante — Sprint 3
 
-| Integrante         | Historias                          | Pts | Foco                                                               |
-| ------------------ | ---------------------------------- | --- | ------------------------------------------------------------------ |
-| Isaac Blanco       | SCRUM-83, 84, 272, 273             | 10  | Carrito + pago web, i18n, a11y (pre-commit + CI axe)               |
-| Raul Lopez         | SCRUM-122, 123, 124, 125, 127, 128 | 8   | Flujo completo de reserva y pago en movil                          |
-| Jose Manuel Garcia | SCRUM-160, 185, 199, 200           | 8   | Portal de gestion hotel: confirmar/rechazar reserva, promos, email |
-| Nicolas Calero     | SCRUM-86, 107, 172, 188, 190       | 8   | Pago seguro, refunds, registro hotel/agencia, dashboard, reportes  |
+| Integrante         | Historias                                                        | Pts | Foco                                                                                               |
+| ------------------ | ---------------------------------------------------------------- | --- | -------------------------------------------------------------------------------------------------- |
+| Isaac Blanco       | SCRUM-183, 184, 193, 194, 195, 196, 198                          | 11  | Configuracion hotelera completa (info, galeria, amenidades, politicas, tarifa base + temporada)    |
+| Raul Lopez         | SCRUM-111, 112, 120, 126, 131, 132, 134, 137, 138, 164, 165, 166 | 14  | Auth movil (registro/login), galeria + resenas, check-in QR, push notifications                    |
+| Jose Manuel Garcia | SCRUM-93, 94, 156, 161, 174, 178, 180                            | 12  | Login portal hoteles + RBAC + logout, orquestacion cancel-refund, emails de pago/notificaciones    |
+| Nicolas Calero     | SCRUM-91, 106, 189, 191, 201, 202                                | 11  | Ranking de busqueda, cancelacion con politica, dashboard ocupacion + historial, check-in/out hotel |
 
 ---
 
@@ -172,12 +171,30 @@ El equipo sigue **GitHub Flow**, una estrategia simple y efectiva:
 
 Basada en el documento formal de estrategia (`docs/DocumentoEstrategiaPruebas.pdf`), con objetivo de **minimo 70% de cobertura automatizada** (OBJ-002).
 
-### Backend — Pytest
+### Backend — Pytest (unitarias)
 
 - **Framework:** pytest con soporte asyncio (`asyncio_mode = "auto"`)
 - **Arquitectura hexagonal:** las pruebas usan mocks de puertos (CachePort, database session) permitiendo testing aislado de la logica de negocio
 - **Ejecucion en CI:** `pytest tests/ -v --cov=app --cov-fail-under=70` por cada servicio modificado
 - **Ejecucion local:** `make test s=catalog` o `make coverage s=catalog`
+
+### Backend — Integration suite (end-to-end local)
+
+Suite end-to-end ([PR #150](https://github.com/galoryzen/equipo8-pfinal/pull/150)) en `backend/tests/integration/`. Cubre el objetivo **OBJ-004** del documento de estrategia (10–12 tests de integracion repartidos por servicio).
+
+- **Cobertura (12 tests):** 3 auth, 3 catalog, 3 booking, 2 payment, 1 notification — alineado con el reparto de OBJ-004.
+- **Naturaleza:** corren contra el stack `docker-compose` real (gateway nginx + 5 servicios + Postgres + RabbitMQ). Cada test ejerce un flujo completo HTTP → servicio → DB / mensajeria, sin mocks.
+- **Dependencias:** `httpx`, `asyncpg`, `pytest-asyncio` aislados en `backend/.venv-integration` (gestionado por `uv`, `pytest.ini` y `requirements.txt` propios).
+- **Tests de async-flow:** helpers de polling (`tests/integration/helpers/polling.py`) esperan a que el saga (Booking ↔ Payment ↔ Notification via RabbitMQ) converja en el estado esperado antes de aseverar.
+- **Ejecucion local:**
+  ```bash
+  cd backend
+  make reset-db && make up         # stack limpio + seeds frescos
+  make test-integration            # asume el stack arriba
+  # o todo en uno:
+  make test-integration-up
+  ```
+- **Estado en CI:** **aun no esta integrada al pipeline** (`backend.yml` solo corre las unitarias). Requiere levantar Postgres + RabbitMQ en el runner antes de invocar la suite; queda como follow-up para Sprint 3 (story tecnica pendiente). Mientras tanto, la suite se ejecuta de forma manual en el entorno local antes de cada release.
 
 ### Frontend — Vitest
 
@@ -210,11 +227,9 @@ A partir de semana 2, **los 3 layers tienen coverage gate >= 70%** enforceado en
 
 | Layer    | Mecanismo                                   | Cobertura actual |
 | -------- | ------------------------------------------- | ---------------- |
-| Backend  | `pytest --cov-fail-under=70` (por servicio) | 82.8%            |
-| Frontend | Vitest `thresholds: { lines: 70 }`          | 78.2%            |
-| Mobile   | Jest `coverageThreshold: 70%`               | 91.2%            |
-
-Si cualquier layer baja de 70%, el CI falla y el PR no puede ser mergeado.
+| Backend  | `pytest --cov-fail-under=70` (por servicio) | 82.0%            |
+| Frontend | Vitest `thresholds: { lines: 70 }`          | 72.3%            |
+| Mobile   | Jest `coverageThreshold: 70%`               | 82.9%            |
 
 ---
 
