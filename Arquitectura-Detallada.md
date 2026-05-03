@@ -82,9 +82,10 @@ El diagrama de componentes muestra los componentes internos de TravelHub y cómo
 
 ### 1.2 Diagrama de Despliegue (AWS)
 
-![alt](https://github.com/user-attachments/assets/33c4e1a4-a73d-4e13-8c5a-18e95de75a02)
+![alt](https://github.com/user-attachments/assets/30fa9f7d-1604-4c16-828e-1caaae51025f)
 
-[Link Diagrama](https://github.com/user-attachments/assets/33c4e1a4-a73d-4e13-8c5a-18e95de75a02)
+
+[Link Diagrama](https://github.com/user-attachments/assets/30fa9f7d-1604-4c16-828e-1caaae51025f)
 
 **Decisiones de despliegue:**
 
