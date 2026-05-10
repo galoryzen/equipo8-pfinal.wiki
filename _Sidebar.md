@@ -27,7 +27,8 @@ ___
 # Sprint 3
 
 - [Estrategias de DevOps](estrategias-de-devops-sprint3)
-- [Graficas W3](graficas-w5)
+- [Graficas W5](graficas-w5)
+- [Graficas W6](graficas-w6)
 
 # Semana 8
 
