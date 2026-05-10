@@ -15,14 +15,16 @@ El proyecto cuenta con **4 workflows de GitHub Actions** configurados en [.githu
 - **Detección inteligente de cambios:** usa `dorny/paths-filter` para identificar cuáles de los 5 microservicios fueron modificados (auth, catalog, booking, payment, notification). También detecta cambios en `backend/libs/` (librerías compartidas).
 - **Ejecución selectiva:** solo ejecuta `pytest` sobre los servicios que realmente cambiaron, optimizando el tiempo de CI.
 - **Coverage gate:** cada servicio debe tener minimo 70% de cobertura de lineas (`--cov=app --cov-fail-under=70`), alineado con el objetivo OBJ-002.
-- **Pipeline CD (solo en push a main):** despliega automaticamente solo los servicios modificados:
+- **Integration tests en CI:** job `integration-test` (separado del `test` unitario) levanta el stack completo via `docker compose up -d --wait` (overlay `docker-compose.ci.yml`) y corre `make test-integration` contra gateway nginx + 5 servicios + Postgres + RabbitMQ reales. Se dispara cuando hay cambios en `backend/**` y bloquea el deploy si falla.
+- **Pipeline CD (solo en push a main):** depende de que pasen tanto unitarias como integration; despliega automaticamente solo los servicios modificados:
   1. Configura credenciales AWS via OIDC (`role-to-assume`)
   2. Pull de imagen `latest` desde ECR como cache de capas Docker (inline cache con BuildKit)
   3. Build de imagen Docker con context en `backend/` y Dockerfile del servicio
   4. Push a Amazon ECR (`travelhub/{servicio}`) con tags `latest` y commit SHA
   5. Actualiza task definition de ECS con la nueva imagen
   6. Despliega en cluster ECS Fargate (`travelhub`) con `--force-new-deployment`
-- **Job de resultado:** `backend-result` corre siempre (`if: always()`) y reporta el estado consolidado para los status checks de la rama.
+  7. Para servicios con worker (booking, payment, notification) tambien actualiza la task definition del worker (`thub-{svc}-worker`) con la misma imagen
+- **Job de resultado:** `backend-result` corre siempre (`if: always()`) y reporta el estado consolidado (unit + integration) para los status checks de la rama.
 
 ### 1.2 Frontend CI/CD ([frontend.yml](https://github.com/galoryzen/equipo8-pfinal/blob/main/.github/workflows/frontend.yml))
 
@@ -34,8 +36,9 @@ El proyecto cuenta con **4 workflows de GitHub Actions** configurados en [.githu
   3. **Lint estricto:** `pnpm lint:precommit` (ESLint, `--max-warnings 5`)
   4. **i18n parity gate:** `__tests__/i18n-keys-parity.test.ts` — bloquea literales UI en codigo y verifica que las claves de `es/` e `en/` esten alineadas (SCRUM-272)
   5. **Accesibilidad (axe) + cobertura:** `pnpm test:coverage` corre los tests de componentes + auditoria axe en jsdom (SCRUM-273)
-  6. Build estatico (`pnpm build`) que genera `out/`
-  7. Sube artefacto del build
+  6. **E2E con Playwright:** `pnpm exec playwright install --with-deps chromium` + `pnpm e2e:ci` corre los flujos end-to-end en Chromium headless (booking de manager, my-trips de viajero, pago) sobre el build estatico levantado por el propio `playwright.config.ts` (`webServer`)
+  7. Build estatico (`pnpm build`) que genera `out/`
+  8. Sube artefacto del build
 - **Pipeline CD (solo en push a main):**
   1. Descarga artefacto del build
   2. Configura credenciales AWS via OIDC (`role-to-assume`)
@@ -194,7 +197,7 @@ Suite end-to-end ([PR #150](https://github.com/galoryzen/equipo8-pfinal/pull/150
   # o todo en uno:
   make test-integration-up
   ```
-- **Estado en CI:** **aun no esta integrada al pipeline** (`backend.yml` solo corre las unitarias). Requiere levantar Postgres + RabbitMQ en el runner antes de invocar la suite; queda como follow-up para Sprint 3 (story tecnica pendiente). Mientras tanto, la suite se ejecuta de forma manual en el entorno local antes de cada release.
+- **Estado en CI:** **integrada al pipeline** desde Sprint 3. El job `integration-test` en `backend.yml` levanta el stack completo (`docker compose up -d --wait` con overlay `docker-compose.ci.yml`) y corre `make test-integration` en cada PR/push que toque `backend/**`. El job es bloqueante para el deploy (`deploy` requiere que `integration-test` sea `success` o `skipped`).
 
 ### Frontend — Vitest
 
@@ -205,6 +208,18 @@ Suite end-to-end ([PR #150](https://github.com/galoryzen/equipo8-pfinal/pull/150
 - **i18n parity:** test dedicado (`__tests__/i18n-keys-parity.test.ts`) que falla si hay literales UI en codigo o si las claves de locales divergen (SCRUM-272)
 - **Ejecucion en CI:** `pnpm test:coverage`
 - **Ejecucion local:** `pnpm test` o `pnpm test:coverage`
+
+### Frontend — E2E (Playwright)
+
+- **Framework:** Playwright Test corriendo en Chromium headless (configurado en `playwright.config.ts`).
+- **Estructura:** `frontend/travel-hub/e2e/` con specs `*.e2e.ts`, page objects en `e2e/pages/`, fixtures en `e2e/fixtures/` y helpers en `e2e/utils/`.
+- **Cobertura de flujos (3 specs end-to-end):**
+  - `manager-booking-flow.e2e.ts` — flujo de reservas desde el portal de hoteles.
+  - `my-trips-flow.e2e.ts` — historial y gestion de viajes del traveler.
+  - `payment-flow.e2e.ts` — checkout de reserva con pago.
+- **WebServer:** Playwright levanta `npm run start` automaticamente en `http://localhost:3000` (`reuseExistingServer: true`, timeout 120s).
+- **Ejecucion en CI:** despues de `test:coverage`, el job instala Chromium (`pnpm exec playwright install --with-deps chromium`) y corre `pnpm e2e:ci` (que setea `CI=true` para activar `headless`, `forbidOnly` y `retries: 2`).
+- **Ejecucion local:** `pnpm e2e` (UI visible).
 
 ### Mobile — Jest
 
@@ -274,7 +289,7 @@ El proyecto utiliza herramientas de revision automatica de codigo:
 
 Los 3 status checks requeridos (`backend-result`, `frontend-result`, `mobile-result`) actuan como revision automatica: si las pruebas o el build fallan, el codigo no puede entrar a `main`. Esto garantiza que todo codigo mergeado:
 1. Compila correctamente
-2. Pasa las pruebas automatizadas (incluyendo auditoria axe de a11y)
+2. Pasa las pruebas automatizadas unitarias **+ integracion (backend, stack docker compose real)** **+ E2E (frontend, Playwright sobre Chromium)** + auditoria axe de a11y
 3. Cumple con las verificaciones de tipos (mobile)
 4. Respeta el formato Prettier y el lint estricto (frontend)
 5. No introduce literales UI ni rompe la paridad de locales i18n (frontend)
