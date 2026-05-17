@@ -8,7 +8,7 @@ Accesible [desde Jira](https://uniandes8.atlassian.net/jira/software/projects/SC
 
 ## Velocity Chart
 
-![velocity](https://github.com/user-attachments/assets/d44f8030-43cf-442b-a830-be1fd8762e5d)
+![velocity](https://github.com/user-attachments/assets/54158c68-8aaf-452d-a2dc-4c73dca32b0e)
 
 
 ## Business Value Chart
