@@ -29,6 +29,9 @@ ___
 - [Estrategias de DevOps](estrategias-de-devops-sprint3)
 - [Graficas W5](graficas-w5)
 - [Graficas W6](graficas-w6)
+- [Graficas W7](graficas-w7)
+- [Retrospectiva](retrospectiva-s3)
+- [Video funcionalidades](video-funcional-s3)
 
 # Semana 8
 
