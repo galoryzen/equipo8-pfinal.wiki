@@ -23,6 +23,14 @@ Accesible [desde Jira](https://uniandes8.atlassian.net/jira/software/projects/SC
 
 ## Code Coverage
 
+### General
+![ccv](https://github.com/user-attachments/assets/617184c4-6181-4a24-8069-38aeb6d8d9c8)
+
+
+### Backend
+![bck](https://github.com/user-attachments/assets/b3c5eca1-b5c8-4595-925c-e040e388afaa)
+
+
 ### Mobile
 
 ![cvmobile](https://github.com/user-attachments/assets/e0d89e61-5605-4f3b-99c9-40461d552d19)
