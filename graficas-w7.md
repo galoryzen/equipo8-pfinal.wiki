@@ -34,3 +34,5 @@ Accesible [desde Jira](https://uniandes8.atlassian.net/jira/software/projects/SC
 ### Mobile
 ![cvmobile](https://github.com/user-attachments/assets/e0d89e61-5605-4f3b-99c9-40461d552d19)
 
+### Frontend
+![fnnd](https://github.com/user-attachments/assets/d8152a2b-3b98-4ce7-83e9-f32030b845dc)
