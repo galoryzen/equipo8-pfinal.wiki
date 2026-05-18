@@ -20,3 +20,10 @@ Accesible [desde Jira](https://uniandes8.atlassian.net/jira/software/projects/SC
 
 ![rbc](https://github.com/user-attachments/assets/6bdaa8e4-2ec1-449e-9f4a-25bd8eada61e)
 
+
+## Code Coverage
+
+### Mobile
+
+![cvmobile](https://github.com/user-attachments/assets/e0d89e61-5605-4f3b-99c9-40461d552d19)
+
