@@ -14,3 +14,9 @@ Accesible [desde Jira](https://uniandes8.atlassian.net/jira/software/projects/SC
 ## Business Value Chart
 
 ![bv](https://github.com/user-attachments/assets/91434783-6eb9-42c0-8ef9-9495ffad48d9)
+
+
+## Release Burndown Chart
+
+![rbc](https://github.com/user-attachments/assets/6bdaa8e4-2ec1-449e-9f4a-25bd8eada61e)
+
