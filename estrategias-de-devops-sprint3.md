@@ -51,11 +51,20 @@ El proyecto cuenta con **4 workflows de GitHub Actions** configurados en [.githu
 
 - **Trigger:** push y pull request a `main`, workflow dispatch manual.
 - **Detección de cambios:** filtra por `mobile/**`.
-- **Pipeline:**
+- **Pipeline unitario (`mobile-ci`):**
   1. Instala dependencias con `npm ci`
   2. Verificación de tipos TypeScript (`npx tsc --noEmit`)
   3. Tests con cobertura (`npm run test:coverage`)
-- **Job de resultado:** `mobile-result` reporta estado consolidado.
+- **Pipeline E2E (`mobile-e2e`):** depende de `mobile-ci` y bloquea el `mobile-result`. Cubre OBJ-005 del documento de estrategia (un flujo crítico móvil end-to-end).
+  1. Verifica que exista la APK pre-construida (`mobile/e2e/app-debug.apk`)
+  2. Levanta el stack backend completo via `docker compose up -d --wait` (Postgres con seeds + RabbitMQ + 5 servicios + gateway nginx)
+  3. Instala Maestro CLI (`curl -fsSL "https://get.maestro.mobile.dev" | bash`)
+  4. Habilita KVM y cachea el AVD (Android API 33, x86_64, google_apis)
+  5. Arranca el emulador Android con `reactivecircus/android-emulator-runner@v2`, instala la APK y deshabilita el Pixel Launcher para evitar ANRs
+  6. Corre los flows Maestro (`maestro test .maestro/flows/ --format junit`) contra la app real en el emulador, hablándole al backend de Docker
+  7. Captura artefactos de debug (`maestro-debug/`, screenshots por step, `logcat.txt`, view hierarchy en JSON) con retención de 14 días
+  8. Apaga el stack al final (`docker compose down -v`)
+- **Job de resultado:** `mobile-result` consolida unit + E2E. Falla si cualquiera de los dos falla.
 
 ### 1.4 Deploy Backend Manual ([deploy-backend.yml](https://github.com/galoryzen/equipo8-pfinal/blob/main/.github/workflows/deploy-backend.yml))
 
@@ -221,12 +230,24 @@ Suite end-to-end ([PR #150](https://github.com/galoryzen/equipo8-pfinal/pull/150
 - **Ejecucion en CI:** despues de `test:coverage`, el job instala Chromium (`pnpm exec playwright install --with-deps chromium`) y corre `pnpm e2e:ci` (que setea `CI=true` para activar `headless`, `forbidOnly` y `retries: 2`).
 - **Ejecucion local:** `pnpm e2e` (UI visible).
 
-### Mobile — Jest
+### Mobile — Jest (unitarias)
 
 - **Framework:** Jest v29 + jest-expo v55 + Testing Library React Native v13
 - **Soporte ESM:** `node --experimental-vm-modules`
 - **Ejecucion en CI:** `npm run test:coverage`
 - Ademas incluye verificacion de tipos con `npx tsc --noEmit`
+
+### Mobile — E2E (Maestro)
+
+- **Framework:** [Maestro](https://maestro.mobile.dev/) corriendo contra un emulador Android (API 33, x86_64, google_apis) levantado en CI con `reactivecircus/android-emulator-runner`.
+- **Estructura:** `mobile/.maestro/` con `config.yaml`, `flows/` (specs YAML) y `helpers/` (subflujos reutilizables como login).
+- **Cobertura (OBJ-005 — 1 flujo crítico end-to-end):**
+  - `search-book-trips.yaml` — login del traveler → busqueda de ciudad seed (Cancún) → seleccion de propiedad → reserva de habitacion → checkout con autofill de huesped + telefono → pago con tarjeta happy-path (`4242 4242 4242 4242`) → confirmacion de exito → vista de Trips con la reserva creada.
+- **App bajo prueba:** APK de debug pre-construida (`mobile/e2e/app-debug.apk`) instalada en el emulador con `adb install -r`. La app apunta al backend Dockerizado del CI (`http://10.0.2.2:8080`).
+- **Datos de prueba:** usa los seeds de `backend/db/03-seed.sql` (usuario `carlos@example.com` / `travelhub`, propiedad en Cancún).
+- **Selectores estables:** todos los CTAs criticos exponen `testID` en RN (`city-search-input`, `home-search-cta`, `property-card-first`, `reserve-cta`, `select-room-first`, `continue-to-booking`, `checkout-continue`, `payment-pay`, `success-view-bookings`, `booking-row-first`).
+- **Ejecucion en CI:** `maestro test .maestro/flows/ --format junit --output maestro-report.xml` dentro del runner del emulador. Sube artefactos (`maestro-report.xml`, screenshots por step, `logcat.txt`, JSON de la jerarquia de vistas) ante fallo para debugging post-mortem.
+- **Ejecucion local:** `cd mobile && ~/.maestro/bin/maestro test .maestro/flows/` con `backend/docker compose up -d` y la app instalada en emulador o dispositivo fisico.
 
 ### Ejecucion en CI
 
@@ -289,7 +310,7 @@ El proyecto utiliza herramientas de revision automatica de codigo:
 
 Los 3 status checks requeridos (`backend-result`, `frontend-result`, `mobile-result`) actuan como revision automatica: si las pruebas o el build fallan, el codigo no puede entrar a `main`. Esto garantiza que todo codigo mergeado:
 1. Compila correctamente
-2. Pasa las pruebas automatizadas unitarias **+ integracion (backend, stack docker compose real)** **+ E2E (frontend, Playwright sobre Chromium)** + auditoria axe de a11y
+2. Pasa las pruebas automatizadas unitarias **+ integracion (backend, stack docker compose real)** **+ E2E web (Playwright sobre Chromium)** **+ E2E movil (Maestro sobre emulador Android API 33 con backend Dockerizado)** + auditoria axe de a11y
 3. Cumple con las verificaciones de tipos (mobile)
 4. Respeta el formato Prettier y el lint estricto (frontend)
 5. No introduce literales UI ni rompe la paridad de locales i18n (frontend)
