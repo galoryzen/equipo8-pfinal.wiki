@@ -36,3 +36,4 @@ Accesible [desde Jira](https://uniandes8.atlassian.net/jira/software/projects/SC
 
 ### Frontend
 ![fnnd](https://github.com/user-attachments/assets/d8152a2b-3b98-4ce7-83e9-f32030b845dc)
+[ver](https://github.com/user-attachments/assets/d8152a2b-3b98-4ce7-83e9-f32030b845dc)
