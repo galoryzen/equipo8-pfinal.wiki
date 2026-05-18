@@ -28,10 +28,9 @@ Accesible [desde Jira](https://uniandes8.atlassian.net/jira/software/projects/SC
 
 
 ### Backend
-![bck](https://github.com/user-attachments/assets/b3c5eca1-b5c8-4595-925c-e040e388afaa)
+![bck](https://github.com/user-attachments/assets/c080c9f7-7c6f-4e5f-b6e9-301ea3ed8dab)
 
 
 ### Mobile
-
 ![cvmobile](https://github.com/user-attachments/assets/e0d89e61-5605-4f3b-99c9-40461d552d19)
 
