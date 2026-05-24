@@ -35,3 +35,6 @@ ___
 
 # Semana 8
 
+- [Video Final](video-final]
+- [Manuales De Usuario](manuales-de-usuario)
+- [Manual de Instalación](manual-instalación)
