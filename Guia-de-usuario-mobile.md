@@ -69,8 +69,8 @@ La aplicación móvil de TravelHub está dirigida exclusivamente a **viajeros** 
 
 La aplicación móvil incluye una opción para cambiar el idioma de la interfaz. Esta opción se encuentra en la **esquina superior derecha** de la pantalla principal, representada por un ícono de globo terráqueo con el código del idioma actual (por ejemplo, **EN** para inglés o **ES** para español).
 
-![alt](https://github.com/user-attachments/assets/df5af62f-5180-4c06-8c52-fc699c8754f6)
-![alt](https://github.com/user-attachments/assets/028283b1-6419-4c1f-9dbd-a3eadf8dd067)
+![Screenshot from 2026-05-24 18-29-32](https://github.com/user-attachments/assets/b1cd68b1-ccb2-4fe4-a009-171a51b8b7c8)
+![Screenshot from 2026-05-24 18-29-48](https://github.com/user-attachments/assets/19cb2a73-a918-4bc1-8393-6821ef907cb0)
 
 ---
 
@@ -85,7 +85,7 @@ Desde esta pantalla el usuario puede:
 1. Presionar **Search Stays** para comenzar a buscar hospedajes.
 2. Presionar **Log in / Sign up** para iniciar sesión o registrarse.
 
-![Pantalla de bienvenida](https://github.com/user-attachments/assets/b4e7fae0-5ff6-4564-9ce6-4114e0035156)
+![Screenshot from 2026-05-24 18-30-12](https://github.com/user-attachments/assets/5b97f1b1-a1de-481c-ab61-26955c09d295)
 
 ---
 
@@ -97,7 +97,7 @@ Para iniciar sesión en la aplicación:
 2. Ingresa su **correo electrónico** y **contraseña**.
 3. Presiona el botón **Continue →** para iniciar sesión.
 
-![Inicio de sesión](https://github.com/user-attachments/assets/c798b9b8-a49d-42b9-8d13-6f7ad8838d50)
+![Screenshot from 2026-05-24 18-30-30](https://github.com/user-attachments/assets/d391d25f-cad1-4e4f-84db-8565a5a1c021)
 
 
 ---
@@ -110,7 +110,7 @@ Para crear una cuenta en la aplicación:
 2. Completa la información solicitada en el formulario de registro.
 3. Presiona el botón **Create Account** para finalizar el proceso.
 
-![Registro de usuario](https://github.com/user-attachments/assets/99df2567-8265-404a-9c9f-b2f7062e90fe)
+![Screenshot from 2026-05-24 18-30-52](https://github.com/user-attachments/assets/2adc72d8-a5eb-4a05-8493-598cdf017758)
 
 ---
 
@@ -129,7 +129,8 @@ Además, la pantalla principal muestra:
 - **Destinos populares** (Cusco, Río de Janeiro, Cartagena, Ciudad de México, entre otros)
 - **Hospedajes recomendados** con calificación y precio por noche
 
-![Pantalla principal](https://github.com/user-attachments/assets/61b0ef80-bb0e-4661-825c-0c3f6cb1c447)
+![Screenshot from 2026-05-24 18-29-32](https://github.com/user-attachments/assets/e2fdae26-abb9-4178-ab55-c769c4f1a470)
+
 
 ---
 
@@ -148,7 +149,8 @@ Cada resultado incluye:
 
 El usuario puede desplazarse verticalmente para explorar más resultados.
 
-![Resultados de búsqueda](https://github.com/user-attachments/assets/cb496282-6131-4bf6-a631-05cb98c296d4)
+![Screenshot from 2026-05-24 18-31-52](https://github.com/user-attachments/assets/6822bdaf-b5a7-4f1d-b10b-fb2d156736fb)
+
 
 ---
 
@@ -162,7 +164,10 @@ Entre los filtros disponibles se incluyen:
 - **Tipo de propiedad**
 - **Calificación**
 
-![Filtros de búsqueda](https://github.com/user-attachments/assets/9e0519e1-f1f9-4c1e-9099-a763bbef55ea)
+![Screenshot from 2026-05-24 18-32-01](https://github.com/user-attachments/assets/4f3734a8-0f9d-46a5-b3a6-e9107cac1411)
+![Screenshot from 2026-05-24 18-32-06](https://github.com/user-attachments/assets/3e86763f-2905-4074-894a-733cc762e304)
+![Screenshot from 2026-05-24 18-32-09](https://github.com/user-attachments/assets/fb714b69-87d0-4966-a949-55ded10f98ee)
+
 
 ---
 
@@ -181,7 +186,8 @@ Para visualizar la información completa de un hotel:
 
 3. Para consultar la disponibilidad de habitaciones, el usuario presiona el botón **View Availability**.
 
-![Detalle de hotel](https://github.com/user-attachments/assets/faf76836-eb24-40e2-90ad-b72e28f1854b)
+![Screenshot from 2026-05-24 18-32-23](https://github.com/user-attachments/assets/9d644b4c-2006-4f90-8d17-369aa6128d74)
+
 
 ---
 
@@ -198,7 +204,8 @@ Después de presionar **View Availability** en el detalle del hotel, se muestra 
    - Servicios incluidos (WiFi, aire acondicionado, etc.)
 3. El usuario presiona **Select** para continuar con la reserva.
 
-![alt](https://github.com/user-attachments/assets/c0c9ef62-c484-42eb-82ae-cccd32057524)
+![Screenshot from 2026-05-24 18-32-29](https://github.com/user-attachments/assets/9f56dbcc-9bff-4769-9201-a9965c5d24da)
+
 
 ---
 
@@ -214,7 +221,7 @@ La vista de detalle incluye:
 - Política de cancelación
 - Precio total de la estancia
 
-![Detalle de habitación](https://github.com/user-attachments/assets/69acb472-8824-4b7a-822e-233d93e071f0)
+![Screenshot from 2026-05-24 18-32-47](https://github.com/user-attachments/assets/4f281814-2e3a-47ca-960e-d677a58a1d50)
 
 ---
 
@@ -227,7 +234,8 @@ Para completar el proceso de reserva:
 3. Ingresa los **datos de pago** (tarjeta de crédito/débito).
 4. Presiona el botón de **confirmar pago**.
 
-![Pasarela de pago](https://github.com/user-attachments/assets/b507ceeb-e690-4d5c-983b-fb399ee54d31)
+![Screenshot from 2026-05-24 18-32-53](https://github.com/user-attachments/assets/45cb65f0-c984-4b03-a83d-5710038fca1c)
+
 
 ---
 
@@ -241,7 +249,8 @@ El usuario puede:
 - Consultar los detalles de la estancia
 - Regresar a la pantalla principal
 
-![alt](https://github.com/user-attachments/assets/f9664897-4b56-46cf-89f2-d0054c5ce133)
+![Screenshot from 2026-05-24 18-33-14](https://github.com/user-attachments/assets/a5651d74-68e0-4f97-b090-4b07d0809171)
+
 
 ---
 
@@ -249,7 +258,8 @@ El usuario puede:
 
 Una vez que el hotel confirma la reserva, el usuario recibe una notificación y puede visualizar la reserva confirmada con todos los detalles del check-in.
 
-![alt](https://github.com/user-attachments/assets/19372409-12c4-4866-9735-7d406770b008)
+![Screenshot from 2026-05-24 18-33-23](https://github.com/user-attachments/assets/244e9a19-00b4-464c-b8c5-e4925b01582e)
+
 
 ---
 
@@ -263,8 +273,7 @@ Una vez que la reserva ha sido confirmada por el hotel, el usuario puede realiza
 
 El código QR contiene la información necesaria para que el hotel valide la reserva de forma rápida y segura.
 
-![alt](https://github.com/user-attachments/assets/19372409-12c4-4866-9735-7d406770b008)
-![alt](https://github.com/user-attachments/assets/e61a4217-f3bc-49cf-a537-71807d4d033e)
+![Screenshot from 2026-05-24 18-33-29](https://github.com/user-attachments/assets/d6b8cb3a-5ea4-46c3-880c-eb5bd8ef1db6)
 
 ---
 
@@ -278,7 +287,8 @@ Para consultar las reservas activas:
    - Fechas de la estancia
    - Estado de la reserva
 
-![alt](https://github.com/user-attachments/assets/55455730-0c65-4394-9e57-b33f6855a8a0)
+![Screenshot from 2026-05-24 18-33-37](https://github.com/user-attachments/assets/638a7df1-ee89-4889-b009-5f819ee7ee34)
+
 
 ---
 
@@ -289,5 +299,5 @@ El usuario puede consultar su historial de viajes realizados.
 1. Desde la sección **My Trips**, alterna a la pestaña de **viajes pasados**.
 2. Se muestra el listado de reservas completadas.
 
-![alt](https://github.com/user-attachments/assets/72629291-672b-4449-a125-3aa894e36f38)
+![Screenshot from 2026-05-24 18-33-41](https://github.com/user-attachments/assets/559c80fb-27a7-46c4-a91f-a4720b02f17e)
 
