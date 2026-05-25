@@ -121,7 +121,7 @@ Dos interfaces: **Plataforma Web (Viajero)** y **Portal Web (Hotel/Agencia/Admin
 
 Disponible en barra de navegación. Selector: **"IDIOMA"**.
 
-<img width="1638" height="855" alt="image" src="https://github.com/user-attachments/assets/b427c4b4-432c-4127-bc23-680a7dc48bff" />
+<img width="1623" height="847" alt="image" src="https://github.com/user-attachments/assets/65f85172-8160-41d2-acc6-bce04ddce73f" />
 
 ---
 
@@ -133,7 +133,7 @@ Muestra: **"Precios en [Currency]"** (ej. USD, COP, etc.).
 
 Cambia moneda para todos precios mostrados (búsqueda, detalle propiedad, pago).
 
-**Video placeholder**
+<img width="1663" height="857" alt="image" src="https://github.com/user-attachments/assets/400560c6-eb31-4b3d-b841-d2ed71252589" />
 
 ---
 
@@ -169,7 +169,7 @@ Crea nueva cuenta de viajero para acceder funcionalidades de reserva y pago.
 4. Sistema valida datos y crea cuenta
 5. Auto-redirige a login o dashboard
 
-**Video placeholder**
+<img width="407" height="850" alt="image" src="https://github.com/user-attachments/assets/54f76d77-df81-4a14-8e88-fa2cff4b2018" />
 
 ---
 
@@ -182,7 +182,7 @@ Cierra sesión activa y vuelve a estado anónimo.
 2. Selecciona **"Cerrar sesión"**
 3. Sistema cierra sesión y redirige a homepage
 
-**Video placeholder**
+<img width="1648" height="448" alt="image" src="https://github.com/user-attachments/assets/5eccb5e5-8049-4f18-b772-34b3407feb0d" />
 
 ---
 
@@ -200,7 +200,7 @@ Busca propiedades disponibles en destino, fechas y cantidad de huéspedes espec�
 2. Haz clic en botón **"Buscar"**
 3. Sistema busca disponibilidad y muestra resultados
 
-**Video placeholder**
+<img width="1568" height="455" alt="image" src="https://github.com/user-attachments/assets/85f18b7a-199e-49f9-969c-75fd10e01331" />
 
 ---
 
@@ -217,7 +217,7 @@ Muestra lista de propiedades que coinciden con búsqueda. Permite ordenar y refi
 3. Selecciona propiedad para ver detalles completos
 4. O continúa aplicando filtros para refinar
 
-**Video placeholder**
+<img width="1887" height="862" alt="image" src="https://github.com/user-attachments/assets/45939dca-2546-42c7-bdb3-8ffa832ed1e0" />
 
 ---
 
@@ -249,7 +249,7 @@ Refina resultados búsqueda usando filtros específicos. Reduce opciones según 
 3. Sistema actualiza resultados automáticamente (o haz clic en **"Aplicar filtros"**)
 4. Para limpiar filtros, haz clic en **"Limpiar filtros"**
 
-**Video placeholder**
+<img width="1881" height="684" alt="image" src="https://github.com/user-attachments/assets/5f76c602-123e-4cc3-88a4-c1bc7bcc8b12" />
 
 ---
 
@@ -282,7 +282,7 @@ Visualiza información completa de propiedad antes de realizar reserva.
 
 4. Sistema redirige a página de pago/revisión reserva
 
-**Video placeholder**
+<img width="762" height="739" alt="image" src="https://github.com/user-attachments/assets/837e2d2a-15ba-47b6-ad14-74d9604db90b" />
 
 ---
 
@@ -329,7 +329,11 @@ Completa proceso de reserva y pago de forma segura. Incluye validación de datos
 - **Confirmada**: Hotel aprobó reserva
 - **Cancelada**: Viajero o hotel canceló
 
-**Video placeholder**
+<img width="1160" height="828" alt="image" src="https://github.com/user-attachments/assets/982ffe30-de2b-4ad1-92c5-9be38ed01cac" />
+
+<img width="1051" height="856" alt="image" src="https://github.com/user-attachments/assets/87df72df-fb20-46cd-aa17-78575eca526b" />
+
+<img width="982" height="481" alt="image" src="https://github.com/user-attachments/assets/e9ca0b7d-b6ac-43e4-8368-36759246dc60" />
 
 ---
 
@@ -390,7 +394,11 @@ Visualiza, administra y cancela todas tus reservas en una sección centralizada.
 **Sin reservas:**
 - Opción: **"Buscar hoteles"** o **"Encontrar un hotel"** para realizar nueva búsqueda
 
-**Video placeholder**
+<img width="1368" height="862" alt="image" src="https://github.com/user-attachments/assets/c595aeec-5ffa-48b5-a6ee-d5f72f03fbe3" />
+
+<img width="1050" height="782" alt="image" src="https://github.com/user-attachments/assets/0a50df69-1639-4439-96f5-2100ca834186" />
+
+<img width="1067" height="797" alt="image" src="https://github.com/user-attachments/assets/df30ba5c-ecd8-4a4d-a853-845f3e81354f" />
 
 ---
 
@@ -405,7 +413,9 @@ Accede al portal administrativo de hotel con credenciales de administrador.
 4. Haz clic en **"Iniciar sesión"**
 5. Sistema valida credenciales y redirige a dashboard hotel
 
-**Video placeholder**
+<img width="497" height="598" alt="image" src="https://github.com/user-attachments/assets/3909ae54-4a93-4f6b-ae86-818444f416b6" />
+
+<img width="1889" height="841" alt="image" src="https://github.com/user-attachments/assets/00a5915a-7c9c-49b3-9659-f60408a275ae" />
 
 ---
 
@@ -447,7 +457,7 @@ Visualiza resumen ejecutivo del desempeño hotel con KPIs principales y tendenci
 - **Rango de fechas**: Personaliza período análisis
 - **Hotel**: Si tienes múltiples propiedades, selecciona cuál visualizar
 
-**Video placeholder**
+<img width="1889" height="841" alt="image" src="https://github.com/user-attachments/assets/64c6a137-4021-4adc-92c7-4b47c21ba270" />
 
 ---
 
@@ -515,7 +525,7 @@ Selecciona tab según necesidad:
 4. Haz clic en **"Limpiar filtros"** para remover todos
 5. Haz clic en **"Exportar CSV"** para descargar datos
 
-**Video placeholder**
+<img width="1881" height="857" alt="image" src="https://github.com/user-attachments/assets/c3618d95-468f-4c38-8b5c-6d7c4cea65ea" />
 
 ---
 
@@ -557,7 +567,7 @@ Visualiza y gestiona solicitudes de reserva pendientes de confirmación o rechaz
 - Si hay múltiples solicitudes, usa controles paginación
 - Muestra: "Mostrando X–Y de Z solicitudes pendientes"
 
-**Video placeholder**
+<img width="1897" height="854" alt="image" src="https://github.com/user-attachments/assets/8818284f-ee3a-4416-b3e4-d778a47a78a7" />
 
 ---
 
@@ -586,7 +596,7 @@ Visualiza todas tus propiedades registradas. Acceso centralizado a gestión de c
 1. Haz clic en **"Gestionar habitaciones"** de hotel específico
 2. Accedes a panel de gestión de habitaciones de esa propiedad
 
-**Video placeholder**
+<img width="1886" height="797" alt="image" src="https://github.com/user-attachments/assets/16684565-cb67-43c5-b008-946c873af5dd" />
 
 ---
 
@@ -625,7 +635,7 @@ Administra tipos de habitación, disponibilidad, tarifas y políticas para cada 
 3. Haz clic en **"Agregar"**
 4. Nuevo tipo aparece en tabla
 
-**Video placeholder**
+<img width="1902" height="659" alt="image" src="https://github.com/user-attachments/assets/c48e0e6c-e191-4403-93c5-3b4e74757d72" />
 
 ---
 
@@ -648,7 +658,7 @@ Desde este panel, accede a:
 - **Precios y ofertas** - Descuentos globales
 - **Política de cancelación** - Términos de cancelación
 
-**Video placeholder**
+<img width="1701" height="306" alt="image" src="https://github.com/user-attachments/assets/ad985671-4234-4959-b448-49f7e7bc28f1" />
 
 ---
 
@@ -674,7 +684,7 @@ Configura precio base y recargo fin de semana.
 - Recargo fin de semana: 20%
 - Resultado: Lunes-Jueves: $100 | Viernes-Sábado: $120
 
-**Video placeholder**
+<img width="1662" height="791" alt="image" src="https://github.com/user-attachments/assets/11376f99-8089-465a-83ba-670873264efe" />
 
 ---
 
@@ -747,7 +757,7 @@ Crea ofertas especiales con descuentos por período limitado. Diferentes de ajus
 - **Ajustes Estacionales**: Cambios de largo plazo, períodos definidos (ej. Temporada Alta)
 - **Promociones**: Ofertas limitadas, dinámicas, específicas (ej. Promoción flash, descuentos especiales)
 
-**Video placeholder**
+<img width="1907" height="791" alt="image" src="https://github.com/user-attachments/assets/b46d3d6d-57a4-4e1a-a52a-3774726c97c5" />
 
 ---
 
