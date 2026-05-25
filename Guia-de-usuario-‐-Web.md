@@ -121,7 +121,7 @@ Dos interfaces: **Plataforma Web (Viajero)** y **Portal Web (Hotel/Agencia/Admin
 
 Disponible en barra de navegación. Selector: **"IDIOMA"**.
 
-<img width="1197" height="704" alt="image" src="https://github.com/user-attachments/assets/81bbbe3a-1199-4b17-b704-5f59500eb59e" />
+<img width="800" height="700" alt="image" src="https://github.com/user-attachments/assets/81bbbe3a-1199-4b17-b704-5f59500eb59e" />
 
 ---
 
