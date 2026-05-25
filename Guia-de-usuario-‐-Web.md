@@ -719,7 +719,7 @@ Crea reglas automáticas de precio para períodos especiales (temporada alta, fe
 - Si múltiples reglas aplican mismo día, se usa la más específica
 - Calendario visual muestra precios resultantes
 
-**Video placeholder**
+<img alt="image" src="https://github.com/user-attachments/assets/fd9b9c4d-75c8-4bf3-bb89-a7536c2a38ab" />
 
 ---
 
