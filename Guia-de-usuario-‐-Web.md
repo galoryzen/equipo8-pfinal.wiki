@@ -150,7 +150,7 @@ Accede a la plataforma con credenciales registradas. Disponible para viajeros, h
 4. Haz clic en **"Iniciar sesión"**
 5. Sistema valida credenciales y redirige a dashboard (según rol)
 
-<img width="532" height="676" alt="image" src="https://github.com/user-attachments/assets/b69a491f-2d5b-461b-8e8b-c633cad642f6" />
+<img width="580" height="732" alt="image" src="https://github.com/user-attachments/assets/23aed4c8-4fca-4ab4-a1cd-059b65ab41bd" />
 
 ---
 
