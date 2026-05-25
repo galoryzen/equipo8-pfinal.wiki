@@ -784,7 +784,8 @@ Aplica descuento general (flat) sobre tarifa base para período de disponibilida
 
 **Nota:** Este descuento se ve reflejado en búsqueda de viajeros como "Descuento disponible" y se aplica a la tarifa base.
 
-**Video placeholder**
+<img alt="image" src="https://github.com/user-attachments/assets/49d5ff5a-9e9a-41b7-936d-60128b4c9267" />
+
 
 ---
 
@@ -827,7 +828,7 @@ Define términos de cancelación para tipo de habitación. Sistema aplica autom�
 - Al pagar: "Cancelación gratuita hasta el XX/XX"
 - Si cancela: Sistema calcula automáticamente reembolso según política y lo emite
 
-**Video placeholder**
+<img alt="image" src="https://github.com/user-attachments/assets/b92b6768-365d-408c-a8fe-c25467c6698b" />
 
 ---
 
@@ -897,7 +898,7 @@ Edita información pública del hotel visible a viajeros. Incluye descripción, 
 3. Mensaje: **"Cambios guardados"**
 4. Sistema actualiza perfil público
 
-**Video placeholder**
+<img alt="image" src="https://github.com/user-attachments/assets/47049b04-dc30-42e8-97bf-0d89eef165c6" />
 
 ---
 
@@ -941,7 +942,7 @@ Visualiza ocupación diaria de habitaciones en calendario interactivo. Detecta p
 - Prevé picos de ocupación
 - Optimiza gestión de habitaciones
 
-**Video placeholder**
+<img alt="image" src="https://github.com/user-attachments/assets/9a5a13a1-5af3-4af3-b84f-654ee8ed7d2e" />
 
 ---
 
@@ -1010,4 +1011,4 @@ Genera reportes financieros detallados de desempeño hotel. Analiza ingresos, AD
 - Botón **"Descargar reporte"**
 - Formatos: CSV (para Excel) / PDF (para presentaciones)
 
-**Video placeholder**
+<img alt="image" src="https://github.com/user-attachments/assets/d0733737-9174-407b-b095-c49d4c40ce7f" />
